@@ -148,3 +148,6 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 
 ## Icons — OWNER
 - never hand-draw icons: lucide-react (outline UI icons), @heroicons/react solid (filled icons, lucide has none), country-flag-icons (flags)
+
+## Footer — OWNER
+- every page (layout): `bg-surface` band, h2 "Let’s work together", Email (primary) + LinkedIn (secondary) buttons, caption `© <build year> <name>`; no lines
