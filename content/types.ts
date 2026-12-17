@@ -1,0 +1,74 @@
+export interface Person {
+  name: string
+  shortName: string
+  role: string
+  location: string
+  oneLiner: string
+  bio: string
+  portrait: string | null
+  email: string
+  linkedin: string
+  cvUrl: string | null
+}
+
+export interface Experience {
+  company: string
+  shortName: string
+  role: string
+  /** YYYY-MM */
+  start: string
+  /** YYYY-MM, or null = current job */
+  end: string | null
+  location: string
+  /** hex color */
+  accent: string
+  logo?: string
+}
+
+export interface Language {
+  name: string
+  flag: string
+  levelLabel: string
+  /** 0–1 */
+  level: number
+}
+
+export interface Education {
+  title: string
+  subtitle: string
+  dates: string
+}
+
+export interface WorkStep {
+  text: string
+  image?: string
+}
+
+export interface Work {
+  slug: string
+  title: string
+  summary: string
+  tag: string
+  company: string
+  year: number
+  placeholder: boolean
+  cover?: string
+  coverFallback: { text: string; color: string }
+  facts: { role: string; team: string; tools: string; result: string }
+  steps: {
+    problem: WorkStep
+    did: WorkStep
+    result: WorkStep & { bigNumber?: string }
+  }
+}
+
+export interface Profile {
+  person: Person
+  experience: Experience[]
+  skills: string[]
+  homeSkills: string[]
+  softSkills: string[]
+  languages: Language[]
+  education: Education[]
+  works: Work[]
+}

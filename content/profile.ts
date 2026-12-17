@@ -1,0 +1,163 @@
+/*
+ * SINGLE SOURCE OF SITE CONTENT (AI-agent notes)
+ * - edit here only; pages/components read from `profile`
+ * - images: put files in public/images/, reference as '/images/<file>'
+ * - person.portrait null → gradient placeholder
+ * - person.cvUrl null → "Download CV" button renders but does nothing; set a URL (e.g. Google Drive) to activate
+ * - experience: chronological ascending; end null = current job; dates YYYY-MM
+ * - homeSkills: must be a subset of skills
+ * - works[].placeholder true = filler text, replace with real case study; slug = URL /works/<slug>
+ * - phone number: never add (validateProfile rejects phone-like strings)
+ * - run `pnpm test` after edits: validateProfile guards the shape
+ */
+import type { Profile } from './types'
+
+export const profile: Profile = {
+  person: {
+    name: 'Nguyen Phuong Nam',
+    shortName: 'Nam',
+    role: 'Technical Support Engineer',
+    location: 'Da Nang, Viet Nam',
+    oneLiner: 'I keep SaaS platforms running.',
+    bio: 'Software engineering grad turned support engineer. I find out why systems break, then write the playbook so they break less.',
+    portrait: null,
+    email: 'namnguyen181001@gmail.com',
+    linkedin: 'https://www.linkedin.com/in/nam-nguyen-dn',
+    cvUrl: null,
+  },
+
+  experience: [
+    {
+      company: 'FPT Software',
+      shortName: 'FPT Software',
+      role: 'Internship',
+      start: '2022-01',
+      end: '2022-04',
+      location: 'Da Nang',
+      accent: '#f26f21',
+    },
+    {
+      company: 'Concentrix Malaysia',
+      shortName: 'Concentrix',
+      role: 'Technical Solutions Specialist',
+      start: '2023-09',
+      end: '2025-08',
+      location: 'Kuala Lumpur',
+      accent: '#0b3b4a',
+    },
+    {
+      company: 'AvePoint Danang',
+      shortName: 'AvePoint',
+      role: 'Technical Support Engineer',
+      start: '2026-03',
+      end: null,
+      location: 'Da Nang',
+      accent: '#e5322d',
+    },
+  ],
+
+  skills: [
+    'Incident Management',
+    'Dynamics 365',
+    'System Monitoring',
+    'GTM, GA4, GSC & Meta CAPI',
+    'n8n & Workflow Automation',
+    'REST APIs & Webhooks',
+    'Defect Analysis',
+    'Jira/Ticket Tracking',
+  ],
+
+  homeSkills: [
+    'Incident Management',
+    'Dynamics 365',
+    'System Monitoring',
+    'n8n & Workflow Automation',
+    'REST APIs & Webhooks',
+    'GTM, GA4, GSC & Meta CAPI',
+  ],
+
+  softSkills: [
+    'Cross-functional Teamwork',
+    'Analytical Problem Solving',
+    'Adaptability & Ownership',
+    'Technical Documentation',
+  ],
+
+  languages: [
+    { name: 'Vietnamese', flag: '🇻🇳', levelLabel: 'Native', level: 1 },
+    { name: 'English', flag: '🇬🇧', levelLabel: 'Professional working (C1/C2)', level: 0.9 },
+    { name: 'Japanese', flag: '🇯🇵', levelLabel: 'Intermediate', level: 0.55 },
+  ],
+
+  education: [
+    { title: 'FPT University', subtitle: "Bachelor's Degree", dates: '2019 – 2023' },
+    { title: 'ISTQB Foundation', subtitle: 'Web Application Testing', dates: '2023' },
+    { title: 'Meta Certified', subtitle: 'Creative Strategy Professional', dates: '2024' },
+  ],
+
+  works: [
+    {
+      slug: 'incident-sops',
+      title: 'SOPs that made incidents faster to fix',
+      summary: 'Turning repeated firefights into a playbook.',
+      tag: 'Process',
+      company: 'Concentrix',
+      year: 2024,
+      placeholder: true,
+      coverFallback: { text: '−20%', color: '#0b3b4a' },
+      facts: {
+        role: 'Technical Solutions Specialist',
+        team: 'Support escalations',
+        tools: 'Jira · CRM · GTM',
+        result: '−20% resolution time',
+      },
+      steps: {
+        problem: { text: 'The same P1/P2 issues were solved from scratch every time.' },
+        did: { text: 'Wrote step-by-step SOPs from real defect analyses.' },
+        result: { text: 'Faster fixes and faster onboarding for new hires.', bigNumber: '−20%' },
+      },
+    },
+    {
+      slug: 'gtm-tracking',
+      title: 'Fixing ad tracking with JavaScript',
+      summary: 'Making conversion data trustworthy again.',
+      tag: 'Tracking',
+      company: 'Concentrix',
+      year: 2024,
+      placeholder: true,
+      coverFallback: { text: 'GTM', color: '#e8ebf0' },
+      facts: {
+        role: 'Technical Solutions Specialist',
+        team: 'Client tracking support',
+        tools: 'GTM · Meta Pixel · Conversion API',
+        result: 'Cleaner ad data',
+      },
+      steps: {
+        problem: { text: 'Ad conversions were missing or counted twice.' },
+        did: { text: 'Added custom JavaScript in GTM and checked server-side payloads.' },
+        result: { text: 'Clients could trust their numbers again.' },
+      },
+    },
+    {
+      slug: 'dynamics-rca',
+      title: 'Dynamics 365 root causes',
+      summary: 'Finding why data flows break, not just patching them.',
+      tag: 'Incidents',
+      company: 'AvePoint',
+      year: 2026,
+      placeholder: true,
+      coverFallback: { text: 'RCA', color: '#e5322d' },
+      facts: {
+        role: 'Technical Support Engineer',
+        team: 'Global SaaS support',
+        tools: 'Dynamics 365 · Jira · SharePoint',
+        result: 'Faster resolutions',
+      },
+      steps: {
+        problem: { text: 'Dynamics 365 errors and data-flow disruptions kept escalating.' },
+        did: { text: 'Ran root cause analysis on each incident and documented the findings.' },
+        result: { text: 'Engineering got clear causes, so fixes landed sooner.' },
+      },
+    },
+  ],
+}
