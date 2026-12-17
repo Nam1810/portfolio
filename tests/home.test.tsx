@@ -49,9 +49,9 @@ describe('Hero', () => {
     expect(p.className).toMatch(/text-body/)
   })
 
-  test('hero fills 76% of the viewport height', () => {
+  test('hero fills 80% of the viewport height', () => {
     const { container } = render(<Hero person={profile.person} />)
-    expect(container.querySelector('section')!.className).toMatch(/min-h-\[76svh\]/)
+    expect(container.querySelector('section')!.className).toMatch(/min-h-\[80svh\]/)
   })
 })
 

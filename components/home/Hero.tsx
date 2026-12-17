@@ -11,7 +11,7 @@ function splitName(name: string): [string, string] {
 export function Hero({ person }: { person: Person }) {
   const [line1, line2] = splitName(person.name)
   return (
-    <Grid as="section" className="min-h-[76svh] content-center items-center gap-y-12 py-12">
+    <Grid as="section" className="min-h-[80svh] content-center items-center gap-y-12 py-12">
       <DotPortrait src={person.portrait} alt={`Portrait of ${person.name}`} initials={person.shortName[0]} className="w-2/3 md:col-span-4 md:col-start-2 md:w-full" />
       <div className="md:col-span-6 md:col-start-7">
         <p data-eyebrow className="flex flex-wrap items-center gap-x-5 gap-y-2 text-body text-muted-2">
