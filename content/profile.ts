@@ -36,6 +36,7 @@ export const profile: Profile = {
       end: '2022-04',
       location: 'Da Nang',
       accent: '#f26f21',
+      logo: '/images/logos/fpt-software.png',
     },
     {
       company: 'Concentrix Malaysia',
@@ -45,6 +46,7 @@ export const profile: Profile = {
       end: '2025-08',
       location: 'Kuala Lumpur',
       accent: '#0b3b4a',
+      logo: '/images/logos/concentrix.png',
     },
     {
       company: 'AvePoint Danang',
@@ -54,6 +56,7 @@ export const profile: Profile = {
       end: null,
       location: 'Da Nang',
       accent: '#e5322d',
+      logo: '/images/logos/avepoint.png',
     },
   ],
 
@@ -91,9 +94,9 @@ export const profile: Profile = {
   ],
 
   education: [
-    { title: 'FPT University', subtitle: "Bachelor's Degree", dates: '2019 – 2023' },
-    { title: 'ISTQB Foundation', subtitle: 'Web Application Testing', dates: '2023' },
-    { title: 'Meta Certified', subtitle: 'Creative Strategy Professional', dates: '2024' },
+    { title: 'FPT University', subtitle: "Bachelor's Degree", dates: '2019 – 2023', logo: '/images/logos/fpt-university.png' },
+    { title: 'ISTQB Foundation', subtitle: 'Web Application Testing', dates: '2023', logo: '/images/logos/fpt-software.png' },
+    { title: 'Meta Certified', subtitle: 'Creative Strategy Professional', dates: '2024', logo: '/images/logos/meta.png' },
   ],
 
   works: [

@@ -38,6 +38,8 @@ export interface Education {
   title: string
   subtitle: string
   dates: string
+  /** local image path; omitted → text only */
+  logo?: string
 }
 
 export interface WorkStep {

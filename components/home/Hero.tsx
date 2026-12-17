@@ -12,7 +12,8 @@ export function Hero({ person }: { person: Person }) {
   const [line1, line2] = splitName(person.name)
   return (
     <Grid as="section" className="items-center gap-y-12 pt-12 pb-24 md:pt-20 md:pb-36">
-      <div className="md:col-span-8">
+      <DotPortrait src={person.portrait} alt={`Portrait of ${person.name}`} initials={person.shortName[0]} className="w-2/3 md:col-span-4 md:col-start-2 md:w-full" />
+      <div className="md:col-span-6 md:col-start-7">
         <p className="text-body font-semibold text-muted-2 md:text-eyebrow">
           {person.role} · {city}
         </p>
@@ -23,7 +24,6 @@ export function Hero({ person }: { person: Person }) {
         </h1>
         <p className="mt-6 text-intro text-muted-2 md:text-subhead">{person.oneLiner}</p>
       </div>
-      <DotPortrait src={person.portrait} alt={`Portrait of ${person.name}`} initials={person.shortName[0]} className="w-2/3 md:col-span-3 md:col-start-10 md:w-full" />
     </Grid>
   )
 }

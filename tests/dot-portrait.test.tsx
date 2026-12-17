@@ -22,6 +22,13 @@ describe('DotPortrait', () => {
     expect(container.querySelector('canvas')).toBeNull()
   })
 
+  test('hero: portrait comes before the text (image left, text right)', () => {
+    const { container } = render(<Hero person={{ ...profile.person, portrait: '/images/portrait.png' }} />)
+    const img = container.querySelector('[data-dot-portrait]')!
+    const h1 = container.querySelector('h1')!
+    expect(img.compareDocumentPosition(h1) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
   test('hero uses the dot portrait when a photo is set', () => {
     const { container } = render(<Hero person={{ ...profile.person, portrait: '/images/portrait.png' }} />)
     expect(container.querySelector('[data-dot-portrait]')).not.toBeNull()

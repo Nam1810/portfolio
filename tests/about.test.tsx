@@ -17,6 +17,12 @@ describe('AboutView', () => {
     expect(imgs[0]).toHaveAttribute('alt', '')
   })
 
+  test('education logo shown when set', () => {
+    const education = profile.education.map((e, i) => (i === 0 ? { ...e, logo: '/images/logos/x.png' } : e))
+    const { container } = render(<AboutView profile={{ ...profile, education }} />)
+    expect(container.querySelectorAll('img[data-edu-logo]')).toHaveLength(1)
+  })
+
   test('all technical and soft skills shown', () => {
     render(<AboutView profile={profile} />)
     for (const s of [...profile.skills, ...profile.softSkills]) {

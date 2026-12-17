@@ -47,6 +47,9 @@ export function AboutView({ profile }: { profile: Profile }) {
           {education.map((e) => (
             <li key={e.title}>
               <Tile className="flex flex-col gap-6">
+                {e.logo && (
+                  <Image data-edu-logo src={e.logo} alt="" width={40} height={40} className="size-10 rounded-xl bg-paper object-contain p-1" />
+                )}
                 <p className="text-body font-semibold">{e.title}</p>
                 <p className="text-body-sm text-muted">
                   {e.subtitle} · {e.dates}

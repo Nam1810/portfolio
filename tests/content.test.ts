@@ -80,6 +80,12 @@ describe('validateProfile', () => {
     expect(validateProfile(p, () => false).join('\n')).toMatch(/languages\[0\]\.flag.*not found in public\//)
   })
 
+  test('checks education logo images too', () => {
+    const p = clone()
+    p.education[0] = { ...p.education[0], logo: '/images/logos/zz.png' }
+    expect(validateProfile(p, () => false).join('\n')).toMatch(/education\[0\]\.logo.*not found in public\//)
+  })
+
   test('present image files pass', () => {
     const p = clone()
     p.person.portrait = '/images/me.jpg'
