@@ -1,0 +1,56 @@
+import { describe, expect, test } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import { profile } from '@/content/profile'
+import { AboutView } from '@/components/about/AboutView'
+
+describe('AboutView', () => {
+  test('greeting uses short name', () => {
+    render(<AboutView profile={profile} />)
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Hi, I’m Nam.')
+  })
+
+  test('all technical and soft skills shown', () => {
+    render(<AboutView profile={profile} />)
+    for (const s of [...profile.skills, ...profile.softSkills]) {
+      expect(screen.getByText(s)).toBeInTheDocument()
+    }
+  })
+
+  test('one labelled meter per language', () => {
+    render(<AboutView profile={profile} />)
+    expect(screen.getAllByRole('progressbar')).toHaveLength(3)
+    expect(screen.getByRole('progressbar', { name: 'English' })).toBeInTheDocument()
+    expect(screen.getByText('Professional working (C1/C2)')).toBeInTheDocument()
+  })
+
+  test('education tiles', () => {
+    render(<AboutView profile={profile} />)
+    for (const e of profile.education) expect(screen.getByText(e.title)).toBeInTheDocument()
+  })
+
+  test('Download CV is an inert button while cvUrl is null', () => {
+    render(<AboutView profile={profile} />)
+    expect(screen.getByRole('button', { name: 'Download CV' })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /Download CV/ })).toBeNull()
+  })
+
+  test('Download CV becomes a link when cvUrl is set', () => {
+    const p = { ...profile, person: { ...profile.person, cvUrl: 'https://drive.google.com/file/x' } }
+    render(<AboutView profile={p} />)
+    expect(screen.getByRole('link', { name: /Download CV/ })).toHaveAttribute('href', 'https://drive.google.com/file/x')
+  })
+
+  test('Email is a labelled mailto button, address not shown', () => {
+    render(<AboutView profile={profile} />)
+    expect(screen.getByRole('link', { name: /^Email/ })).toHaveAttribute('href', `mailto:${profile.person.email}`)
+    expect(screen.queryByText(profile.person.email, { exact: false })).toBeNull()
+  })
+
+  test('LinkedIn is a labelled new-tab button, URL not shown', () => {
+    render(<AboutView profile={profile} />)
+    const link = screen.getByRole('link', { name: /^LinkedIn/ })
+    expect(link).toHaveAttribute('href', profile.person.linkedin)
+    expect(link).toHaveAttribute('target', '_blank')
+    expect(screen.queryByText(/linkedin\.com/)).toBeNull()
+  })
+})
