@@ -17,6 +17,7 @@ export const profile: Profile = {
   person: {
     name: 'Nguyen Phuong Nam',
     shortName: 'Nam',
+    brand: 'Lz Nam',
     role: 'Technical Support Engineer',
     location: 'Da Nang, Viet Nam',
     available: true,

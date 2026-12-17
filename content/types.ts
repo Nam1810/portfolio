@@ -1,6 +1,8 @@
 export interface Person {
   name: string
   shortName: string
+  /** nav wordmark, e.g. 'Lz Nam' */
+  brand: string
   role: string
   location: string
   /** true → blinking green 'available' dot in hero */
