@@ -17,7 +17,7 @@ const metric = (w: Work) => w.steps.result.bigNumber ?? w.coverFallback.text
 
 /**
  * Outcome rows. On hover devices a cover preview follows the cursor with a spring lag,
- * tilts with speed, opens with a clip reveal and rolls between works. Reduced motion: no lag/tilt.
+ * tilts with speed, opens with a clip reveal and crossfades between works. Reduced motion: no lag/tilt.
  */
 export function WorkRows({ works }: { works: Work[] }) {
   const wrap = useRef<HTMLDivElement>(null)
@@ -108,12 +108,14 @@ export function WorkRows({ works }: { works: Work[] }) {
             opacity: shown ? 1 : undefined,
           }}
         >
-          <div
-            className="motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.7,0,0.2,1)]"
-            style={{ transform: `translateY(-${slide * H}px)` }}
-          >
-            {works.map((w) => (
-              <div key={w.slug} data-preview-slide style={{ height: H }}>
+          <div className="relative size-full">
+            {works.map((w, i) => (
+              <div
+                key={w.slug}
+                data-preview-slide
+                className="absolute inset-0 transition-opacity duration-300 ease-out"
+                style={{ opacity: i === slide ? 1 : 0 }}
+              >
                 <Cover image={w.cover} alt="" fallback={w.coverFallback} className="size-full rounded-none" />
               </div>
             ))}

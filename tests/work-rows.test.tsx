@@ -25,6 +25,13 @@ describe('WorkRows', () => {
     expect(preview.querySelectorAll('[data-preview-slide]')).toHaveLength(works.length)
   })
 
+  test('slides crossfade: only the current one is visible', () => {
+    const { container } = render(<WorkRows works={works} />)
+    const slides = [...container.querySelectorAll<HTMLElement>('[data-preview-slide]')]
+    expect(slides.map((s) => s.style.opacity)).toEqual(works.map((_, i) => (i === 0 ? '1' : '0')))
+    expect(slides[0].className).toMatch(/transition-opacity/)
+  })
+
   test('preview only on devices that hover', () => {
     const { container } = render(<WorkRows works={works} />)
     expect(container.querySelector('[data-preview]')!.className).toMatch(/hidden/)
