@@ -8,6 +8,8 @@ export interface TimelineItem {
   widthPct: number
   yearsLabel: string
   labelAlign: 'start' | 'end'
+  /** end null = job still running (gets the live dot) */
+  current: boolean
 }
 
 const monthIndex = (ym: string) => {
@@ -42,6 +44,7 @@ export function computeTimeline(exp: Experience[], now: Date): { startYear: numb
       widthPct: ((end + 1 - s) / total) * 100,
       yearsLabel: yearsLabel(e.start, e.end),
       labelAlign: leftPct > 70 ? 'end' : 'start',
+      current: e.end === null,
     }
   })
 

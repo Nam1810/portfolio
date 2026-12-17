@@ -6,7 +6,7 @@ import { AboutView } from '@/components/about/AboutView'
 describe('AboutView', () => {
   test('greeting uses short name', () => {
     render(<AboutView profile={profile} />)
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Hi, I’m Nam.')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/^Hi, I’m Nam$/)
   })
 
   test('all technical and soft skills shown', () => {
@@ -53,4 +53,9 @@ describe('AboutView', () => {
     expect(link).toHaveAttribute('target', '_blank')
     expect(screen.queryByText(/linkedin\.com/)).toBeNull()
   })
+})
+
+test('no flag emoji', () => {
+  const { container } = render(<AboutView profile={profile} />)
+  expect(container.textContent).not.toMatch(/\p{Regional_Indicator}/u)
 })

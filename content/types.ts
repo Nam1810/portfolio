@@ -27,7 +27,6 @@ export interface Experience {
 
 export interface Language {
   name: string
-  flag: string
   levelLabel: string
   /** 0–1 */
   level: number

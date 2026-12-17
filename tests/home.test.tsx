@@ -36,3 +36,12 @@ describe('Timeline', () => {
     expect(bar.style.left).toBe('0%')
   })
 })
+
+describe('Timeline live dot (signature)', () => {
+  test('exactly one live dot, on the current job', () => {
+    const { container } = render(<Timeline experience={profile.experience} now={now} />)
+    const dots = container.querySelectorAll('[data-live]')
+    expect(dots).toHaveLength(1)
+    expect(dots[0].closest('li')).toHaveTextContent('AvePoint')
+  })
+})

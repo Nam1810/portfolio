@@ -51,3 +51,16 @@ describe('WorkDetail', () => {
     expect(screen.queryByText('Next work')).toBeNull()
   })
 })
+
+describe('unslop polish', () => {
+  test('steps without an image render no empty media tile', () => {
+    const { container } = render(<WorkDetail work={works[0]} next={null} />)
+    // only the result step has media (its big number)
+    expect(container.querySelectorAll('[data-step-media]')).toHaveLength(1)
+  })
+
+  test('work tag is quiet text, not a pill', () => {
+    render(<WorksGrid works={works} />)
+    expect(screen.getByText(works[0].tag).closest('[data-slot="badge"]')).toBeNull()
+  })
+})

@@ -62,7 +62,7 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 - eyebrow + heading "Works"
 - 1st work full width; rest 2-up (6+6 cols); mobile 1-up
 - card = cover + title + 1 tag pill; no description; whole card links
-- cover fallback (no image): color/gradient + bold short text (`−20%`, `GTM`, `RCA`)
+- cover fallback (no image): flat color (≤6% tone shift) + semibold short text (`−20%`, `GTM`, `RCA`)
 
 ### Work detail `/works/[slug]`
 1. eyebrow `company · year`; big title; one-line summary
@@ -74,7 +74,7 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 ### About
 1. "Hi, I'm Nam." + 2-line bio + portrait
 2. "What I work with": all skill pills
-3. languages: flag · name · level bar · level text
+3. languages: name · level bar · level text (no flag emoji: render as letters on Windows)
 4. education: soft tiles
 5. buttons: Download CV · Email ↗ · LinkedIn ↗
 
@@ -85,7 +85,7 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 - `person`: name, shortName, role, location, oneLiner, bio, portrait, email, linkedin, cvUrl (`string|null`)
 - `experience[]`: company, shortName, role, start `YYYY-MM`, end `YYYY-MM|null`, location, accent, logo?
 - `skills[]`, `softSkills[]`
-- `languages[]`: name, flag, levelLabel, level 0–1
+- `languages[]`: name, levelLabel, level 0–1
 - `education[]`: title, subtitle, dates
 - `works[]`: slug, title, summary, tag, company, year, placeholder bool, cover?, coverFallback {text, color}, facts {role, team, tools, result}, steps {problem, did, result: {text, image?}}
 
@@ -115,7 +115,7 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 3. Dynamics 365 root causes — AvePoint — cover `RCA`
 
 ## Assets
-- portrait, company logos, work covers/images: not supplied → placeholder visuals (gradient / letter mark). AGENT
+- portrait, company logos, work covers/images: not supplied → placeholder visuals (portrait: grey tile + initial; logos: letter mark; covers: flat color). AGENT
 - CV file: none in repo
 
 ## Download CV button — DECIDED (OWNER)
@@ -134,3 +134,10 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 - a11y: semantic headings, alt text from content, contrast, focus styles
 - `metadataBase` from env var, fallback localhost
 - README: short "edit content" section → content file + `public/`
+
+## Visual polish (unslop pass) — DECIDED (OWNER approved)
+- weights: headlines 600, body/labels 400–500; no 700+
+- copy: headlines, one-liners, summaries, step texts end without a period; paragraphs keep them
+- signature: green live dot (`--color-live` #30a46c) on the current job's timeline label only
+- step with no image → text only, no empty tile
+- work tags: muted text, not pills; covers: no hover scale (opacity step)

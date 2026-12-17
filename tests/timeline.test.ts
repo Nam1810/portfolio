@@ -53,3 +53,10 @@ describe('computeTimeline', () => {
     expect(byName('FPT Software').labelAlign).toBe('start')
   })
 })
+
+describe('current job flag', () => {
+  test('only the job with end null is current', () => {
+    const items = computeTimeline(profile.experience, now).items
+    expect(items.map((i) => i.current)).toEqual([false, false, true])
+  })
+})

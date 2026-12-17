@@ -3,22 +3,25 @@ import Link from 'next/link'
 import type { Work, WorkStep } from '@/content/types'
 import { Cover, Grid, Section, Tile } from '@/components/ds'
 
+/** Image, or the big number tile. Nothing at all when the step has neither (no empty boxes). */
 function StepMedia({ step, big }: { step: WorkStep; big?: string }) {
   if (step.image) {
     return (
-      <div className="relative h-56 overflow-hidden rounded-media md:h-64">
+      <div data-step-media className="relative h-56 overflow-hidden rounded-media md:h-64">
         <Image src={step.image} alt="" fill sizes="(min-width: 768px) 60vw, 100vw" className="object-cover" />
       </div>
     )
   }
   if (big) {
     return (
-      <Tile tone="dark" className="flex h-56 items-center justify-center md:h-64">
-        <span className="text-7xl font-bold tracking-[-0.04em]">{big}</span>
-      </Tile>
+      <div data-step-media>
+        <Tile tone="dark" className="flex h-56 items-center justify-center md:h-64">
+          <span className="text-7xl font-semibold tracking-[-0.04em] tabular-nums">{big}</span>
+        </Tile>
+      </div>
     )
   }
-  return <Tile className="h-56 md:h-64" />
+  return null
 }
 
 export function WorkDetail({ work, next }: { work: Work; next: Work | null }) {
@@ -41,7 +44,7 @@ export function WorkDetail({ work, next }: { work: Work; next: Work | null }) {
           <p className="text-[15px] font-medium text-muted">
             {work.company} · {work.year}
           </p>
-          <h1 className="mt-4 text-display-sm font-bold text-balance md:text-title">{work.title}</h1>
+          <h1 className="mt-4 text-display-sm font-semibold text-balance md:text-title">{work.title}</h1>
           <p className="mt-6 text-lede text-muted-2">{work.summary}</p>
         </div>
       </Grid>
@@ -55,24 +58,29 @@ export function WorkDetail({ work, next }: { work: Work; next: Work | null }) {
           {facts.map(([k, v]) => (
             <div key={k}>
               <dt className="text-[13px] text-muted">{k}</dt>
-              <dd className="mt-1.5 text-[17px] font-semibold">{v}</dd>
+              <dd className="mt-1.5 text-[17px] font-medium">{v}</dd>
             </div>
           ))}
         </dl>
       </Section>
 
       <Section className="gap-y-20 md:gap-y-24">
-        {steps.map(([label, step, big]) => (
-          <div key={label} className="grid grid-cols-1 items-center gap-6 md:col-span-12 md:grid-cols-12">
-            <div className="md:col-span-4">
-              <h2 className="text-[13px] text-muted">{label}</h2>
-              <p className="mt-2.5 text-statement font-semibold text-balance">{step.text}</p>
+        {steps.map(([label, step, big]) => {
+          const hasMedia = Boolean(step.image || big)
+          return (
+            <div key={label} className="grid grid-cols-1 items-center gap-6 md:col-span-12 md:grid-cols-12">
+              <div className={hasMedia ? 'md:col-span-4' : 'md:col-span-8'}>
+                <h2 className="text-[13px] text-muted">{label}</h2>
+                <p className="mt-2.5 text-statement font-medium text-balance">{step.text}</p>
+              </div>
+              {hasMedia ? (
+                <div className="md:col-span-7 md:col-start-6">
+                  <StepMedia step={step} big={big} />
+                </div>
+              ) : null}
             </div>
-            <div className="md:col-span-7 md:col-start-6">
-              <StepMedia step={step} big={big} />
-            </div>
-          </div>
-        ))}
+          )
+        })}
       </Section>
 
       {next ? (
@@ -81,7 +89,7 @@ export function WorkDetail({ work, next }: { work: Work; next: Work | null }) {
             <span className="text-[15px] text-muted">Next work</span>
             <Link
               href={`/works/${next.slug}`}
-              className="rounded-md text-lg font-semibold focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none motion-safe:transition-opacity hover:opacity-70"
+              className="rounded-md text-lg font-medium focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none motion-safe:transition-opacity hover:opacity-70"
             >
               {next.title} →
             </Link>

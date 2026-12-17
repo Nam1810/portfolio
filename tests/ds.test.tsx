@@ -68,6 +68,11 @@ describe('Cover', () => {
 })
 
 describe('Portrait', () => {
+  test('placeholder shows initials, not an empty gradient', () => {
+    render(<Portrait src={null} alt="Portrait of Nam" initials="N" />)
+    expect(screen.getByRole('img', { name: 'Portrait of Nam' })).toHaveTextContent('N')
+  })
+
   test('null src → labelled placeholder, no <img>', () => {
     const { container } = render(<Portrait src={null} alt="Portrait of Nam" />)
     expect(screen.getByRole('img', { name: 'Portrait of Nam' })).toBeInTheDocument()

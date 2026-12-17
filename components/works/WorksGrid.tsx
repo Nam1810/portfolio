@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { Work } from '@/content/types'
-import { Cover, Pill } from '@/components/ds'
+import { Cover } from '@/components/ds'
 import { cn } from '@/lib/utils'
 
 /** First work featured full width, rest in pairs. Title + tag only. */
@@ -18,13 +18,13 @@ export function WorksGrid({ works }: { works: Work[] }) {
               alt={`${work.title} cover`}
               fallback={work.coverFallback}
               className={cn(
-                'motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.01]',
+                'motion-safe:transition-opacity motion-safe:duration-200 group-hover:opacity-90',
                 i === 0 ? 'h-64 md:h-[380px]' : 'h-56 md:h-[280px]',
               )}
             />
             <div className="mt-4 flex items-baseline justify-between gap-4">
-              <h2 className="text-xl font-semibold tracking-[-0.02em]">{work.title}</h2>
-              <Pill>{work.tag}</Pill>
+              <h2 className="text-xl font-medium tracking-[-0.02em]">{work.title}</h2>
+              <span className="shrink-0 text-sm text-muted">{work.tag}</span>
             </div>
           </Link>
         </li>

@@ -18,7 +18,7 @@ export function Nav({ shortName }: { shortName: string }) {
   const pathname = usePathname()
   return (
     <header className="mx-auto flex w-full max-w-[1280px] items-center justify-between px-6 py-6 md:px-14">
-      <Link href="/" className="rounded-md text-sm font-semibold text-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none">
+      <Link href="/" className="rounded-md text-sm font-medium text-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none">
         {shortName}
       </Link>
       <nav aria-label="Main">

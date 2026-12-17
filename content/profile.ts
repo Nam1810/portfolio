@@ -2,11 +2,12 @@
  * SINGLE SOURCE OF SITE CONTENT (AI-agent notes)
  * - edit here only; pages/components read from `profile`
  * - images: put files in public/images/, reference as '/images/<file>' (no remote URLs; pnpm test fails if missing)
- * - person.portrait null → gradient placeholder
+ * - person.portrait null → grey tile with initial (shortName[0])
  * - person.cvUrl null → "Download CV" button renders but does nothing; set a URL (e.g. Google Drive) to activate
  * - experience: chronological ascending; end null = current job; dates YYYY-MM
  * - homeSkills: must be a subset of skills
  * - works[].placeholder true = filler text, replace with real case study; slug = URL /works/<slug>
+ * - copy: headlines, one-liners, summaries, step texts end WITHOUT a period; bio (paragraph) keeps them
  * - phone number: never add (validateProfile rejects phone-like strings)
  * - run `pnpm test` after edits: validateProfile guards the shape
  */
@@ -18,7 +19,7 @@ export const profile: Profile = {
     shortName: 'Nam',
     role: 'Technical Support Engineer',
     location: 'Da Nang, Viet Nam',
-    oneLiner: 'I keep SaaS platforms running.',
+    oneLiner: 'I keep SaaS platforms running',
     bio: 'Software engineering grad turned support engineer. I find out why systems break, then write the playbook so they break less.',
     portrait: null,
     email: 'namnguyen181001@gmail.com',
@@ -84,9 +85,9 @@ export const profile: Profile = {
   ],
 
   languages: [
-    { name: 'Vietnamese', flag: '🇻🇳', levelLabel: 'Native', level: 1 },
-    { name: 'English', flag: '🇬🇧', levelLabel: 'Professional working (C1/C2)', level: 0.9 },
-    { name: 'Japanese', flag: '🇯🇵', levelLabel: 'Intermediate', level: 0.55 },
+    { name: 'Vietnamese', levelLabel: 'Native', level: 1 },
+    { name: 'English', levelLabel: 'Professional working (C1/C2)', level: 0.9 },
+    { name: 'Japanese', levelLabel: 'Intermediate', level: 0.55 },
   ],
 
   education: [
@@ -99,7 +100,7 @@ export const profile: Profile = {
     {
       slug: 'incident-sops',
       title: 'SOPs that made incidents faster to fix',
-      summary: 'Turning repeated firefights into a playbook.',
+      summary: 'Turning repeated firefights into a playbook',
       tag: 'Process',
       company: 'Concentrix',
       year: 2024,
@@ -112,15 +113,15 @@ export const profile: Profile = {
         result: '−20% resolution time',
       },
       steps: {
-        problem: { text: 'The same P1/P2 issues were solved from scratch every time.' },
-        did: { text: 'Wrote step-by-step SOPs from real defect analyses.' },
-        result: { text: 'Faster fixes and faster onboarding for new hires.', bigNumber: '−20%' },
+        problem: { text: 'The same P1/P2 issues were solved from scratch every time' },
+        did: { text: 'Wrote step-by-step SOPs from real defect analyses' },
+        result: { text: 'Faster fixes and faster onboarding for new hires', bigNumber: '−20%' },
       },
     },
     {
       slug: 'gtm-tracking',
       title: 'Fixing ad tracking with JavaScript',
-      summary: 'Making conversion data trustworthy again.',
+      summary: 'Making conversion data trustworthy again',
       tag: 'Tracking',
       company: 'Concentrix',
       year: 2024,
@@ -133,15 +134,15 @@ export const profile: Profile = {
         result: 'Cleaner ad data',
       },
       steps: {
-        problem: { text: 'Ad conversions were missing or counted twice.' },
-        did: { text: 'Added custom JavaScript in GTM and checked server-side payloads.' },
-        result: { text: 'Clients could trust their numbers again.' },
+        problem: { text: 'Ad conversions were missing or counted twice' },
+        did: { text: 'Added custom JavaScript in GTM and checked server-side payloads' },
+        result: { text: 'Clients could trust their numbers again' },
       },
     },
     {
       slug: 'dynamics-rca',
       title: 'Dynamics 365 root causes',
-      summary: 'Finding why data flows break, not just patching them.',
+      summary: 'Finding why data flows break, not just patching them',
       tag: 'Incidents',
       company: 'AvePoint',
       year: 2026,
@@ -154,9 +155,9 @@ export const profile: Profile = {
         result: 'Faster resolutions',
       },
       steps: {
-        problem: { text: 'Dynamics 365 errors and data-flow disruptions kept escalating.' },
-        did: { text: 'Ran root cause analysis on each incident and documented the findings.' },
-        result: { text: 'Engineering got clear causes, so fixes landed sooner.' },
+        problem: { text: 'Dynamics 365 errors and data-flow disruptions kept escalating' },
+        did: { text: 'Ran root cause analysis on each incident and documented the findings' },
+        result: { text: 'Engineering got clear causes, so fixes landed sooner' },
       },
     },
   ],

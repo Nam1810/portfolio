@@ -74,9 +74,9 @@ export const fixture: Profile = {
   ],
 
   languages: [
-    { name: 'Vietnamese', flag: '🇻🇳', levelLabel: 'Native', level: 1 },
-    { name: 'English', flag: '🇬🇧', levelLabel: 'Professional working (C1/C2)', level: 0.9 },
-    { name: 'Japanese', flag: '🇯🇵', levelLabel: 'Intermediate', level: 0.55 },
+    { name: 'Vietnamese', levelLabel: 'Native', level: 1 },
+    { name: 'English', levelLabel: 'Professional working (C1/C2)', level: 0.9 },
+    { name: 'Japanese', levelLabel: 'Intermediate', level: 0.55 },
   ],
 
   education: [

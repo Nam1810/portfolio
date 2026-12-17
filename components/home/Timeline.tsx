@@ -11,7 +11,7 @@ function Mark({ item }: { item: TimelineItem }) {
   return (
     <span
       aria-hidden="true"
-      className="flex size-10 shrink-0 items-center justify-center rounded-xl text-sm font-bold text-paper"
+      className="flex size-10 shrink-0 items-center justify-center rounded-xl text-sm font-semibold text-paper"
       style={{ background: item.accent }}
     >
       {item.shortName[0]}
@@ -43,13 +43,21 @@ export function Timeline({ experience, now }: { experience: Experience[]; now: D
                 />
               </div>
               <div
-                className={`mt-3 flex items-center gap-3 md:absolute md:top-5 md:mt-0 ${item.labelAlign === 'end' ? 'md:flex-row-reverse md:text-right' : ''}`}
+                className={`mt-3 flex items-center gap-3 md:absolute md:top-5 md:mt-0 ${item.labelAlign === 'end' ? 'md:flex-row-reverse md:text-right [&_p]:md:justify-end' : ''}`}
                 style={labelStyle(item)}
               >
                 <Mark item={item} />
                 <div>
-                  <p className="text-sm font-semibold whitespace-nowrap">{item.shortName}</p>
-                  <p className="mt-0.5 text-xs whitespace-nowrap text-muted">{item.yearsLabel}</p>
+                  <p className="text-sm font-medium whitespace-nowrap">{item.shortName}</p>
+                  <p className="mt-0.5 flex items-center gap-1.5 text-xs whitespace-nowrap text-muted tabular-nums">
+                    {item.current ? (
+                      <>
+                        <span data-live aria-hidden="true" className="size-1.5 rounded-full bg-live" />
+                        <span className="sr-only">Current role, </span>
+                      </>
+                    ) : null}
+                    {item.yearsLabel}
+                  </p>
                 </div>
               </div>
             </li>

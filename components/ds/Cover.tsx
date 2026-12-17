@@ -30,12 +30,12 @@ export function Cover({ image, alt, fallback, className }: CoverProps) {
       role="img"
       aria-label={alt}
       className={cn('relative overflow-hidden rounded-tile', className)}
-      style={{ background: `linear-gradient(140deg, ${fallback.color}, color-mix(in oklch, ${fallback.color}, white 22%))` }}
+      style={{ background: `linear-gradient(140deg, ${fallback.color}, color-mix(in oklch, ${fallback.color}, black 6%))` }}
     >
       <span
         aria-hidden="true"
         className={cn(
-          'absolute bottom-5 left-7 text-5xl font-bold tracking-[-0.04em] md:text-7xl',
+          'absolute bottom-5 left-7 text-5xl font-semibold tracking-[-0.04em] md:text-7xl',
           isLight(fallback.color) ? 'text-ink' : 'text-paper',
         )}
       >
