@@ -1,4 +1,4 @@
-import { MapPin } from 'lucide-react'
+import { MapPinIcon } from '@heroicons/react/20/solid'
 import type { Person } from '@/content/types'
 import { DotPortrait, Grid } from '@/components/ds'
 
@@ -11,21 +11,24 @@ function splitName(name: string): [string, string] {
 export function Hero({ person }: { person: Person }) {
   const [line1, line2] = splitName(person.name)
   return (
-    <Grid as="section" className="min-h-[90svh] content-center items-center gap-y-12 py-12">
+    <Grid as="section" className="min-h-[76svh] content-center items-center gap-y-12 py-12">
       <DotPortrait src={person.portrait} alt={`Portrait of ${person.name}`} initials={person.shortName[0]} className="w-2/3 md:col-span-4 md:col-start-2 md:w-full" />
       <div className="md:col-span-6 md:col-start-7">
-        <p className="flex flex-wrap items-center gap-x-6 gap-y-2 text-body font-semibold text-muted-2 md:text-eyebrow">
-          <span className="inline-flex items-center gap-2.5">
+        <p data-eyebrow className="flex flex-wrap items-center gap-x-5 gap-y-2 text-body text-muted-2">
+          <span className="inline-flex items-center gap-2">
             {person.available && (
               <>
-                <span data-live aria-hidden="true" className="size-2 rounded-full bg-live motion-safe:animate-pulse" />
+                <span aria-hidden="true" className="relative flex size-2">
+                  <span data-live-ping className="absolute inline-flex size-full rounded-full bg-live opacity-75 motion-safe:animate-ping" />
+                  <span data-live className="relative inline-flex size-2 rounded-full bg-live" />
+                </span>
                 <span className="sr-only">Available for work,</span>
               </>
             )}
             <span>{person.role}</span>
           </span>
-          <span className="inline-flex items-center gap-1.5">
-            <MapPin aria-hidden="true" className="size-[1em] text-pin" strokeWidth={2.25} />
+          <span className="inline-flex items-center gap-1">
+            <MapPinIcon data-pin aria-hidden="true" className="size-[1.1em] text-pin" />
             <span>{person.openTo}</span>
           </span>
         </p>

@@ -24,8 +24,9 @@ describe('Hero', () => {
 
   test('available → blinking live dot (motion-safe) + sr text', () => {
     const { container } = render(<Hero person={profile.person} />)
-    const dot = container.querySelector('[data-live]')!
-    expect(dot.className).toMatch(/motion-safe:animate-/)
+    expect(container.querySelector('[data-live]')).not.toBeNull()
+    // ping halo = the blink; motion-safe so reduced motion gets a still dot
+    expect(container.querySelector('[data-live-ping]')!.className).toMatch(/motion-safe:animate-ping/)
     expect(screen.getByText('Available for work,')).toHaveClass('sr-only')
   })
 
@@ -34,14 +35,23 @@ describe('Hero', () => {
     expect(container.querySelector('[data-live]')).toBeNull()
   })
 
-  test('location line uses the lucide map pin', () => {
+  test('location line uses a filled (solid) map pin from heroicons', () => {
     const { container } = render(<Hero person={profile.person} />)
-    expect(container.querySelector('svg.lucide-map-pin')).not.toBeNull()
+    const pin = container.querySelector('svg[data-pin]')!
+    expect(pin).toHaveAttribute('fill', 'currentColor')
+    expect(pin).toHaveAttribute('aria-hidden', 'true')
   })
 
-  test('hero fills 90% of the viewport height', () => {
+  test('eyebrow is regular body size, not semibold eyebrow', () => {
     const { container } = render(<Hero person={profile.person} />)
-    expect(container.querySelector('section')!.className).toMatch(/min-h-\[90svh\]/)
+    const p = container.querySelector('[data-eyebrow]')!
+    expect(p.className).not.toMatch(/font-semibold|md:text-eyebrow/)
+    expect(p.className).toMatch(/text-body/)
+  })
+
+  test('hero fills 76% of the viewport height', () => {
+    const { container } = render(<Hero person={profile.person} />)
+    expect(container.querySelector('section')!.className).toMatch(/min-h-\[76svh\]/)
   })
 })
 
