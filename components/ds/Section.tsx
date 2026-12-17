@@ -12,7 +12,7 @@ interface SectionProps {
 export function Section({ label, className, children }: SectionProps) {
   return (
     <Grid as="section" className={cn('gap-y-6 pb-20 md:pb-28', className)}>
-      {label ? <h2 className="text-sm font-medium text-muted md:col-span-12">{label}</h2> : null}
+      {label ? <h2 className="text-eyebrow font-semibold md:col-span-12">{label}</h2> : null}
       {children}
     </Grid>
   )

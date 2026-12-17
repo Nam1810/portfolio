@@ -7,9 +7,9 @@ export function AboutView({ profile }: { profile: Profile }) {
     <>
       <Grid as="section" className="items-center gap-y-12 pt-12 pb-24 md:pt-20 md:pb-28">
         <div className="md:col-span-7">
-          <p className="text-[15px] font-medium text-muted">About me</p>
-          <h1 className="mt-4 text-display-sm font-semibold md:text-title">Hi, I’m {person.shortName}</h1>
-          <p className="mt-6 max-w-[34rem] text-lede text-muted-2">{person.bio}</p>
+          <p className="text-body font-semibold text-muted-2 md:text-eyebrow">About me</p>
+          <h1 className="mt-4 text-headline-sm font-semibold md:text-headline">Hi, I’m {person.shortName}</h1>
+          <p className="mt-6 max-w-[34rem] text-intro text-muted-2">{person.bio}</p>
         </div>
         <Portrait src={person.portrait} alt={`Portrait of ${person.name}`} initials={person.shortName[0]} className="w-2/3 md:col-span-4 md:col-start-9 md:w-full" />
       </Grid>
@@ -28,11 +28,11 @@ export function AboutView({ profile }: { profile: Profile }) {
         <ul className="grid grid-cols-1 gap-10 md:col-span-12 md:grid-cols-3 md:gap-6">
           {languages.map((l) => (
             <li key={l.name}>
-              <p className="text-[17px] font-medium">{l.name}</p>
+              <p className="text-body font-semibold">{l.name}</p>
               <div className="mt-3">
                 <Meter value={l.level} label={l.name} />
               </div>
-              <p className="mt-2 text-[13px] text-muted">{l.levelLabel}</p>
+              <p className="mt-2 text-body-sm text-muted">{l.levelLabel}</p>
             </li>
           ))}
         </ul>
@@ -43,8 +43,8 @@ export function AboutView({ profile }: { profile: Profile }) {
           {education.map((e) => (
             <li key={e.title}>
               <Tile className="flex flex-col gap-6">
-                <p className="text-[17px] font-medium tracking-[-0.01em]">{e.title}</p>
-                <p className="text-[13px] text-muted">
+                <p className="text-body font-semibold">{e.title}</p>
+                <p className="text-body-sm text-muted">
                   {e.subtitle} · {e.dates}
                 </p>
               </Tile>

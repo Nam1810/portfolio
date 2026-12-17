@@ -35,7 +35,7 @@ export function Cover({ image, alt, fallback, className }: CoverProps) {
       <span
         aria-hidden="true"
         className={cn(
-          'absolute bottom-5 left-7 text-5xl font-semibold tracking-[-0.04em] md:text-7xl',
+          'absolute bottom-6 left-7 text-headline-sm font-semibold md:text-headline',
           isLight(fallback.color) ? 'text-ink' : 'text-paper',
         )}
       >

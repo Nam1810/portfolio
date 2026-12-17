@@ -136,7 +136,7 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 - README: short "edit content" section → content file + `public/`
 
 ## Visual polish (unslop pass) — DECIDED (OWNER approved)
-- weights: headlines 600, body/labels 400–500; no 700+
+- type: Apple (apple.com) scale + weights 400/600 only — tokens in app/globals.css; enforced by tests/type-system.test.tsx (OWNER)
 - copy: headlines, one-liners, summaries, step texts end without a period; paragraphs keep them
 - signature: green live dot (`--color-live` #30a46c) on the current job's timeline label only
 - step with no image → text only, no empty tile

@@ -11,7 +11,7 @@ function Mark({ item }: { item: TimelineItem }) {
   return (
     <span
       aria-hidden="true"
-      className="flex size-10 shrink-0 items-center justify-center rounded-xl text-sm font-semibold text-paper"
+      className="flex size-10 shrink-0 items-center justify-center rounded-xl text-body font-semibold text-paper"
       style={{ background: item.accent }}
     >
       {item.shortName[0]}
@@ -31,7 +31,7 @@ export function Timeline({ experience, now }: { experience: Experience[]; now: D
   return (
     <Grid as="section" className="pb-20 md:pb-28">
       <div className="md:col-span-12">
-        <h2 className="mb-7 text-sm font-medium text-muted">{startYear} → Now</h2>
+        <h2 className="mb-7 text-eyebrow font-semibold">{startYear} → Now</h2>
         <ol className="relative flex flex-col gap-7 md:block md:h-[96px]">
           {items.map((item) => (
             <li key={item.shortName} className="relative md:absolute md:inset-x-0 md:top-0">
@@ -48,8 +48,8 @@ export function Timeline({ experience, now }: { experience: Experience[]; now: D
               >
                 <Mark item={item} />
                 <div>
-                  <p className="text-sm font-medium whitespace-nowrap">{item.shortName}</p>
-                  <p className="mt-0.5 flex items-center gap-1.5 text-xs whitespace-nowrap text-muted tabular-nums">
+                  <p className="text-body font-semibold whitespace-nowrap">{item.shortName}</p>
+                  <p className="mt-0.5 flex items-center gap-1.5 text-body-sm whitespace-nowrap text-muted tabular-nums">
                     {item.current ? (
                       <>
                         <span data-live aria-hidden="true" className="size-1.5 rounded-full bg-live" />

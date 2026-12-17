@@ -23,8 +23,8 @@ export function WorksGrid({ works }: { works: Work[] }) {
               )}
             />
             <div className="mt-4 flex items-baseline justify-between gap-4">
-              <h2 className="text-xl font-medium tracking-[-0.02em]">{work.title}</h2>
-              <span className="shrink-0 text-sm text-muted">{work.tag}</span>
+              <h2 className="text-eyebrow font-semibold">{work.title}</h2>
+              <span className="shrink-0 text-body-sm text-muted">{work.tag}</span>
             </div>
           </Link>
         </li>

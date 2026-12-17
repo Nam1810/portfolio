@@ -11,7 +11,7 @@ interface ButtonProps {
 }
 
 const base =
-  'h-auto rounded-full border-0 px-5 py-2.5 text-sm font-medium focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 motion-safe:transition-colors'
+  'h-auto rounded-full border-0 px-[22px] py-3 text-body font-normal focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 motion-safe:transition-colors'
 const variants = {
   primary: 'bg-ink text-paper hover:bg-ink/85',
   secondary: 'bg-surface text-ink hover:bg-[#e8e8ed]',

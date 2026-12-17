@@ -18,11 +18,11 @@ export function Nav({ shortName }: { shortName: string }) {
   const pathname = usePathname()
   return (
     <header className="mx-auto flex w-full max-w-[1280px] items-center justify-between px-6 py-6 md:px-14">
-      <Link href="/" className="rounded-md text-sm font-medium text-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none">
+      <Link href="/" className="rounded-md text-eyebrow font-semibold text-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none">
         {shortName}
       </Link>
       <nav aria-label="Main">
-        <ul className="flex gap-7 text-sm">
+        <ul className="flex gap-6 text-caption">
           {LINKS.map(({ href, label }) => {
             const active = isActive(pathname, href)
             return (
@@ -32,7 +32,7 @@ export function Nav({ shortName }: { shortName: string }) {
                   aria-current={active ? 'page' : undefined}
                   className={cn(
                     'rounded-md focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none motion-safe:transition-colors',
-                    active ? 'font-medium text-ink' : 'text-muted hover:text-ink',
+                    active ? 'text-ink' : 'text-muted hover:text-ink',
                   )}
                 >
                   {label}

@@ -16,7 +16,7 @@ function StepMedia({ step, big }: { step: WorkStep; big?: string }) {
     return (
       <div data-step-media>
         <Tile tone="dark" className="flex h-56 items-center justify-center md:h-64">
-          <span className="text-7xl font-semibold tracking-[-0.04em] tabular-nums">{big}</span>
+          <span className="text-hero font-semibold tabular-nums">{big}</span>
         </Tile>
       </div>
     )
@@ -41,11 +41,11 @@ export function WorkDetail({ work, next }: { work: Work; next: Work | null }) {
     <article>
       <Grid className="pt-12 pb-12 md:pt-20 md:pb-14">
         <div className="md:col-span-9">
-          <p className="text-[15px] font-medium text-muted">
+          <p className="text-body font-semibold text-muted-2 md:text-eyebrow">
             {work.company} · {work.year}
           </p>
-          <h1 className="mt-4 text-display-sm font-semibold text-balance md:text-title">{work.title}</h1>
-          <p className="mt-6 text-lede text-muted-2">{work.summary}</p>
+          <h1 className="mt-4 text-headline-sm font-semibold text-balance md:text-headline">{work.title}</h1>
+          <p className="mt-6 text-intro text-muted-2">{work.summary}</p>
         </div>
       </Grid>
 
@@ -57,8 +57,8 @@ export function WorkDetail({ work, next }: { work: Work; next: Work | null }) {
         <dl className="grid grid-cols-2 gap-x-6 gap-y-8 md:col-span-12 md:grid-cols-4">
           {facts.map(([k, v]) => (
             <div key={k}>
-              <dt className="text-[13px] text-muted">{k}</dt>
-              <dd className="mt-1.5 text-[17px] font-medium">{v}</dd>
+              <dt className="text-body-sm text-muted">{k}</dt>
+              <dd className="mt-1 text-body font-semibold">{v}</dd>
             </div>
           ))}
         </dl>
@@ -70,8 +70,8 @@ export function WorkDetail({ work, next }: { work: Work; next: Work | null }) {
           return (
             <div key={label} className="grid grid-cols-1 items-center gap-6 md:col-span-12 md:grid-cols-12">
               <div className={hasMedia ? 'md:col-span-4' : 'md:col-span-8'}>
-                <h2 className="text-[13px] text-muted">{label}</h2>
-                <p className="mt-2.5 text-statement font-medium text-balance">{step.text}</p>
+                <h2 className="text-body-sm text-muted">{label}</h2>
+                <p className="mt-2 text-subhead font-semibold text-balance">{step.text}</p>
               </div>
               {hasMedia ? (
                 <div className="md:col-span-7 md:col-start-6">
@@ -86,10 +86,10 @@ export function WorkDetail({ work, next }: { work: Work; next: Work | null }) {
       {next ? (
         <Section>
           <div className="flex flex-col gap-1 md:col-span-12 md:flex-row md:items-baseline md:justify-between">
-            <span className="text-[15px] text-muted">Next work</span>
+            <span className="text-body text-muted">Next work</span>
             <Link
               href={`/works/${next.slug}`}
-              className="rounded-md text-lg font-medium focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none motion-safe:transition-opacity hover:opacity-70"
+              className="rounded-md text-eyebrow font-semibold focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none motion-safe:transition-opacity hover:opacity-70"
             >
               {next.title} →
             </Link>
