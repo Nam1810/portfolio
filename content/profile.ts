@@ -3,7 +3,7 @@
  * - edit here only; pages/components read from `profile`
  * - images: put files in public/images/, reference as '/images/<file>' (no remote URLs; pnpm test fails if missing)
  * - person.portrait null → grey tile with initial (shortName[0])
- * - person.cvUrl null → "Download CV" button renders but does nothing; set a URL (e.g. Google Drive) to activate
+ * - person.cvUrl null → "Download CV" button renders disabled; set a URL (e.g. Google Drive) to activate
  * - experience: chronological ascending; end null = current job; dates YYYY-MM
  * - homeSkills: must be a subset of skills
  * - works[].placeholder true = filler text, replace with real case study; slug = URL /works/<slug>

@@ -5,13 +5,12 @@ import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 
 const LINKS = [
-  { href: '/', label: 'Home' },
   { href: '/works', label: 'Works' },
   { href: '/about', label: 'About' },
 ] as const
 
 function isActive(pathname: string, href: string) {
-  return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`)
+  return pathname === href || pathname.startsWith(`${href}/`)
 }
 
 export function Nav({ shortName }: { shortName: string }) {
@@ -20,7 +19,11 @@ export function Nav({ shortName }: { shortName: string }) {
     // Translucent material (apple-design §12): sticky, content scrolls under, no divider line.
     <header className="nav-material sticky top-0 z-50">
       <div className="mx-auto flex h-13 w-full max-w-[1280px] items-center justify-between px-6 md:px-14">
-        <Link href="/" className="rounded-md text-eyebrow font-semibold text-ink focus-visible:ring-2 focus-visible:ring-blue focus-visible:outline-none">
+        <Link
+          href="/"
+          aria-current={pathname === '/' ? 'page' : undefined}
+          className="rounded-md text-eyebrow font-semibold text-ink focus-visible:ring-2 focus-visible:ring-blue focus-visible:outline-none"
+        >
           {shortName}
         </Link>
         <nav aria-label="Main">

@@ -10,17 +10,18 @@ import { Button, Cover, Nav, Pill, Portrait } from '@/components/ds'
 const BORDER_WIDTH = /(^|\s|:)border(-[xytrbles])?(-(?!0\b)\d+)?(?=\s|$)/
 
 describe('Button', () => {
-  test('no href → inert <button>, no link', () => {
+  test('no href → disabled <button>, no link (link not there yet)', () => {
     render(<Button>Download CV</Button>)
     const btn = screen.getByRole('button', { name: 'Download CV' })
     expect(btn).toHaveAttribute('type', 'button')
+    expect(btn).toBeDisabled()
     expect(screen.queryByRole('link')).toBeNull()
     expect(() => fireEvent.click(btn)).not.toThrow()
   })
 
-  test('null href → inert <button>', () => {
+  test('null href → disabled <button>', () => {
     render(<Button href={null}>Download CV</Button>)
-    expect(screen.getByRole('button', { name: 'Download CV' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Download CV' })).toBeDisabled()
   })
 
   test('external href → new tab link', () => {
@@ -81,17 +82,25 @@ describe('Portrait', () => {
 })
 
 describe('Nav', () => {
-  test('works sub-route marks Works active', () => {
+  test('no "Home" link: the name links home', () => {
+    pathname.value = '/works'
+    render(<Nav shortName="Nam" />)
+    expect(screen.queryByRole('link', { name: 'Home' })).toBeNull()
+    expect(screen.getByRole('link', { name: 'Nam' })).toHaveAttribute('href', '/')
+    expect(screen.getAllByRole('link').map((a) => a.textContent)).toEqual(['Nam', 'Works', 'About'])
+  })
+
+  test('works sub-route marks Works active, not the name', () => {
     pathname.value = '/works/abc'
     render(<Nav shortName="Nam" />)
     expect(screen.getByRole('link', { name: 'Works' })).toHaveAttribute('aria-current', 'page')
-    expect(screen.getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current')
+    expect(screen.getByRole('link', { name: 'Nam' })).not.toHaveAttribute('aria-current')
   })
 
-  test('root marks Home active only', () => {
+  test('root marks the name as current page', () => {
     pathname.value = '/'
     render(<Nav shortName="Nam" />)
-    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'Nam' })).toHaveAttribute('aria-current', 'page')
     expect(screen.getByRole('link', { name: 'About' })).not.toHaveAttribute('aria-current')
   })
 })

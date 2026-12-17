@@ -28,9 +28,9 @@ describe('AboutView', () => {
     for (const e of profile.education) expect(screen.getByText(e.title)).toBeInTheDocument()
   })
 
-  test('Download CV is an inert button while cvUrl is null', () => {
+  test('Download CV is a disabled button while cvUrl is null', () => {
     render(<AboutView profile={profile} />)
-    expect(screen.getByRole('button', { name: 'Download CV' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Download CV' })).toBeDisabled()
     expect(screen.queryByRole('link', { name: /Download CV/ })).toBeNull()
   })
 

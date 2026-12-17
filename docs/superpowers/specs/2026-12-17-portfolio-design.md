@@ -49,7 +49,7 @@ status: APPROVED (OWNER) · updated: 2026-12-17
 mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.html` (V1), `works-about.html`
 
 ### Global
-- nav: short name left; Home / Works / About right; active = dark text; no border
+- nav: short name left (links home, current on `/`); Works / About right; no "Home" link (apple-design: specific labels) — DECIDED (OWNER); active = dark text; no border
 - metadata (title, description, OG) derived from content file
 
 ### Home (`V1 · Quiet grid`)
@@ -120,7 +120,7 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 
 ## Download CV button — DECIDED (OWNER)
 - target (future): external Google Drive link to the PDF, opens in new tab
-- now: `cvUrl = null` → render button, does nothing (no href, no navigation)
+- now: `cvUrl = null` → button rendered disabled (dimmed, not clickable) until the link lands — DECIDED (OWNER, replaces "does nothing")
 - set `cvUrl` in content file → button becomes link; no code change
 
 ## Placeholder works visibility — DECIDED (OWNER)

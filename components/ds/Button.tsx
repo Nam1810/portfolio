@@ -3,7 +3,7 @@ import { Button as UIButton } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
 interface ButtonProps {
-  /** null/undefined → inert button (e.g. CV link not set yet) */
+  /** null/undefined → disabled button (e.g. CV link not set yet) */
   href?: string | null
   variant?: 'primary' | 'secondary'
   className?: string
@@ -22,7 +22,7 @@ export function Button({ href, variant = 'primary', className, children }: Butto
 
   if (!href) {
     return (
-      <UIButton type="button" variant="default" className={classes}>
+      <UIButton type="button" variant="default" disabled className={classes}>
         {children}
       </UIButton>
     )
