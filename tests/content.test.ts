@@ -1,13 +1,23 @@
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, expect, test } from 'vitest'
 import { profile } from '@/content/profile'
 import { validateProfile } from '@/lib/validate'
 import type { Profile } from '@/content/types'
+import { fixture } from './fixtures/profile'
 
-const clone = (): Profile => structuredClone(profile)
+// Live content: only shape/invariant checks here (it is a template; values change).
+const inPublic = (p: string) => existsSync(join(process.cwd(), 'public', p))
+
+test('live content is valid', () => {
+  expect(validateProfile(profile, inPublic)).toEqual([])
+})
+
+const clone = (): Profile => structuredClone(fixture)
 
 describe('validateProfile', () => {
-  test('profile is valid', () => {
-    expect(validateProfile(profile)).toEqual([])
+  test('fixture is valid', () => {
+    expect(validateProfile(fixture)).toEqual([])
   })
 
   test('detects duplicate slug', () => {
@@ -45,25 +55,28 @@ describe('validateProfile', () => {
     p.person.bio = 'call ' + '1'.repeat(10)
     expect(validateProfile(p).join('\n')).toMatch(/phone/i)
   })
-})
 
-describe('profile data matches CV', () => {
-  test('experience dates, stored chronologically', () => {
-    expect(profile.experience.map((e) => [e.shortName, e.start, e.end])).toEqual([
-      ['FPT Software', '2022-01', '2022-04'],
-      ['Concentrix', '2023-09', '2025-08'],
-      ['AvePoint', '2026-03', null],
-    ])
+  test('rejects remote image URLs (next/image has no remote hosts)', () => {
+    const p = clone()
+    p.person.portrait = 'https://drive.google.com/me.jpg'
+    p.works[0].cover = 'images/cover.jpg'
+    const errors = validateProfile(p).join('\n')
+    expect(errors).toMatch(/person\.portrait.*must start with \//)
+    expect(errors).toMatch(/works\[0\]\.cover.*must start with \//)
   })
 
-  test('contact defaults', () => {
-    expect(profile.person.cvUrl).toBeNull()
-    expect(profile.person.linkedin).toBe('https://www.linkedin.com/in/nam-nguyen-dn')
-    expect(profile.person.role).toBe('Technical Support Engineer')
+  test('reports image files missing from public/', () => {
+    const p = clone()
+    p.experience[0].logo = '/images/missing-logo.png'
+    p.works[1].steps.did.image = '/images/missing-step.png'
+    const errors = validateProfile(p, () => false).join('\n')
+    expect(errors).toMatch(/experience\[0\]\.logo.*not found in public\//)
+    expect(errors).toMatch(/works\[1\]\.steps\.did\.image.*not found in public\//)
   })
 
-  test('three placeholder works', () => {
-    expect(profile.works).toHaveLength(3)
-    expect(profile.works.every((w) => w.placeholder)).toBe(true)
+  test('present image files pass', () => {
+    const p = clone()
+    p.person.portrait = '/images/me.jpg'
+    expect(validateProfile(p, () => true)).toEqual([])
   })
 })

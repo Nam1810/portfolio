@@ -1,7 +1,7 @@
 /*
  * SINGLE SOURCE OF SITE CONTENT (AI-agent notes)
  * - edit here only; pages/components read from `profile`
- * - images: put files in public/images/, reference as '/images/<file>'
+ * - images: put files in public/images/, reference as '/images/<file>' (no remote URLs; pnpm test fails if missing)
  * - person.portrait null → gradient placeholder
  * - person.cvUrl null → "Download CV" button renders but does nothing; set a URL (e.g. Google Drive) to activate
  * - experience: chronological ascending; end null = current job; dates YYYY-MM

@@ -14,9 +14,31 @@ function collectStrings(value: unknown, key: string, out: string[]) {
   }
 }
 
-/** Returns a list of problems; [] = valid. */
-export function validateProfile(p: Profile): string[] {
+/** Every image field, labelled by its path in the profile. */
+function imageFields(p: Profile): [string, string | null | undefined][] {
+  const out: [string, string | null | undefined][] = [['person.portrait', p.person.portrait]]
+  p.experience.forEach((e, i) => out.push([`experience[${i}].logo`, e.logo]))
+  p.works.forEach((w, i) => {
+    out.push([`works[${i}].cover`, w.cover])
+    for (const k of ['problem', 'did', 'result'] as const) {
+      out.push([`works[${i}].steps.${k}.image`, w.steps[k].image])
+    }
+  })
+  return out
+}
+
+/**
+ * Returns a list of problems; [] = valid.
+ * assetExists: optional checker for '/images/x' paths under public/ (node-only callers pass fs).
+ */
+export function validateProfile(p: Profile, assetExists?: (path: string) => boolean): string[] {
   const errors: string[] = []
+
+  for (const [field, src] of imageFields(p)) {
+    if (src == null) continue
+    if (!src.startsWith('/')) errors.push(`${field}: "${src}" must start with / (file in public/)`)
+    else if (assetExists && !assetExists(src)) errors.push(`${field}: "${src}" not found in public/`)
+  }
 
   const seen = new Set<string>()
   for (const w of p.works) {

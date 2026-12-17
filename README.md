@@ -21,6 +21,7 @@ reader: AI agents · format rules: `CLAUDE.md`
 - pages import UI only from `components/ds` (never `components/ui` = raw shadcn)
 - restyle = edit tokens in `app/globals.css`
 - no border/divider lines (enforced by `tests/no-lines.test.ts`)
+- tests use frozen `tests/fixtures/profile.ts`; only `tests/content.test.ts` reads live content (enforced by `tests/no-live-content.test.ts`)
 
 ## Docs
 - spec: `docs/superpowers/specs/2026-12-17-portfolio-design.md`

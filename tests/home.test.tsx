@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import { profile } from '@/content/profile'
+import { fixture as profile } from './fixtures/profile'
 import { Hero } from '@/components/home/Hero'
 import { Timeline } from '@/components/home/Timeline'
 

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { profile } from '@/content/profile'
+import { fixture as profile } from './fixtures/profile'
 import { computeTimeline } from '@/lib/timeline'
 
 const now = new Date(2026, 11, 1)

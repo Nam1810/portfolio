@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { profile } from '@/content/profile'
+import { fixture as profile } from './fixtures/profile'
 import { getAllSlugs, getNextWork, getWork } from '@/lib/works'
 
 const works = profile.works

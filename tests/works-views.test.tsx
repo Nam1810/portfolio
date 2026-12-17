@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import { profile } from '@/content/profile'
+import { fixture as profile } from './fixtures/profile'
 import { WorksGrid } from '@/components/works/WorksGrid'
 import { WorkDetail } from '@/components/works/WorkDetail'
 
