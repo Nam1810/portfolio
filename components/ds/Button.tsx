@@ -1,0 +1,40 @@
+import type { ReactNode } from 'react'
+import { Button as UIButton } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+
+interface ButtonProps {
+  /** null/undefined → inert button (e.g. CV link not set yet) */
+  href?: string | null
+  variant?: 'primary' | 'secondary'
+  className?: string
+  children: ReactNode
+}
+
+const base =
+  'h-auto rounded-full border-0 px-5 py-2.5 text-sm font-medium focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 motion-safe:transition-colors'
+const variants = {
+  primary: 'bg-ink text-paper hover:bg-ink/85',
+  secondary: 'bg-surface text-ink hover:bg-[#e8e8ed]',
+}
+
+export function Button({ href, variant = 'primary', className, children }: ButtonProps) {
+  const classes = cn(base, variants[variant], className)
+
+  if (!href) {
+    return (
+      <UIButton type="button" variant="default" className={classes}>
+        {children}
+      </UIButton>
+    )
+  }
+
+  const external = /^https?:\/\//.test(href)
+  return (
+    <UIButton asChild variant="default" className={classes}>
+      <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+        {children}
+        {external || href.startsWith('mailto:') ? <span aria-hidden="true"> ↗</span> : null}
+      </a>
+    </UIButton>
+  )
+}

@@ -1,0 +1,47 @@
+'use client'
+
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { cn } from '@/lib/utils'
+
+const LINKS = [
+  { href: '/', label: 'Home' },
+  { href: '/works', label: 'Works' },
+  { href: '/about', label: 'About' },
+] as const
+
+function isActive(pathname: string, href: string) {
+  return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`)
+}
+
+export function Nav({ shortName }: { shortName: string }) {
+  const pathname = usePathname()
+  return (
+    <header className="mx-auto flex w-full max-w-[1280px] items-center justify-between px-6 py-6 md:px-14">
+      <Link href="/" className="rounded-md text-sm font-semibold text-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none">
+        {shortName}
+      </Link>
+      <nav aria-label="Main">
+        <ul className="flex gap-7 text-sm">
+          {LINKS.map(({ href, label }) => {
+            const active = isActive(pathname, href)
+            return (
+              <li key={href}>
+                <Link
+                  href={href}
+                  aria-current={active ? 'page' : undefined}
+                  className={cn(
+                    'rounded-md focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none motion-safe:transition-colors',
+                    active ? 'font-medium text-ink' : 'text-muted hover:text-ink',
+                  )}
+                >
+                  {label}
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+      </nav>
+    </header>
+  )
+}
