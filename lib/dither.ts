@@ -34,3 +34,11 @@ export function ditherPoints({ w, h, lum, alpha }: DitherGrid): Point[] {
   }
   return pts
 }
+
+/** True if (x, y) in a w×h box survives rounding its two bottom corners by radius r. */
+export function inRoundedBottom(x: number, y: number, w: number, h: number, r: number): boolean {
+  if (y < h - r) return true
+  const cx = x < r ? r : x > w - r ? w - r : null
+  if (cx === null) return true
+  return (x - cx) ** 2 + (y - (h - r)) ** 2 <= r * r
+}

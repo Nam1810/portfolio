@@ -34,3 +34,22 @@ describe('ditherPoints', () => {
     expect(pts.at(-1)).toEqual({ x: 2, y: 1 })
   })
 })
+
+import { inRoundedBottom } from '@/lib/dither'
+
+describe('inRoundedBottom', () => {
+  // box 100x100, radius 20
+  test('centre and top corners are kept', () => {
+    expect(inRoundedBottom(50, 50, 100, 100, 20)).toBe(true)
+    expect(inRoundedBottom(0, 0, 100, 100, 20)).toBe(true)
+    expect(inRoundedBottom(99, 0, 100, 100, 20)).toBe(true)
+  })
+  test('bottom corners are cut', () => {
+    expect(inRoundedBottom(1, 99, 100, 100, 20)).toBe(false)
+    expect(inRoundedBottom(99, 99, 100, 100, 20)).toBe(false)
+  })
+  test('just inside the curve is kept', () => {
+    expect(inRoundedBottom(20, 99, 100, 100, 20)).toBe(true)
+    expect(inRoundedBottom(6, 86, 100, 100, 20)).toBe(true)
+  })
+})

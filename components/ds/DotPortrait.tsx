@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { ditherPoints } from '@/lib/dither'
+import { ditherPoints, inRoundedBottom } from '@/lib/dither'
 import { cn } from '@/lib/utils'
 import { Portrait } from './Portrait'
 
@@ -22,6 +22,8 @@ const PUSH = 3
 const SHARPEN = 2.5
 const CONTRAST = 1.6
 const GAMMA = 1.3
+/** bottom-corner radius, share of photo width */
+const CORNER = 0.14
 const SPRING = 0.06
 const DAMP = 0.86
 
@@ -102,7 +104,22 @@ export function DotPortrait({ src, alt, initials, className }: DotPortraitProps)
           lum[i] = Math.min(1, Math.max(0, (l - 0.5) * CONTRAST + 0.5)) ** GAMMA
         }
       }
-      const pts = ditherPoints({ w: gw, h: gh, lum, alpha })
+      // round the bottom corners of the opaque area (PNG may have transparent padding)
+      let x0 = gw, x1 = 0, y0 = gh, y1 = 0
+      for (let i = 0; i < gw * gh; i++) {
+        if (alpha[i] < 0.5) continue
+        const x = i % gw
+        const y = (i - x) / gw
+        if (x < x0) x0 = x
+        if (x > x1) x1 = x
+        if (y < y0) y0 = y
+        if (y > y1) y1 = y
+      }
+      const bw = x1 - x0 + 1
+      const bh = y1 - y0 + 1
+      const pts = ditherPoints({ w: gw, h: gh, lum, alpha }).filter((p) =>
+        inRoundedBottom(p.x - x0, p.y - y0, bw, bh, bw * CORNER),
+      )
       hx = Float32Array.from(pts, (p) => ox + p.x * STEP)
       hy = Float32Array.from(pts, (p) => oy + p.y * STEP)
       px = Float32Array.from(hx)
