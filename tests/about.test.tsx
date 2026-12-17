@@ -9,6 +9,14 @@ describe('AboutView', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/^Hi, I’m Nam$/)
   })
 
+  test('language flag shown as decorative image when set', () => {
+    const languages = profile.languages.map((l, i) => (i === 0 ? { ...l, flag: '/images/flags/vn.svg' } : l))
+    const { container } = render(<AboutView profile={{ ...profile, languages }} />)
+    const imgs = container.querySelectorAll('img[data-flag]')
+    expect(imgs).toHaveLength(1)
+    expect(imgs[0]).toHaveAttribute('alt', '')
+  })
+
   test('all technical and soft skills shown', () => {
     render(<AboutView profile={profile} />)
     for (const s of [...profile.skills, ...profile.softSkills]) {

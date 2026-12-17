@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import type { Profile } from '@/content/types'
 import { Button, Grid, Meter, Pill, Portrait, Section, Tile } from '@/components/ds'
 
@@ -28,7 +29,10 @@ export function AboutView({ profile }: { profile: Profile }) {
         <ul className="grid grid-cols-1 gap-10 md:col-span-12 md:grid-cols-3 md:gap-6">
           {languages.map((l) => (
             <li key={l.name}>
-              <p className="text-body font-semibold">{l.name}</p>
+              <div className="flex items-center gap-3">
+                {l.flag && <Image data-flag src={l.flag} alt="" width={24} height={18} unoptimized className="h-[18px] w-6" />}
+                <p className="text-body font-semibold">{l.name}</p>
+              </div>
               <div className="mt-3">
                 <Meter value={l.level} label={l.name} />
               </div>

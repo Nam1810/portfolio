@@ -30,6 +30,8 @@ export interface Language {
   levelLabel: string
   /** 0–1 */
   level: number
+  /** local image path, e.g. /images/flags/vn.svg; null/omitted → none */
+  flag?: string | null
 }
 
 export interface Education {

@@ -18,6 +18,7 @@ function collectStrings(value: unknown, key: string, out: string[]) {
 function imageFields(p: Profile): [string, string | null | undefined][] {
   const out: [string, string | null | undefined][] = [['person.portrait', p.person.portrait]]
   p.experience.forEach((e, i) => out.push([`experience[${i}].logo`, e.logo]))
+  p.languages.forEach((l, i) => out.push([`languages[${i}].flag`, l.flag]))
   p.works.forEach((w, i) => {
     out.push([`works[${i}].cover`, w.cover])
     for (const k of ['problem', 'did', 'result'] as const) {

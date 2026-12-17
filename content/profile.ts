@@ -21,7 +21,7 @@ export const profile: Profile = {
     location: 'Da Nang, Viet Nam',
     oneLiner: 'I keep SaaS platforms running',
     bio: 'Software engineering grad turned support engineer. I find out why systems break, then write the playbook so they break less.',
-    portrait: null,
+    portrait: '/images/portrait.png',
     email: 'namnguyen181001@gmail.com',
     linkedin: 'https://www.linkedin.com/in/nam-nguyen-dn',
     cvUrl: null,
@@ -85,9 +85,9 @@ export const profile: Profile = {
   ],
 
   languages: [
-    { name: 'Vietnamese', levelLabel: 'Native', level: 1 },
-    { name: 'English', levelLabel: 'Professional working (C1/C2)', level: 0.9 },
-    { name: 'Japanese', levelLabel: 'Intermediate', level: 0.55 },
+    { name: 'Vietnamese', levelLabel: 'Native', level: 1, flag: '/images/flags/vn.svg' },
+    { name: 'English', levelLabel: 'Professional working (C1/C2)', level: 0.9, flag: '/images/flags/gb.svg' },
+    { name: 'Japanese', levelLabel: 'Intermediate', level: 0.55, flag: '/images/flags/jp.svg' },
   ],
 
   education: [

@@ -74,7 +74,7 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 ### About
 1. "Hi, I'm Nam." + 2-line bio + portrait
 2. "What I work with": all skill pills
-3. languages: name · level bar · level text (no flag emoji: render as letters on Windows)
+3. languages: flag image (optional `flag`, local SVG in public/images/flags; never emoji: render as letters on Windows) · name · level bar · level text. OWNER
 4. education: soft tiles
 5. buttons: Download CV · Email ↗ · LinkedIn ↗
 

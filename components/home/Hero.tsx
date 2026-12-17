@@ -1,5 +1,5 @@
 import type { Person } from '@/content/types'
-import { Grid, Portrait } from '@/components/ds'
+import { DotPortrait, Grid } from '@/components/ds'
 
 function splitName(name: string): [string, string] {
   const words = name.split(' ')
@@ -23,7 +23,7 @@ export function Hero({ person }: { person: Person }) {
         </h1>
         <p className="mt-6 text-intro text-muted-2 md:text-subhead">{person.oneLiner}</p>
       </div>
-      <Portrait src={person.portrait} alt={`Portrait of ${person.name}`} initials={person.shortName[0]} className="w-2/3 md:col-span-3 md:col-start-10 md:w-full" />
+      <DotPortrait src={person.portrait} alt={`Portrait of ${person.name}`} initials={person.shortName[0]} className="w-2/3 md:col-span-3 md:col-start-10 md:w-full" />
     </Grid>
   )
 }

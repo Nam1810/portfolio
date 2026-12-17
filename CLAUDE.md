@@ -8,6 +8,7 @@
 - Keep files short; prune when facts change.
 
 ## Working with the owner
+- Replies to owner: very short + concise. Few lines, bullets, no preamble/recap. No emoji.
 - Ask questions one at a time.
 - Open URLs in Brave Origin: `open -a "Brave Origin" <url>`.
 

@@ -74,6 +74,12 @@ describe('validateProfile', () => {
     expect(errors).toMatch(/works\[1\]\.steps\.did\.image.*not found in public\//)
   })
 
+  test('checks language flag images too', () => {
+    const p = clone()
+    p.languages[0] = { ...p.languages[0], flag: '/images/flags/zz.svg' }
+    expect(validateProfile(p, () => false).join('\n')).toMatch(/languages\[0\]\.flag.*not found in public\//)
+  })
+
   test('present image files pass', () => {
     const p = clone()
     p.person.portrait = '/images/me.jpg'
