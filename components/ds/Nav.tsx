@@ -17,31 +17,34 @@ function isActive(pathname: string, href: string) {
 export function Nav({ shortName }: { shortName: string }) {
   const pathname = usePathname()
   return (
-    <header className="mx-auto flex w-full max-w-[1280px] items-center justify-between px-6 py-6 md:px-14">
-      <Link href="/" className="rounded-md text-eyebrow font-semibold text-ink focus-visible:ring-2 focus-visible:ring-blue focus-visible:outline-none">
-        {shortName}
-      </Link>
-      <nav aria-label="Main">
-        <ul className="flex gap-6 text-caption">
-          {LINKS.map(({ href, label }) => {
-            const active = isActive(pathname, href)
-            return (
-              <li key={href}>
-                <Link
-                  href={href}
-                  aria-current={active ? 'page' : undefined}
-                  className={cn(
-                    'rounded-md focus-visible:ring-2 focus-visible:ring-blue focus-visible:outline-none motion-safe:transition-colors',
-                    active ? 'text-ink' : 'text-muted hover:text-ink',
-                  )}
-                >
-                  {label}
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
-      </nav>
+    // Translucent material (apple-design §12): sticky, content scrolls under, no divider line.
+    <header className="nav-material sticky top-0 z-50">
+      <div className="mx-auto flex h-13 w-full max-w-[1280px] items-center justify-between px-6 md:px-14">
+        <Link href="/" className="rounded-md text-eyebrow font-semibold text-ink focus-visible:ring-2 focus-visible:ring-blue focus-visible:outline-none">
+          {shortName}
+        </Link>
+        <nav aria-label="Main">
+          <ul className="flex gap-6 text-caption">
+            {LINKS.map(({ href, label }) => {
+              const active = isActive(pathname, href)
+              return (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    aria-current={active ? 'page' : undefined}
+                    className={cn(
+                      'rounded-md focus-visible:ring-2 focus-visible:ring-blue focus-visible:outline-none motion-safe:transition-colors',
+                      active ? 'text-ink' : 'text-muted hover:text-ink',
+                    )}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+      </div>
     </header>
   )
 }

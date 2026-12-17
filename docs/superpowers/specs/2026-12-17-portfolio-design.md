@@ -142,3 +142,5 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 - color: Apple system (apple.com): neutrals + blue #0071e3 (primary button, focus), link #0066cc (text links), black dark tiles; tokens only, enforced by tests/color-system.test.tsx (OWNER)
 - step with no image → text only, no empty tile
 - work tags: muted text, not pills; covers: no hover scale (opacity step)
+- feel (apple-design skill, emilkowalski/skills): press feedback on pointer-down (buttons scale 0.97, work cards 0.98, 100ms ease-out, motion-safe only); nav = sticky translucent material (`.nav-material`: paper 80% + blur 20px + saturate 180%), solid under prefers-reduced-transparency / prefers-contrast: more; font-optical-sizing auto; enforced by tests/apple-feel.test.tsx (OWNER)
+- n/a here (no gestures/sheets): springs, velocity handoff, momentum, rubber-banding
