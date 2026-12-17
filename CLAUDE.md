@@ -13,3 +13,5 @@
 
 ## Pointers
 - Design spec: `docs/superpowers/specs/2026-12-17-portfolio-design.md`
+
+@AGENTS.md
