@@ -6,7 +6,7 @@ reader: AI agents · format rules: `CLAUDE.md`
 - pages: `/` · `/works` · `/works/[slug]` · `/about` (all static)
 
 ## Commands
-- `pnpm dev` → http://localhost:3000 (open in Brave Origin)
+- `pnpm dev` → http://localhost:3100 (open in Brave Origin)
 - `pnpm test` → Vitest (includes content validation)
 - `pnpm build` → static build
 - `pnpm lint`
