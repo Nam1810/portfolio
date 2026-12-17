@@ -12,6 +12,11 @@
 - Open URLs in Brave Origin: `open -a "Brave Origin" <url>`.
 
 ## Pointers
-- Design spec: `docs/superpowers/specs/2026-12-17-portfolio-design.md`
+- content (edit here): `content/profile.ts`
+- design tokens: `app/globals.css`
+- design system (pages import only this): `components/ds`
+- spec: `docs/superpowers/specs/2026-12-17-portfolio-design.md`
+- plan: `docs/superpowers/plans/2026-12-17-portfolio.md`
+- commands: `pnpm dev | test | build | lint`
 
 @AGENTS.md
