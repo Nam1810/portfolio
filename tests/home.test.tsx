@@ -1,0 +1,38 @@
+import { describe, expect, test } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import { profile } from '@/content/profile'
+import { Hero } from '@/components/home/Hero'
+import { Timeline } from '@/components/home/Timeline'
+
+const now = new Date(2026, 11, 1)
+
+describe('Hero', () => {
+  test('shows role · city eyebrow, name, one-liner', () => {
+    render(<Hero person={profile.person} />)
+    expect(screen.getByText('Technical Support Engineer · Da Nang')).toBeInTheDocument()
+    const h1 = screen.getByRole('heading', { level: 1 })
+    expect(h1).toHaveTextContent('Nguyen')
+    expect(h1).toHaveTextContent('Phuong Nam')
+    expect(screen.getByText(profile.person.oneLiner)).toBeInTheDocument()
+  })
+
+  test('role comes from content', () => {
+    render(<Hero person={{ ...profile.person, role: 'Technical Operations Engineer' }} />)
+    expect(screen.getByText('Technical Operations Engineer · Da Nang')).toBeInTheDocument()
+  })
+})
+
+describe('Timeline', () => {
+  test('label, items, years', () => {
+    render(<Timeline experience={profile.experience} now={now} />)
+    expect(screen.getByText('2022 → Now')).toBeInTheDocument()
+    expect(screen.getAllByRole('listitem')).toHaveLength(3)
+    expect(screen.getAllByText('2023 – 25').length).toBeGreaterThan(0)
+  })
+
+  test('first bar starts at 0%', () => {
+    const { container } = render(<Timeline experience={profile.experience} now={now} />)
+    const bar = container.querySelector('[data-timeline-bar="FPT Software"]') as HTMLElement
+    expect(bar.style.left).toBe('0%')
+  })
+})
