@@ -89,7 +89,7 @@ export function WorkDetail({ work, next }: { work: Work; next: Work | null }) {
             <span className="text-body text-muted">Next work</span>
             <Link
               href={`/works/${next.slug}`}
-              className="rounded-md text-eyebrow font-semibold focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none motion-safe:transition-opacity hover:opacity-70"
+              className="rounded-md text-eyebrow font-semibold text-link underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-blue focus-visible:outline-none"
             >
               {next.title} →
             </Link>

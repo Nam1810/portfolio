@@ -21,6 +21,7 @@ reader: AI agents · format rules: `CLAUDE.md`
 - pages import UI only from `components/ds` (never `components/ui` = raw shadcn)
 - restyle = edit tokens in `app/globals.css`
 - type: Apple scale only (`text-hero|headline|subhead|eyebrow|intro|body|body-sm|caption`, `-sm` below md), weights 400/600; new size token → also add to `lib/utils.ts` cn config (enforced by `tests/type-system.test.tsx`)
+- color: Apple tokens only (`ink muted-2 muted fill-2 fill surface paper black blue link live`); no hex/palette classes in components; content accents via inline style (enforced by `tests/color-system.test.tsx`)
 - shadcn files import `cn` from `@/lib/utils`, never from `"cn"`
 - no border/divider lines (enforced by `tests/no-lines.test.ts`)
 - tests use frozen `tests/fixtures/profile.ts`; only `tests/content.test.ts` reads live content (enforced by `tests/no-live-content.test.ts`)

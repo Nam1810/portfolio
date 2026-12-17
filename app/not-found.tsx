@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <Grid className="min-h-[70vh] content-center pt-12 pb-24 md:pt-20 md:pb-32">
       <div className="md:col-span-12">
-        <p className="text-hero font-semibold text-[#d2d2d7]">
+        <p className="text-hero font-semibold text-fill-2">
           404
         </p>
         <h1 className="mt-6 text-headline-sm font-semibold md:text-headline">This page isn’t here</h1>

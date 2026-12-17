@@ -138,6 +138,7 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 ## Visual polish (unslop pass) — DECIDED (OWNER approved)
 - type: Apple (apple.com) scale + weights 400/600 only — tokens in app/globals.css; enforced by tests/type-system.test.tsx (OWNER)
 - copy: headlines, one-liners, summaries, step texts end without a period; paragraphs keep them
-- signature: green live dot (`--color-live` #30a46c) on the current job's timeline label only
+- signature: green live dot (`--color-live` #34c759, Apple system green) on the current job's timeline label only
+- color: Apple system (apple.com): neutrals + blue #0071e3 (primary button, focus), link #0066cc (text links), black dark tiles; tokens only, enforced by tests/color-system.test.tsx (OWNER)
 - step with no image → text only, no empty tile
 - work tags: muted text, not pills; covers: no hover scale (opacity step)

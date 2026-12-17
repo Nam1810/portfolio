@@ -12,7 +12,7 @@ export function Tile({ tone = 'light', className, children }: TileProps) {
     <div
       className={cn(
         'rounded-tile p-6',
-        tone === 'dark' ? 'bg-ink text-surface' : 'bg-surface text-ink',
+        tone === 'dark' ? 'bg-black text-surface' : 'bg-surface text-ink',
         className,
       )}
     >

@@ -11,7 +11,7 @@ export function WorksGrid({ works }: { works: Work[] }) {
         <li key={work.slug} className={i === 0 ? 'md:col-span-12' : 'md:col-span-6'}>
           <Link
             href={`/works/${work.slug}`}
-            className="group block rounded-tile focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 focus-visible:outline-none"
+            className="group block rounded-tile focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-4 focus-visible:outline-none"
           >
             <Cover
               image={work.cover}

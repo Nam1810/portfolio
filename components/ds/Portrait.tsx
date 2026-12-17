@@ -14,7 +14,7 @@ export function Portrait({ src, alt, initials, className }: PortraitProps) {
   if (!src) {
     return (
       <div role="img" aria-label={alt} className={cn(shape, 'flex items-center justify-center bg-surface')}>
-        <span aria-hidden="true" className="text-hero font-semibold text-[#d2d2d7]">
+        <span aria-hidden="true" className="text-hero font-semibold text-fill-2">
           {initials}
         </span>
       </div>
