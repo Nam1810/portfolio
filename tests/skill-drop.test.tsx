@@ -48,5 +48,7 @@ describe('SkillDrop', () => {
     const box = container.querySelector('[data-drop-box]')!
     expect(box.className).toMatch(/overflow-hidden/)
     expect(box.className).not.toMatch(/\bbg-|border/)
+    // only a faint inset shadow hints at the box
+    expect(box.className).toMatch(/shadow-\[inset_/)
   })
 })
