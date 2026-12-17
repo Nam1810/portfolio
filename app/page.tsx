@@ -1,14 +1,14 @@
 import { profile } from '@/content/profile'
 import { Pill, Section } from '@/components/ds'
 import { Hero } from '@/components/home/Hero'
-import { WorksGrid } from '@/components/works/WorksGrid'
+import { WorkRows } from '@/components/works/WorkRows'
 
 export default function HomePage() {
   return (
     <>
       <Hero person={profile.person} />
       <Section label="Selected work">
-        <WorksGrid works={profile.works} />
+        <WorkRows works={profile.works} />
       </Section>
       <Section label="What I work with">
         <ul className="flex flex-wrap gap-2.5 md:col-span-12" aria-label="Skills">

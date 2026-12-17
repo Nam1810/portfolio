@@ -54,7 +54,7 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 
 ### Home (`V1 · Quiet grid`)
 1. hero — OWNER: min-h 80svh; DotPortrait left 4 cols (dithered dots, scatter on hover, bottom corners rounded, static under reduced motion); text right; eyebrow = [live dot + motion-safe ping halo if `available`] role · [heroicons solid MapPinIcon, `--color-pin`] `openTo`; name 2 lines; one-liner
-2. "Selected work": WorksGrid (all works) — OWNER
+2. "Selected work": WorkRows — OWNER: numbered outcome rows (no, title+summary, tag, metric = result.bigNumber ?? coverFallback.text); hover devices: cover preview follows cursor (spring lag, speed tilt), clip-path reveal, slot-roll between works, other rows dim; reduced motion: no lag/tilt
 3. skill pills: ~6 technical skills (subset → AGENT)
 - experience timeline NOT on home — OWNER. `components/home/Timeline.tsx` unused, kept for reuse (OPEN)
 - large whitespace between bands
