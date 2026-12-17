@@ -1,0 +1,136 @@
+# Portfolio spec
+status: APPROVED (OWNER) · updated: 2026-12-17
+
+## Purpose
+- owner: Nguyen Phuong Nam
+- use: job hunting; readers = recruiters / hiring managers
+- priority: present CV content visually
+- nature: TEMPLATE. All text/lists change often → edit in one content file, never in components.
+
+## Scope
+- pages: `/` Home · `/works` · `/works/[slug]` · `/about`
+- target this round: runs on localhost (`next dev`), viewed in Brave Origin. OWNER
+- out: Vercel setup, git remote, domain, CMS, contact form, blog, dark mode, i18n, analytics
+- must stay Vercel-ready: standard Next.js, all pages static
+
+## Anti-goals (fail even if working)
+- text-heavy pages / CV pasted as prose
+- lines, borders, hairline separators. OWNER rejected; separate with whitespace + grey surfaces
+- content hard-coded in components
+- phone number anywhere
+
+## Stack
+- Next.js App Router + TypeScript. OWNER
+- UI base: shadcn/ui (Radix) + Tailwind CSS. OWNER (chose A)
+  - rejected: full styled libs (Mantine/HeroUI/Chakra; strong default look, heavy), unstyled primitives only (least time saved)
+- version, folders → AGENT
+
+## Design system — DECIDED (OWNER: wrap library in own DS)
+- layer 1 tokens: colors, type scale, radius, spacing, 12-col grid → Tailwind theme / CSS vars; values per "Visual language"
+- layer 2 wrappers (pages import ONLY these, never raw shadcn): `Button`, `Pill`, `Tile`, `Cover`, `Grid`, `Section`, `Nav` (names/additions → AGENT)
+- shadcn components restyled via tokens; only add the ones used
+- restyle site = edit tokens, not pages
+
+## Content architecture — DECIDED (OWNER: approach A)
+- single typed file `content/profile.ts`; all pages read from it
+- rejected: B MDX-per-work (more setup; revisit if works become long), C headless CMS (external service; overkill)
+- assets in `public/` (portrait, logos, covers)
+
+## Visual language — DECIDED (OWNER: "Apple × Swiss grid", less text, whitespace)
+- grid: 12 cols desktop, wide side margins; 1 col mobile
+- font: Apple system stack (SF Pro), fallback Inter. AGENT
+- headings: very large, bold, tight tracking (Home name ≈96px desktop)
+- colors: text `#1d1d1f`; secondary `#86868b`/`#6e6e73`; surface `#f5f5f7`; bg white; per-company accent
+- radius: tiles/covers 24–28px; pills fully round
+- prose: ≤1–2 sentences per block
+- motion: minimal hover only; respect `prefers-reduced-motion`. AGENT
+
+## Pages — DECIDED (OWNER approved mockups)
+mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.html` (V1), `works-about.html`
+
+### Global
+- nav: short name left; Home / Works / About right; active = dark text; no border
+- metadata (title, description, OG) derived from content file
+
+### Home (`V1 · Quiet grid`)
+1. hero: eyebrow `role · city`; name 2 lines huge; one-liner; portrait right 3 cols, 4:5, rounded
+2. timeline: label `<first year> → Now`; horizontal track; bar per job positioned/sized from dates (end null → now); company mark + short name + years under bar
+3. skill pills: ~6 technical skills (subset → AGENT)
+- large whitespace between bands
+
+### Works index
+- eyebrow + heading "Works"
+- 1st work full width; rest 2-up (6+6 cols); mobile 1-up
+- card = cover + title + 1 tag pill; no description; whole card links
+- cover fallback (no image): color/gradient + bold short text (`−20%`, `GTM`, `RCA`)
+
+### Work detail `/works/[slug]`
+1. eyebrow `company · year`; big title; one-line summary
+2. full-width cover (image or fallback)
+3. facts row, 4 items: Role · Team · Tools · Result (grey label / bold value)
+4. story, 3 steps: Problem → What I did → Result; each = label + one bold sentence (4 cols) + image (7 cols); Result may show big number on dark tile instead of image
+5. "Next work →" link; wraps last → first
+
+### About
+1. "Hi, I'm Nam." + 2-line bio + portrait
+2. "What I work with": all skill pills
+3. languages: flag · name · level bar · level text
+4. education: soft tiles
+5. buttons: Download CV · Email ↗ · LinkedIn ↗
+
+### Contact links — DECIDED (OWNER)
+- email + LinkedIn always render as labeled pill buttons ("Email", "LinkedIn"); never show raw URL / handle / address as text
+
+## Content model (`content/profile.ts`)
+- `person`: name, shortName, role, location, oneLiner, bio, portrait, email, linkedin, cvUrl (`string|null`)
+- `experience[]`: company, shortName, role, start `YYYY-MM`, end `YYYY-MM|null`, location, accent, logo?
+- `skills[]`, `softSkills[]`
+- `languages[]`: name, flag, levelLabel, level 0–1
+- `education[]`: title, subtitle, dates
+- `works[]`: slug, title, summary, tag, company, year, placeholder bool, cover?, coverFallback {text, color}, facts {role, team, tools, result}, steps {problem, did, result: {text, image?}}
+
+## Initial data (from CV PDF; builder needs no PDF)
+- name: Nguyen Phuong Nam · shortName: Nam · location: Da Nang, Viet Nam
+- role: `Technical Support Engineer`. DEFAULT (Figma file said "Technical Operations Engineer")
+- email: namnguyen181001@gmail.com
+- linkedin: `https://www.linkedin.com/in/nam-nguyen-dn`. DEFAULT (OWNER: use for now)
+- phone: NEVER shown
+
+| company | short | role | start | end | location |
+|---|---|---|---|---|---|
+| AvePoint Danang | AvePoint | Technical Support Engineer | 2026-03 | null | Da Nang |
+| Concentrix Malaysia | Concentrix | Technical Solutions Specialist | 2023-09 | 2025-08 | Kuala Lumpur |
+| FPT Software | FPT Software | Internship | 2022-01 | 2022-04 | Da Nang |
+
+- skills: Incident Management; Dynamics 365; System Monitoring; GTM, GA4, GSC & Meta CAPI; n8n & Workflow Automation; REST APIs & Webhooks; Defect Analysis; Jira/Ticket Tracking
+- softSkills: Cross-functional Teamwork; Analytical Problem Solving; Adaptability & Ownership; Technical Documentation
+- languages: Vietnamese Native 1.0 · English C1/C2 0.9 · Japanese Intermediate 0.55
+- education: FPT University, Bachelor's, 2019-09→2023-05 · ISTQB Foundation (Web Application Testing), 2023-05→2023-08 · Meta Certified Creative Strategy Professional, 2024-01
+- objective (source for oneLiner/bio): troubleshooting, system integrations, documentation, SOPs, process optimization, system reliability, data-flow analysis
+- CV achievements (source for works/stats): SOPs cut avg incident resolution −20% (Concentrix) · P1/P2 incidents for high-revenue accounts · JS in GTM for ad tracking · Dynamics 365 escalation + RCA (AvePoint) · coached new hires → QA scores up
+
+## Placeholder works (placeholder: true; text = filler)
+1. SOPs that made incidents faster to fix — Concentrix — cover `−20%`
+2. Fixing ad tracking with JavaScript — Concentrix — cover `GTM`
+3. Dynamics 365 root causes — AvePoint — cover `RCA`
+
+## Assets
+- portrait, company logos, work covers/images: not supplied → placeholder visuals (gradient / letter mark). AGENT
+- CV file: none in repo
+
+## Download CV button — DECIDED (OWNER)
+- target (future): external Google Drive link to the PDF, opens in new tab
+- now: `cvUrl = null` → render button, does nothing (no href, no navigation)
+- set `cvUrl` in content file → button becomes link; no code change
+
+## Placeholder works visibility — DECIDED (OWNER)
+- shown everywhere (localhost + any future live site); no hide logic
+- `placeholder: true` = marker only, so agents can find filler to replace
+
+## AGENT calls (builder decides)
+- Next.js version (current stable), Tailwind vs CSS Modules, folder layout, components
+- exact type scale, spacing, breakpoints (follow mockups)
+- `next/image`; placeholder visuals
+- a11y: semantic headings, alt text from content, contrast, focus styles
+- `metadataBase` from env var, fallback localhost
+- README: short "edit content" section → content file + `public/`
