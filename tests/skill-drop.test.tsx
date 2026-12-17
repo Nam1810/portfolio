@@ -30,21 +30,35 @@ describe('passedMid', () => {
 describe('SkillDrop', () => {
   test('every skill is a real list item (readable without physics)', () => {
     mockMotion(false)
-    render(<SkillDrop skills={skills} />)
+    render(<SkillDrop skills={skills} label="Skills" />)
     const list = screen.getByRole('list', { name: 'Skills and tools' })
     for (const s of skills) expect(list).toHaveTextContent(s)
     expect(screen.getAllByRole('listitem')).toHaveLength(3)
   })
 
+  test('heading with a replay button beside it', () => {
+    mockMotion(false)
+    render(<SkillDrop skills={skills} label="My skills and tools stack" />)
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('My skills and tools stack')
+    const btn = screen.getByRole('button', { name: 'Replay' })
+    expect(btn.className).toMatch(/\btext-fill-2\b/)
+  })
+
+  test('reduced motion → no replay button', () => {
+    mockMotion(true)
+    render(<SkillDrop skills={skills} label="My skills and tools stack" />)
+    expect(screen.queryByRole('button', { name: 'Replay' })).toBeNull()
+  })
+
   test('reduced motion → static wrap, no physics box', () => {
     mockMotion(true)
-    const { container } = render(<SkillDrop skills={skills} />)
+    const { container } = render(<SkillDrop skills={skills} label="Skills" />)
     expect(container.querySelector('[data-drop-box]')).toBeNull()
   })
 
   test('motion allowed → invisible drop box', () => {
     mockMotion(false)
-    const { container } = render(<SkillDrop skills={skills} />)
+    const { container } = render(<SkillDrop skills={skills} label="Skills" />)
     const box = container.querySelector('[data-drop-box]')!
     expect(box.className).toMatch(/overflow-hidden/)
     expect(box.className).not.toMatch(/\bbg-|border/)

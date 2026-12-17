@@ -11,8 +11,8 @@ export default function HomePage() {
       <Section label="Selected work">
         <WorkRows works={profile.works} />
       </Section>
-      <Section label="My skills and tools stack">
-        <SkillDrop skills={[...profile.skills, ...profile.softSkills]} />
+      <Section>
+        <SkillDrop label="My skills and tools stack" skills={[...profile.skills, ...profile.softSkills]} />
       </Section>
     </>
   )

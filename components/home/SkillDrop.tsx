@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useRef, useSyncExternalStore } from 'react'
+import { RotateCcw } from 'lucide-react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Pill } from '@/components/ds'
 import { atBottom, passedMid } from '@/lib/scroll'
 
@@ -25,14 +26,17 @@ const reducedMotion = () => window.matchMedia(QUERY).matches
  * (or the page bottom is reached while the box is on screen, since a last section can't pass mid).
  * Reduced motion: plain wrap.
  */
-export function SkillDrop({ skills }: { skills: string[] }) {
+export function SkillDrop({ skills, label }: { skills: string[]; label: string }) {
   const still = useSyncExternalStore(subscribe, reducedMotion, () => false)
+  /** bumped by Replay: 0 = wait for scroll trigger, >0 = drop now */
+  const [run, setRun] = useState(0)
   const box = useRef<HTMLDivElement>(null)
   const items = useRef<(HTMLLIElement | null)[]>([])
 
   useEffect(() => {
     const el = box.current
     if (still || !el) return
+    for (const li of items.current) if (li) li.style.opacity = '0'
     let raf = 0
     let timer = 0
     let cancelled = false
@@ -101,8 +105,11 @@ export function SkillDrop({ skills }: { skills: string[] }) {
       const end = r.top < window.innerHeight && atBottom(window.scrollY, window.innerHeight, document.documentElement.scrollHeight)
       if (past || end) start()
     }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    onScroll()
+    if (run > 0) start()
+    else {
+      window.addEventListener('scroll', onScroll, { passive: true })
+      onScroll()
+    }
 
     return () => {
       cancelled = true
@@ -111,22 +118,44 @@ export function SkillDrop({ skills }: { skills: string[] }) {
       clearTimeout(timer)
       cleanupWorld()
     }
-  }, [still])
+  }, [still, run])
+
+  const heading = (
+    <div className="flex items-center justify-between gap-3 md:col-span-12">
+      <h2 className="text-eyebrow font-semibold">{label}</h2>
+      {!still && (
+        <button
+          type="button"
+          aria-label="Replay"
+          title="Replay"
+          onClick={() => setRun((n) => n + 1)}
+          className="inline-flex size-9 items-center justify-center rounded-full text-fill-2 motion-safe:transition-colors hover:bg-surface hover:text-muted-2 focus-visible:ring-2 focus-visible:ring-blue focus-visible:outline-none"
+        >
+          <RotateCcw aria-hidden="true" className="size-[18px]" />
+        </button>
+      )}
+    </div>
+  )
 
   if (still) {
     return (
-      <ul aria-label="Skills and tools" className="flex flex-wrap gap-2.5 md:col-span-12">
+      <>
+        {heading}
+        <ul aria-label="Skills and tools" className="flex flex-wrap gap-2.5 md:col-span-12">
         {skills.map((s) => (
           <li key={s}>
             <Pill size="lg">{s}</Pill>
           </li>
         ))}
-      </ul>
+        </ul>
+      </>
     )
   }
 
   return (
-    <div ref={box} data-drop-box className="relative h-[540px] overflow-hidden rounded-tile shadow-[inset_0_2px_16px_rgb(0_0_0/0.045)] md:col-span-12 md:h-[320px]">
+    <>
+      {heading}
+      <div ref={box} data-drop-box className="relative h-[540px] overflow-hidden rounded-tile shadow-[inset_0_2px_16px_rgb(0_0_0/0.045)] md:col-span-12 md:h-[320px]">
       <ul aria-label="Skills and tools">
         {skills.map((s, i) => (
           <li
@@ -140,6 +169,7 @@ export function SkillDrop({ skills }: { skills: string[] }) {
           </li>
         ))}
       </ul>
-    </div>
+      </div>
+    </>
   )
 }
