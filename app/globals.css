@@ -24,6 +24,7 @@
   --color-blue-hover: #0077ed;
   --color-link: #0066cc; /* text links on light */
   --color-live: #34c759; /* system green: live dot only */
+  --color-pin: #ff3b30; /* system red: location pin only */
 
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-inter), "Helvetica Neue", Arial, sans-serif;
   --font-heading: var(--font-sans);

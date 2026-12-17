@@ -74,10 +74,12 @@ describe('validateProfile', () => {
     expect(errors).toMatch(/works\[1\]\.steps\.did\.image.*not found in public\//)
   })
 
-  test('checks language flag images too', () => {
+  test('language flag must be a known country code', () => {
     const p = clone()
-    p.languages[0] = { ...p.languages[0], flag: '/images/flags/zz.svg' }
-    expect(validateProfile(p, () => false).join('\n')).toMatch(/languages\[0\]\.flag.*not found in public\//)
+    p.languages[0] = { ...p.languages[0], flag: 'ZZ' }
+    expect(validateProfile(p).join('\n')).toMatch(/languages\[0\]\.flag/)
+    p.languages[0] = { ...p.languages[0], flag: 'VN' }
+    expect(validateProfile(p)).toEqual([])
   })
 
   test('checks education logo images too', () => {

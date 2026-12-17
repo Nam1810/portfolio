@@ -1,3 +1,4 @@
+import { hasFlag } from 'country-flag-icons'
 import type { Profile } from '@/content/types'
 
 const YM = /^\d{4}-(0[1-9]|1[0-2])$/
@@ -19,7 +20,6 @@ function imageFields(p: Profile): [string, string | null | undefined][] {
   const out: [string, string | null | undefined][] = [['person.portrait', p.person.portrait]]
   p.experience.forEach((e, i) => out.push([`experience[${i}].logo`, e.logo]))
   p.education.forEach((e, i) => out.push([`education[${i}].logo`, e.logo]))
-  p.languages.forEach((l, i) => out.push([`languages[${i}].flag`, l.flag]))
   p.works.forEach((w, i) => {
     out.push([`works[${i}].cover`, w.cover])
     for (const k of ['problem', 'did', 'result'] as const) {
@@ -60,8 +60,9 @@ export function validateProfile(p: Profile, assetExists?: (path: string) => bool
     }
   }
 
-  for (const l of p.languages) {
+  for (const [i, l] of p.languages.entries()) {
     if (!(l.level >= 0 && l.level <= 1)) errors.push(`${l.name}: level must be 0–1`)
+    if (l.flag !== undefined && !hasFlag(l.flag)) errors.push(`languages[${i}].flag: "${l.flag}" is not a known country code`)
   }
 
   const strings: string[] = []

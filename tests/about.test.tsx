@@ -9,12 +9,13 @@ describe('AboutView', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/^Hi, I’m Nam$/)
   })
 
-  test('language flag shown as decorative image when set', () => {
-    const languages = profile.languages.map((l, i) => (i === 0 ? { ...l, flag: '/images/flags/vn.svg' } : l))
+  test('language flag from the icon library, by country code, hidden from AT', () => {
+    const languages = profile.languages.map((l, i) => (i === 0 ? { ...l, flag: 'VN' } : l))
     const { container } = render(<AboutView profile={{ ...profile, languages }} />)
-    const imgs = container.querySelectorAll('img[data-flag]')
-    expect(imgs).toHaveLength(1)
-    expect(imgs[0]).toHaveAttribute('alt', '')
+    const flags = container.querySelectorAll('[data-flag]')
+    expect(flags).toHaveLength(1)
+    expect(flags[0].tagName.toLowerCase()).toBe('svg')
+    expect(flags[0]).toHaveAttribute('aria-hidden', 'true')
   })
 
   test('education logo shown when set', () => {

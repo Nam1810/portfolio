@@ -3,6 +3,10 @@ export interface Person {
   shortName: string
   role: string
   location: string
+  /** true → blinking green 'available' dot in hero */
+  available: boolean
+  /** hero line next to the location pin, e.g. 'Open to relocation' */
+  openTo: string
   oneLiner: string
   bio: string
   portrait: string | null
@@ -30,8 +34,8 @@ export interface Language {
   levelLabel: string
   /** 0–1 */
   level: number
-  /** local image path, e.g. /images/flags/vn.svg; null/omitted → none */
-  flag?: string | null
+  /** ISO 3166 country code for the flag icon (country-flag-icons), e.g. 'VN'; omitted → none */
+  flag?: string
 }
 
 export interface Education {

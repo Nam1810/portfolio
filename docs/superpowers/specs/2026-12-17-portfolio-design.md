@@ -53,9 +53,10 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 - metadata (title, description, OG) derived from content file
 
 ### Home (`V1 · Quiet grid`)
-1. hero: eyebrow `role · city`; name 2 lines huge; one-liner; portrait right 3 cols, 4:5, rounded
-2. timeline: label `<first year> → Now`; horizontal track; bar per job positioned/sized from dates (end null → now); company mark + short name + years under bar
+1. hero — OWNER: min-h 90svh; DotPortrait left 4 cols (dithered dots, scatter on hover, bottom corners rounded, static under reduced motion); text right; eyebrow = [blinking live dot if `available`] role · [lucide MapPin, `--color-pin`] `openTo`; name 2 lines; one-liner
+2. "Selected work": WorksGrid (all works) — OWNER
 3. skill pills: ~6 technical skills (subset → AGENT)
+- experience timeline NOT on home — OWNER. `components/home/Timeline.tsx` unused, kept for reuse (OPEN)
 - large whitespace between bands
 
 ### Works index
@@ -74,7 +75,7 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 ### About
 1. "Hi, I'm Nam." + 2-line bio + portrait
 2. "What I work with": all skill pills
-3. languages: flag image (optional `flag`, local SVG in public/images/flags; never emoji: render as letters on Windows) · name · level bar · level text. OWNER
+3. languages: flag (optional `flag` = ISO country code → country-flag-icons; never emoji: render as letters on Windows) · name · level bar · level text. OWNER
 4. education: soft tiles
 5. buttons: Download CV · Email ↗ · LinkedIn ↗
 
@@ -138,9 +139,12 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 ## Visual polish (unslop pass) — DECIDED (OWNER approved)
 - type: Apple (apple.com) scale + weights 400/600 only — tokens in app/globals.css; enforced by tests/type-system.test.tsx (OWNER)
 - copy: headlines, one-liners, summaries, step texts end without a period; paragraphs keep them
-- signature: green live dot (`--color-live` #34c759, Apple system green) on the current job's timeline label only
+- signature: green live dot (`--color-live` #34c759, Apple system green) = available for work, hero eyebrow only
 - color: Apple system (apple.com): neutrals + blue #0071e3 (primary button, focus), link #0066cc (text links), black dark tiles; tokens only, enforced by tests/color-system.test.tsx (OWNER)
 - step with no image → text only, no empty tile
 - work tags: muted text, not pills; covers: no hover scale (opacity step)
 - feel (apple-design skill, emilkowalski/skills): press feedback on pointer-down (buttons scale 0.97, work cards 0.98, 100ms ease-out, motion-safe only); nav = sticky translucent material (`.nav-material`: paper 80% + blur 20px + saturate 180%), solid under prefers-reduced-transparency / prefers-contrast: more; font-optical-sizing auto; enforced by tests/apple-feel.test.tsx (OWNER)
 - n/a here (no gestures/sheets): springs, velocity handoff, momentum, rubber-banding
+
+## Icons — OWNER
+- never hand-draw icons: lucide-react (UI icons), country-flag-icons (flags)

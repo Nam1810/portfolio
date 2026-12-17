@@ -7,9 +7,10 @@ import { Timeline } from '@/components/home/Timeline'
 const now = new Date(2026, 11, 1)
 
 describe('Hero', () => {
-  test('shows role · city eyebrow, name, one-liner', () => {
+  test('shows role, open-to line, name, one-liner', () => {
     render(<Hero person={profile.person} />)
-    expect(screen.getByText('Technical Support Engineer · Da Nang')).toBeInTheDocument()
+    expect(screen.getByText('Technical Support Engineer')).toBeInTheDocument()
+    expect(screen.getByText('Open to relocation')).toBeInTheDocument()
     const h1 = screen.getByRole('heading', { level: 1 })
     expect(h1).toHaveTextContent('Nguyen')
     expect(h1).toHaveTextContent('Phuong Nam')
@@ -18,7 +19,29 @@ describe('Hero', () => {
 
   test('role comes from content', () => {
     render(<Hero person={{ ...profile.person, role: 'Technical Operations Engineer' }} />)
-    expect(screen.getByText('Technical Operations Engineer · Da Nang')).toBeInTheDocument()
+    expect(screen.getByText('Technical Operations Engineer')).toBeInTheDocument()
+  })
+
+  test('available → blinking live dot (motion-safe) + sr text', () => {
+    const { container } = render(<Hero person={profile.person} />)
+    const dot = container.querySelector('[data-live]')!
+    expect(dot.className).toMatch(/motion-safe:animate-/)
+    expect(screen.getByText('Available for work,')).toHaveClass('sr-only')
+  })
+
+  test('not available → no live dot', () => {
+    const { container } = render(<Hero person={{ ...profile.person, available: false }} />)
+    expect(container.querySelector('[data-live]')).toBeNull()
+  })
+
+  test('location line uses the lucide map pin', () => {
+    const { container } = render(<Hero person={profile.person} />)
+    expect(container.querySelector('svg.lucide-map-pin')).not.toBeNull()
+  })
+
+  test('hero fills 90% of the viewport height', () => {
+    const { container } = render(<Hero person={profile.person} />)
+    expect(container.querySelector('section')!.className).toMatch(/min-h-\[90svh\]/)
   })
 })
 

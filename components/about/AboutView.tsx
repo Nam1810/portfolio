@@ -1,6 +1,13 @@
 import Image from 'next/image'
+import * as Flags from 'country-flag-icons/react/3x2'
 import type { Profile } from '@/content/types'
 import { Button, Grid, Meter, Pill, Portrait, Section, Tile } from '@/components/ds'
+
+function Flag({ code }: { code?: string }) {
+  const Icon = code ? Flags[code as keyof typeof Flags] : undefined
+  if (!Icon) return null
+  return <Icon data-flag aria-hidden="true" className="h-[18px] w-auto rounded-[3px]" />
+}
 
 export function AboutView({ profile }: { profile: Profile }) {
   const { person, skills, softSkills, languages, education } = profile
@@ -30,7 +37,7 @@ export function AboutView({ profile }: { profile: Profile }) {
           {languages.map((l) => (
             <li key={l.name}>
               <div className="flex items-center gap-3">
-                {l.flag && <Image data-flag src={l.flag} alt="" width={24} height={18} unoptimized className="h-[18px] w-6" />}
+                <Flag code={l.flag} />
                 <p className="text-body font-semibold">{l.name}</p>
               </div>
               <div className="mt-3">

@@ -8,6 +8,8 @@ export const fixture: Profile = {
     shortName: 'Nam',
     role: 'Technical Support Engineer',
     location: 'Da Nang, Viet Nam',
+    available: true,
+    openTo: 'Open to relocation',
     oneLiner: 'I keep SaaS platforms running.',
     bio: 'Software engineering grad turned support engineer. I find out why systems break, then write the playbook so they break less.',
     portrait: null,

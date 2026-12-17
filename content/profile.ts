@@ -19,6 +19,8 @@ export const profile: Profile = {
     shortName: 'Nam',
     role: 'Technical Support Engineer',
     location: 'Da Nang, Viet Nam',
+    available: true,
+    openTo: 'Open to relocation',
     oneLiner: 'I keep SaaS platforms running',
     bio: 'Software engineering grad turned support engineer. I find out why systems break, then write the playbook so they break less.',
     portrait: '/images/portrait.png',
@@ -88,9 +90,9 @@ export const profile: Profile = {
   ],
 
   languages: [
-    { name: 'Vietnamese', levelLabel: 'Native', level: 1, flag: '/images/flags/vn.svg' },
-    { name: 'English', levelLabel: 'Professional working (C1/C2)', level: 0.9, flag: '/images/flags/gb.svg' },
-    { name: 'Japanese', levelLabel: 'Intermediate', level: 0.55, flag: '/images/flags/jp.svg' },
+    { name: 'Vietnamese', levelLabel: 'Native', level: 1, flag: 'VN' },
+    { name: 'English', levelLabel: 'Professional working (C1/C2)', level: 0.9, flag: 'GB' },
+    { name: 'Japanese', levelLabel: 'Intermediate', level: 0.55, flag: 'JP' },
   ],
 
   education: [
