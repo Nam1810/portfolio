@@ -1,7 +1,8 @@
-import { expect, test } from 'vitest'
+import { describe, expect, test } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { AboutView } from '@/components/about/AboutView'
 import { CursorBubble } from '@/components/ds'
+import { placeBubble } from '@/lib/bubble'
 import { fixture as profile } from './fixtures/profile'
 
 const setup = () => {
@@ -35,8 +36,44 @@ test('bubble follows 0.6s after the circle, gone at once on leave; decorative', 
   const bubble = screen.getByText('Lz nghĩ lz là..')
   expect(bubble.className).not.toMatch(/delay/)
   on(screen.getByRole('button'), 130, 90)
-  expect(bubble).toHaveClass('visible', 'delay-600')
+  expect(bubble).toHaveClass('visible', 'delay-[600ms,600ms,600ms,0ms]')
   expect(cursor).toHaveAttribute('aria-hidden', 'true')
+})
+
+describe('placeBubble', () => {
+  const at = (x: number, y: number) => placeBubble({ x, y, w: 150, h: 36, vw: 1000 })
+  test('default: above, to the right of the cursor', () => {
+    expect(at(500, 400)).toEqual({ side: 'right', edge: 'top' })
+  })
+  test('no room on the right → left', () => {
+    expect(at(950, 400)).toEqual({ side: 'left', edge: 'top' })
+  })
+  test('no room above (nav bar counts) → below', () => {
+    expect(at(500, 80)).toEqual({ side: 'right', edge: 'bottom' })
+  })
+  test('corner → both', () => {
+    expect(at(990, 60)).toEqual({ side: 'left', edge: 'bottom' })
+  })
+  test('too narrow for either side → the roomier one', () => {
+    expect(placeBubble({ x: 60, y: 400, w: 150, h: 36, vw: 160 }).side).toBe('right')
+    expect(placeBubble({ x: 120, y: 400, w: 150, h: 36, vw: 160 }).side).toBe('left')
+  })
+})
+
+test('bubble switches side while the cursor moves toward the window edge', () => {
+  const { cursor } = setup()
+  Object.defineProperty(screen.getByText('Lz nghĩ lz là..'), 'offsetWidth', { value: 150 })
+  on(screen.getByRole('button'), 300, 400)
+  expect(cursor).toHaveAttribute('data-place', 'top right')
+  on(screen.getByRole('button'), window.innerWidth - 20, 400)
+  expect(cursor).toHaveAttribute('data-place', 'top left')
+})
+
+test('finger icon from the icon library before the text', () => {
+  setup()
+  const first = screen.getByText('Lz nghĩ lz là..').firstElementChild!
+  expect(first.tagName.toLowerCase()).toBe('svg')
+  expect(first).toHaveClass('lucide-pointer')
 })
 
 test('touch shows nothing', () => {
