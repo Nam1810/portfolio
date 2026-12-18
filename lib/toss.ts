@@ -10,7 +10,7 @@ const LAND = 0.82
 
 /**
  * Web Animations keyframes for tossing a card like a coin, starting at `from` degrees (0 front, 180 back).
- * Gravity: slows going up, speeds up coming down, one small bounce. Spin runs steady, overshoots a touch and settles.
+ * Gravity: slows going up, speeds up coming down, one small bounce. Spins sideways (around the upright axis) at a steady pace, overshoots a touch and settles.
  */
 export function tossFrames(from: number): { rise: Keyframe[]; spin: Keyframe[] } {
   const to = from + SPINS * 360 + 180
@@ -25,10 +25,10 @@ export function tossFrames(from: number): { rise: Keyframe[]; spin: Keyframe[] }
       { offset: 1, translate: '0px 0px 0px' },
     ],
     spin: [
-      { offset: 0, rotate: `x ${from}deg`, easing: 'cubic-bezier(0.2, 0.2, 0.7, 0.9)' },
-      { offset: LAND, rotate: `x ${to + 9}deg`, easing: 'ease-in-out' },
-      { offset: 0.92, rotate: `x ${to - 4}deg`, easing: 'ease-in-out' },
-      { offset: 1, rotate: `x ${to}deg` },
+      { offset: 0, rotate: `y ${from}deg`, easing: 'cubic-bezier(0.2, 0.2, 0.7, 0.9)' },
+      { offset: LAND, rotate: `y ${to + 9}deg`, easing: 'ease-in-out' },
+      { offset: 0.92, rotate: `y ${to - 4}deg`, easing: 'ease-in-out' },
+      { offset: 1, rotate: `y ${to}deg` },
     ],
   }
 }

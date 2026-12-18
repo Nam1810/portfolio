@@ -73,7 +73,7 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 5. "Next work →" link; wraps last → first
 
 ### About
-1. "Hi, I'm Nam." + 2-line bio + portrait (OWNER: bottom corners rounded on the visible area like home; `Tilt` = 3D lean toward cursor only over the visible photo, eases in across an 80px zone around it, max 12°, look from meshlabs-ai.vercel.app/about; `.photo-glare` = glare on cursor side + diagonal reflection sweep, masked to the photo outline, dimmer when level, gone when the cursor leaves; still on touch / reduced motion; click = coin toss (`lib/toss.ts`: up, 2.5 spins, landing wobble) to white card with `portraitBack` image, click again = back; reduced motion: turns at once)
+1. "Hi, I'm Nam." + 2-line bio + portrait (OWNER: bottom corners rounded on the visible area like home; `Tilt` = 3D lean toward cursor only over the visible photo, eases in across an 80px zone around it, max 12°, look from meshlabs-ai.vercel.app/about; `.photo-glare` = glare on cursor side + diagonal reflection sweep, masked to the photo outline, dimmer when level, gone when the cursor leaves; still on touch / reduced motion; click = coin toss (`lib/toss.ts`: up, 2.5 sideways spins, landing wobble) to white card with `portraitBack` image, click again = back; reduced motion: turns at once)
 2. "What I work with": all skill pills
 3. languages: flag (optional `flag` = ISO country code → country-flag-icons; never emoji: render as letters on Windows) · name · level bar · level text. OWNER
 4. education: soft tiles

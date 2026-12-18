@@ -27,6 +27,8 @@ interface Fit {
   area?: CSSProperties
   /** back card: as wide as the visible part, up to the top of the photo */
   card?: CSSProperties
+  /** middle of that card: the coin turns around it, so both sides land in the same place */
+  axis?: string
 }
 
 function fitFor(img: HTMLImageElement): Fit {
@@ -48,6 +50,7 @@ function fitFor(img: HTMLImageElement): Fit {
     clip: roundedPhotoClip(b, w, h),
     area: { left: pct(b.x / w), top: pct(b.y / h), width: pct(b.w / w), height: pct(b.h / h) },
     card: { left: pct(b.x / w), top: 0, width: pct(b.w / w), height: pct((b.y + b.h) / h) },
+    axis: `${pct((b.x + b.w / 2) / w)} ${pct((b.y + b.h) / h / 2)}`,
   }
 }
 
@@ -91,7 +94,7 @@ export function Portrait({ src, alt, initials, back, className }: PortraitProps)
         <div
           ref={coin}
           className="pointer-events-none absolute inset-0 transform-3d"
-          style={{ rotate: flipped ? 'x 180deg' : undefined, transformOrigin: fit?.card && `50% calc(${fit.card.height} / 2)` }}
+          style={{ rotate: flipped ? 'y 180deg' : undefined, transformOrigin: fit?.axis }}
         >
           <div aria-hidden={flipped} className="absolute inset-0 backface-hidden">
             {/* the clip sits inside the face: on the face itself it would flatten the 3D */}
@@ -112,7 +115,7 @@ export function Portrait({ src, alt, initials, back, className }: PortraitProps)
           {back && (
             <div
               aria-hidden={!flipped}
-              className="absolute inset-0 rotate-x-180 rounded-tile bg-paper shadow-[0_12px_40px_rgb(0_0_0/0.12)] backface-hidden"
+              className="absolute inset-0 rotate-y-180 rounded-tile bg-paper shadow-[0_12px_40px_rgb(0_0_0/0.12)] backface-hidden"
               style={fit?.card}
             >
               <div className="relative size-full overflow-hidden rounded-tile">

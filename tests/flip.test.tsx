@@ -8,16 +8,16 @@ const show = (props = {}) => render(<Portrait src="/images/portrait.png" alt="Po
 const button = () => screen.getByRole('button', { name: 'Flip the photo' })
 
 describe('tossFrames', () => {
-  test('a few whole spins plus a half one, so it lands on the other side', () => {
+  test('a few whole sideways spins plus a half one, so it lands on the other side', () => {
     const { spin } = tossFrames(0)
     const last = spin.at(-1)!.rotate as string
-    const turned = Number(last.match(/x (-?\d+)deg/)![1])
+    const turned = Number(last.match(/y (-?\d+)deg/)![1])
     expect(turned % 360).toBe(180)
     expect(turned).toBeGreaterThanOrEqual(720)
   })
   test('carries on from the side it is on', () => {
-    expect(tossFrames(180).spin[0].rotate).toBe('x 180deg')
-    expect(Number((tossFrames(180).spin.at(-1)!.rotate as string).match(/x (\d+)/)![1]) % 360).toBe(0)
+    expect(tossFrames(180).spin[0].rotate).toBe('y 180deg')
+    expect(Number((tossFrames(180).spin.at(-1)!.rotate as string).match(/y (\d+)/)![1]) % 360).toBe(0)
   })
   test('goes up and comes back to rest', () => {
     const { rise } = tossFrames(0)
