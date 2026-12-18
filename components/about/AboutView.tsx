@@ -20,7 +20,7 @@ export function AboutView({ profile }: { profile: Profile }) {
           <h1 className="mt-4 text-headline-sm font-semibold md:text-headline">Hi, I’m {person.shortName}</h1>
           <p className="mt-6 max-w-[34rem] text-intro text-muted-2">{person.bio}</p>
         </div>
-        <AboutPhoto person={person} className="w-2/3 md:col-span-4 md:col-start-9 md:w-full" />
+        <AboutPhoto person={person} className="w-3/4 md:col-span-4 md:col-start-9 md:-ml-[12%] md:w-[112%]" />
       </Grid>
 
       <Section label="What I work with">
