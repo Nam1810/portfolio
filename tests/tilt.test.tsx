@@ -2,6 +2,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { AboutView } from '@/components/about/AboutView'
 import { Portrait, Tilt } from '@/components/ds'
+import { PAD } from '@/components/ds/Tilt'
 import { opaqueBounds } from '@/lib/dither'
 import { roundedPhotoClip } from '@/lib/photo'
 import { fixture as profile } from './fixtures/profile'
@@ -45,26 +46,41 @@ describe('Tilt', () => {
     const el = setup()
     move(50, 50)
     expect(el.style.transform).toBe('rotateX(0deg) rotateY(0deg)')
-    move(50 + window.innerWidth / 4, 50 + window.innerHeight / 4)
+    move(75, 75)
     expect(el.style.transform).toBe('rotateX(-6deg) rotateY(6deg)')
   })
 
-  test('never past 12°, and settles flat when the cursor leaves the page', () => {
+  test('12° at the corner, and settles flat when the cursor leaves the page', () => {
     motion(false)
     const el = setup()
-    move(99999, -99999)
+    move(100, 0)
     expect(el.style.transform).toBe('rotateX(12deg) rotateY(12deg)')
     fireEvent.pointerLeave(document.documentElement)
     expect(el.style.transform).toBe('')
   })
 
+  test('padding zone: builds up as the cursor nears the photo, nothing beyond it', () => {
+    motion(false)
+    const el = setup()
+    move(100 + PAD, 50)
+    expect(el.style.transform).toBe('')
+    move(100 + PAD / 2, 50)
+    expect(el.style.transform).toBe('rotateX(0deg) rotateY(6deg)')
+    expect(el.style.getPropertyValue('--glare')).toBe('0.50')
+    move(100, 50)
+    expect(el.style.transform).toBe('rotateX(0deg) rotateY(12deg)')
+    move(500, 500)
+    expect(el.style.transform).toBe('')
+    expect(el.style.getPropertyValue('--glare')).toBe('')
+  })
+
   test('still for touch and reduced motion', () => {
     motion(false)
     const el = setup()
-    move(400, 400, 'touch')
+    move(75, 75, 'touch')
     expect(el.style.transform).toBe('')
     motion(true)
-    move(400, 400)
+    move(75, 75)
     expect(el.style.transform).toBe('')
   })
 })
@@ -76,7 +92,7 @@ describe('glare', () => {
     const el = screen.getByText('photo')
     el.parentElement!.getBoundingClientRect = () => ({ left: 0, top: 0, width: 100, height: 100 }) as DOMRect
     const light = () => ['--glare-x', '--glare-y', '--glare'].map((v) => el.style.getPropertyValue(v))
-    fireEvent.pointerMove(window, { clientX: 99999, clientY: -99999, pointerType: 'mouse' })
+    fireEvent.pointerMove(window, { clientX: 100, clientY: 0, pointerType: 'mouse' })
     expect(light()).toEqual(['100.0%', '0.0%', '1.00'])
     fireEvent.pointerMove(window, { clientX: 50, clientY: 50, pointerType: 'mouse' })
     expect(light()).toEqual(['50.0%', '50.0%', '0.40'])

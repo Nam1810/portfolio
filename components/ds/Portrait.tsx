@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { opaqueBounds } from '@/lib/dither'
 import { roundedPhotoClip } from '@/lib/photo'
 import { cn } from '@/lib/utils'
@@ -17,23 +17,37 @@ interface PortraitProps {
 /** px: plenty to find the edges of a cut-out */
 const SAMPLE = 200
 
-function clipFor(img: HTMLImageElement): string | undefined {
+interface Fit {
+  ratio: number
+  clip?: string
+  /** visible part, for <Tilt> */
+  area?: CSSProperties
+}
+
+function fitFor(img: HTMLImageElement): Fit {
+  const ratio = img.naturalWidth / img.naturalHeight
   const w = SAMPLE
   const h = Math.round((SAMPLE * img.naturalHeight) / img.naturalWidth)
   const cv = document.createElement('canvas')
   cv.width = w
   cv.height = h
   const ctx = cv.getContext('2d')
-  if (!ctx || !h) return
+  if (!ctx || !h) return { ratio }
   ctx.drawImage(img, 0, 0, w, h)
   const data = ctx.getImageData(0, 0, w, h).data
   const b = opaqueBounds(Float32Array.from({ length: w * h }, (_, i) => data[i * 4 + 3] / 255), w, h)
-  return b ? roundedPhotoClip(b, w, h) : undefined
+  if (!b) return { ratio }
+  const pct = (n: number) => `${n * 100}%`
+  return {
+    ratio,
+    clip: roundedPhotoClip(b, w, h),
+    area: { left: pct(b.x / w), top: pct(b.y / h), width: pct(b.w / w), height: pct(b.h / h) },
+  }
 }
 
 /** Photo or cut-out at its own proportions, bottom corners rounded on the visible area (same shape as DotPortrait). */
 export function Portrait({ src, alt, initials, className }: PortraitProps) {
-  const [fit, setFit] = useState<{ ratio: number; clip?: string }>()
+  const [fit, setFit] = useState<Fit>()
   const shape = cn('relative aspect-[4/5] overflow-hidden rounded-tile', className)
   if (!src) {
     return (
@@ -54,11 +68,9 @@ export function Portrait({ src, alt, initials, className }: PortraitProps) {
           sizes="(min-width: 768px) 33vw, 67vw"
           className="object-contain"
           priority
-          onLoad={(e) => {
-            const img = e.currentTarget
-            setFit({ ratio: img.naturalWidth / img.naturalHeight, clip: clipFor(img) })
-          }}
+          onLoad={(e) => setFit(fitFor(e.currentTarget))}
         />
+        <div data-tilt-area aria-hidden="true" className="pointer-events-none absolute inset-0" style={fit?.area} />
         {/* light from <Tilt>; invisible outside one */}
         <div data-glare aria-hidden="true" className="photo-glare pointer-events-none absolute inset-0" style={{ maskImage: `url("${src}")` }} />
       </div>
