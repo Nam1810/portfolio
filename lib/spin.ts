@@ -1,5 +1,7 @@
 /** one flip, ms: long enough for both springs to come to rest */
 export const SPIN_MS = 1800
+/** the other side first comes square about now; the rest is settling */
+export const ARRIVE_MS = 800
 /** full spins before the final half turn */
 const SPINS = 2
 /** samples; straight lines between them are invisible at this density */

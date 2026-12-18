@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { useRef, useState, type CSSProperties } from 'react'
 import { opaqueBounds } from '@/lib/dither'
 import { roundedPhotoClip } from '@/lib/photo'
-import { SPIN_MS, spinFrames } from '@/lib/spin'
+import { ARRIVE_MS, SPIN_MS, spinFrames } from '@/lib/spin'
 import { cn } from '@/lib/utils'
 
 interface PortraitProps {
@@ -14,6 +14,8 @@ interface PortraitProps {
   initials?: string
   /** picture on the other side: click spins the photo over like a coin */
   back?: { src: string; alt: string } | null
+  /** called once a side has come round: true = back */
+  onArrive?: (back: boolean) => void
   className?: string
 }
 
@@ -58,7 +60,7 @@ function fitFor(img: HTMLImageElement): Fit {
  * Photo or cut-out at its own proportions, bottom corners rounded on the visible area (same shape as DotPortrait).
  * With `back`: a white card on the other side, flipped by a coin-like spin (reduced motion: turns over at once).
  */
-export function Portrait({ src, alt, initials, back, className }: PortraitProps) {
+export function Portrait({ src, alt, initials, back, onArrive, className }: PortraitProps) {
   const [fit, setFit] = useState<Fit>()
   const [flipped, setFlipped] = useState(false)
   const coin = useRef<HTMLDivElement>(null)
@@ -66,11 +68,16 @@ export function Portrait({ src, alt, initials, back, className }: PortraitProps)
 
   const flip = () => {
     if (spinning.current) return
-    setFlipped((f) => !f)
+    const toBack = !flipped
+    setFlipped(toBack)
     const el = coin.current
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      onArrive?.(toBack)
+      return
+    }
     spinning.current = true
-    el.animate(spinFrames(flipped ? 180 : 0), SPIN_MS)
+    el.animate(spinFrames(toBack ? 0 : 180), SPIN_MS)
+    window.setTimeout(() => onArrive?.(toBack), ARRIVE_MS)
     window.setTimeout(() => {
       spinning.current = false
     }, SPIN_MS)

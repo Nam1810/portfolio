@@ -1,9 +1,26 @@
-import { describe, expect, test } from 'vitest'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { AboutView } from '@/components/about/AboutView'
 import { CursorBubble } from '@/components/ds'
 import { placeBubble } from '@/lib/bubble'
+import { ARRIVE_MS, SPIN_MS } from '@/lib/spin'
 import { fixture as profile } from './fixtures/profile'
+
+let resized = () => {}
+beforeEach(() => {
+  // jsdom has no ResizeObserver
+  vi.stubGlobal('ResizeObserver', class {
+    constructor(cb: () => void) {
+      resized = cb
+    }
+    observe() {}
+    disconnect() {}
+  })
+})
+afterEach(() => {
+  vi.useRealTimers()
+  vi.unstubAllGlobals()
+})
 
 const setup = () => {
   const { container } = render(
@@ -89,4 +106,56 @@ test('About: wraps the photo when the content has a bubble text, absent otherwis
   expect(container.querySelector('[data-cursor]')).toHaveTextContent('Lz nghĩ lz là..')
   rerender(<AboutView profile={{ ...profile, person }} />)
   expect(container.querySelector('[data-cursor]')).toBeNull()
+})
+
+test('bubble that grows with a still cursor moves out of the window edge', () => {
+  const { cursor } = setup()
+  const bubble = screen.getByText('Lz nghĩ lz là..')
+  Object.defineProperty(bubble, 'offsetWidth', { value: 40, configurable: true })
+  on(screen.getByRole('button'), window.innerWidth - 60, 400)
+  expect(cursor).toHaveAttribute('data-place', 'top right')
+  Object.defineProperty(bubble, 'offsetWidth', { value: 150, configurable: true })
+  act(() => resized())
+  expect(cursor).toHaveAttribute('data-place', 'top left')
+})
+
+describe('About photo: each side has its own bubble', () => {
+  const person = {
+    ...profile.person,
+    portrait: '/images/portrait.png',
+    portraitBubble: 'Lz nghĩ lz là..',
+    portraitBack: { src: '/images/back.png', alt: 'Cartoon', bubble: 'shiiii' },
+  }
+  const says = () => document.querySelector('[data-cursor]')!.textContent
+  const flip = () => fireEvent.click(screen.getByRole('button', { name: 'Flip the photo' }))
+  const show = (reduce: boolean, p = person) => {
+    vi.useFakeTimers()
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: reduce && q.includes('reduce'), media: q }))
+    Element.prototype.animate = (() => ({})) as never
+    render(<AboutView profile={{ ...profile, person: p }} />)
+  }
+
+  test('changes as the other side arrives, and back again', () => {
+    show(false)
+    flip()
+    expect(says()).toBe('Lz nghĩ lz là..')
+    act(() => vi.advanceTimersByTime(ARRIVE_MS))
+    expect(says()).toBe('shiiii')
+    act(() => vi.advanceTimersByTime(SPIN_MS))
+    flip()
+    act(() => vi.advanceTimersByTime(ARRIVE_MS))
+    expect(says()).toBe('Lz nghĩ lz là..')
+  })
+
+  test('reduced motion: changes at once', () => {
+    show(true)
+    flip()
+    expect(says()).toBe('shiiii')
+  })
+
+  test('back without its own bubble keeps the front one', () => {
+    show(true, { ...person, portraitBack: { src: '/images/back.png', alt: 'Cartoon' } as typeof person.portraitBack })
+    flip()
+    expect(says()).toBe('Lz nghĩ lz là..')
+  })
 })

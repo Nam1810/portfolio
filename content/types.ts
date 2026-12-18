@@ -15,8 +15,8 @@ export interface Person {
   bio: string
   portrait: string | null
   /** other side of the About photo, shown after a click spins it over; null/absent → no flip */
-  portraitBack?: { src: string; alt: string } | null
-  /** chat bubble (Vietnamese) that pops out of the cursor over the About photo; absent → none */
+  portraitBack?: { src: string; alt: string; bubble?: string } | null
+  /** chat bubble (Vietnamese) that pops out of the cursor over the About photo; absent → none; portraitBack.bubble replaces it on the other side */
   portraitBubble?: string
   email: string
   linkedin: string

@@ -1,7 +1,7 @@
 'use client'
 
 import { HandPointingIcon } from '@phosphor-icons/react/dist/csr/HandPointing'
-import { useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
 import { GAP, placeBubble, TAIL, type Place } from '@/lib/bubble'
 import { cn } from '@/lib/utils'
 import { ChatBubble } from './ChatBubble'
@@ -17,15 +17,30 @@ export function CursorBubble({ text, className, children }: { text: string; clas
   const [on, setOn] = useState(false)
   const [{ side, edge }, setPlace] = useState<Place>({ side: 'right', edge: 'top' })
 
+  const at = useRef({ x: 0, y: 0 })
+
+  const place = () => {
+    const size = { w: bubble.current?.offsetWidth ?? 0, h: bubble.current?.offsetHeight ?? 0 }
+    const next = placeBubble({ ...at.current, ...size, vw: document.documentElement.clientWidth || window.innerWidth })
+    setPlace((p) => (p.side === next.side && p.edge === next.edge ? p : next))
+  }
+
+  // the text can change under a still cursor
+  useEffect(() => {
+    if (!bubble.current) return
+    const ro = new ResizeObserver(place)
+    ro.observe(bubble.current)
+    return () => ro.disconnect()
+  }, [])
+
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
     const over = e.pointerType === 'mouse' && (e.target as Element).closest('button') !== null
     setOn(over)
     if (!over || !cursor.current) return
     const r = e.currentTarget.getBoundingClientRect()
     cursor.current.style.transform = `translate(${e.clientX - r.left}px, ${e.clientY - r.top}px)`
-    const size = { w: bubble.current?.offsetWidth ?? 0, h: bubble.current?.offsetHeight ?? 0 }
-    const next = placeBubble({ x: e.clientX, y: e.clientY, ...size, vw: document.documentElement.clientWidth || window.innerWidth })
-    setPlace((p) => (p.side === next.side && p.edge === next.edge ? p : next))
+    at.current = { x: e.clientX, y: e.clientY }
+    place()
   }
 
   return (
