@@ -87,7 +87,7 @@ export function Portrait({ src, alt, initials, back, className }: PortraitProps)
     )
   }
   return (
-    <div className={cn('relative flex aspect-[4/5] items-center', className)}>
+    <div className={cn('relative flex aspect-[4/5] items-center transform-3d', className)}>
       <div className="relative w-full transform-3d" style={{ aspectRatio: fit?.ratio ?? 4 / 5 }}>
         <div
           ref={coin}
@@ -124,13 +124,14 @@ export function Portrait({ src, alt, initials, back, className }: PortraitProps)
           )}
         </div>
         <div data-tilt-area aria-hidden="true" className="pointer-events-none absolute inset-0" style={fit?.area} />
+        {/* 1px forward: level with the photo's box, the browser may pick the box instead while it tilts */}
         {back && (
           <button
             type="button"
             aria-label="Flip the photo"
             aria-pressed={flipped}
             onClick={flip}
-            className="absolute inset-0 cursor-pointer rounded-tile focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-4 focus-visible:outline-none"
+            className="absolute inset-0 translate-z-px cursor-pointer rounded-tile focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-4 focus-visible:outline-none"
             style={fit?.card}
           />
         )}

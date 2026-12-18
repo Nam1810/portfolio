@@ -1,6 +1,6 @@
 'use client'
 
-import { Pointer } from 'lucide-react'
+import Image from 'next/image'
 import { useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
 import { GAP, placeBubble, TAIL, type Place } from '@/lib/bubble'
 import { cn } from '@/lib/utils'
@@ -56,8 +56,9 @@ export function CursorBubble({ text, className, children }: { text: string; clas
               on && 'visible scale-100 opacity-100 delay-[600ms,600ms,600ms,0ms]',
             )}
           >
-            <Pointer className="mr-1.5 inline-block size-4 align-[-3px]" />
             {text}
+            {/* shown at its own size: one image pixel per screen pixel */}
+            <Image src="/images/icons/pixel-pointer.png" alt="" width={22} height={22} unoptimized loading="eager" className="pixelated -my-1 max-w-none ml-1.5 -rotate-15 inline-block align-middle" />
           </ChatBubble>
         </span>
       </div>

@@ -69,11 +69,13 @@ test('bubble switches side while the cursor moves toward the window edge', () =>
   expect(cursor).toHaveAttribute('data-place', 'top left')
 })
 
-test('finger icon from the icon library before the text', () => {
+test('filled pixel hand after the text, tilted, kept crisp', () => {
   setup()
-  const first = screen.getByText('Lz nghĩ lz là..').firstElementChild!
-  expect(first.tagName.toLowerCase()).toBe('svg')
-  expect(first).toHaveClass('lucide-pointer')
+  const hand = screen.getByText('Lz nghĩ lz là..').querySelector('img')!
+  expect(hand).toHaveAttribute('src', expect.stringContaining('pixel-pointer.png'))
+  expect(hand).toHaveAttribute('alt', '')
+  expect(hand).toHaveClass('pixelated', 'max-w-none', '-rotate-15')
+  expect(hand.previousSibling).toHaveTextContent('Lz nghĩ lz là..')
 })
 
 test('touch shows nothing', () => {
