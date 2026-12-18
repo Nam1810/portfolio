@@ -10,6 +10,7 @@ reader: AI agents · format rules: `CLAUDE.md`
 - `pnpm test` → Vitest (includes content validation)
 - `pnpm build` → static build
 - `pnpm lint`
+- `pnpm check` → lint + types + tests + build (= pre-push hook)
 
 ## Edit content
 - all text/lists: `content/profile.ts` (header comment = rules)
@@ -17,14 +18,8 @@ reader: AI agents · format rules: `CLAUDE.md`
 - images: `public/images/` → reference `/images/<file>`
 - after edits: `pnpm test` (validateProfile catches bad data)
 
-## Code rules
-- pages import UI only from `components/ds` (never `components/ui` = raw shadcn)
-- restyle = edit tokens in `app/globals.css`
-- type: Apple scale only (`text-hero|headline|subhead|eyebrow|intro|body|body-sm|caption`, `-sm` below md), weights 400/600; new size token → also add to `lib/utils.ts` cn config (enforced by `tests/type-system.test.tsx`)
-- color: Apple tokens only (`ink muted-2 muted fill-2 fill surface paper black blue link live`); no hex/palette classes in components; content accents via inline style (enforced by `tests/color-system.test.tsx`)
-- shadcn files import `cn` from `@/lib/utils`, never from `"cn"`
-- no border/divider lines (enforced by `tests/no-lines.test.ts`)
-- tests use frozen `tests/fixtures/profile.ts`; only `tests/content.test.ts` reads live content (enforced by `tests/no-live-content.test.ts`)
+## Code rules + contributing
+- `AGENTS.md`
 
 ## Docs
 - spec: `docs/superpowers/specs/2026-12-17-portfolio-design.md`

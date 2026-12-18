@@ -5,11 +5,11 @@ import { render, screen } from '@testing-library/react'
 import { Button, Tile } from '@/components/ds'
 import { WorkDetail } from '@/components/works/WorkDetail'
 import { fixture } from './fixtures/profile'
+import { ROOTS } from './helpers/roots'
 
 // Apple color system (apple.com): neutrals ink #1d1d1f / muted-2 #6e6e73 / muted #86868b / fill-2 #d2d2d7 /
 // fill #e8e8ed / surface #f5f5f7 / paper #fff / black; blue #0071e3 (buttons, focus), link #0066cc (text links).
 // All colors come from tokens in app/globals.css. Content colors (company accents, cover colors) arrive via inline style.
-const ROOTS = ['app', 'components/ds', 'components/home', 'components/works', 'components/about']
 const PALETTE =
   'slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose'
 const BANNED: [string, RegExp][] = [

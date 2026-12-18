@@ -1,8 +1,8 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, test } from 'vitest'
+import { ROOTS } from './helpers/roots'
 
-const ROOTS = ['app', 'components/ds', 'components/home', 'components/works', 'components/about']
 // border width utilities (border, border-2, border-t, md:border-x…) except border-0; divide-*; <hr>
 const LINE = /(^|[\s"'`:])border(-[xytrbles])?(-(?!0\b)\d+)?(?=[\s"'`]|$)|\bdivide-|<hr\b/
 // shadcn base reset sets border COLOR only

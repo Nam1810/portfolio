@@ -1,11 +1,11 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, test } from 'vitest'
+import { ROOTS } from './helpers/roots'
 
 // Apple type system (apple.com): weights 400 + 600 only; sizes only from tokens in app/globals.css
 // (text-hero, text-headline, text-subhead, text-eyebrow, text-intro, text-body, text-body-sm, text-caption; -sm variants below md).
 // Tracking and line-height come with the token, never per element.
-const ROOTS = ['app', 'components/ds', 'components/home', 'components/works', 'components/about']
 const BANNED: [string, RegExp][] = [
   ['weight not 400/600', /\bfont-(thin|extralight|light|medium|bold|extrabold|black)\b/],
   ['Tailwind default size', /\btext-(xs|sm|base|lg|\d?xl)\b/],
