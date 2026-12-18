@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { useRef, useState, type CSSProperties } from 'react'
 import { opaqueBounds } from '@/lib/dither'
 import { roundedPhotoClip } from '@/lib/photo'
-import { TOSS_MS, tossFrames } from '@/lib/toss'
+import { SPIN_MS, spinFrames } from '@/lib/spin'
 import { cn } from '@/lib/utils'
 
 interface PortraitProps {
@@ -12,7 +12,7 @@ interface PortraitProps {
   alt: string
   /** shown on the placeholder until a photo is set */
   initials?: string
-  /** picture on the other side: click tosses the photo over like a coin */
+  /** picture on the other side: click spins the photo over like a coin */
   back?: { src: string; alt: string } | null
   className?: string
 }
@@ -56,26 +56,24 @@ function fitFor(img: HTMLImageElement): Fit {
 
 /**
  * Photo or cut-out at its own proportions, bottom corners rounded on the visible area (same shape as DotPortrait).
- * With `back`: a white card on the other side, flipped by a coin toss (reduced motion: turns over at once).
+ * With `back`: a white card on the other side, flipped by a coin-like spin (reduced motion: turns over at once).
  */
 export function Portrait({ src, alt, initials, back, className }: PortraitProps) {
   const [fit, setFit] = useState<Fit>()
   const [flipped, setFlipped] = useState(false)
   const coin = useRef<HTMLDivElement>(null)
-  const inAir = useRef(false)
+  const spinning = useRef(false)
 
-  const toss = () => {
-    if (inAir.current) return
+  const flip = () => {
+    if (spinning.current) return
     setFlipped((f) => !f)
     const el = coin.current
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    inAir.current = true
-    const { rise, spin } = tossFrames(flipped ? 180 : 0)
-    el.animate(rise, TOSS_MS)
-    el.animate(spin, TOSS_MS)
+    spinning.current = true
+    el.animate(spinFrames(flipped ? 180 : 0), SPIN_MS)
     window.setTimeout(() => {
-      inAir.current = false
-    }, TOSS_MS)
+      spinning.current = false
+    }, SPIN_MS)
   }
 
   const shape = cn('relative aspect-[4/5] overflow-hidden rounded-tile', className)
@@ -131,7 +129,7 @@ export function Portrait({ src, alt, initials, back, className }: PortraitProps)
             type="button"
             aria-label="Flip the photo"
             aria-pressed={flipped}
-            onClick={toss}
+            onClick={flip}
             className="absolute inset-0 cursor-pointer rounded-tile focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-4 focus-visible:outline-none"
             style={fit?.card}
           />
