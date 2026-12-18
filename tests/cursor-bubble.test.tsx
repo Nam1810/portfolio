@@ -69,12 +69,11 @@ test('bubble switches side while the cursor moves toward the window edge', () =>
   expect(cursor).toHaveAttribute('data-place', 'top left')
 })
 
-test('filled pixel hand after the text, tilted, kept crisp', () => {
+test('filled hand from the icon library after the text, tilted', () => {
   setup()
-  const hand = screen.getByText('Lz nghĩ lz là..').querySelector('img')!
-  expect(hand).toHaveAttribute('src', expect.stringContaining('pixel-pointer.png'))
-  expect(hand).toHaveAttribute('alt', '')
-  expect(hand).toHaveClass('pixelated', 'max-w-none', '-rotate-15')
+  const hand = screen.getByText('Lz nghĩ lz là..').querySelector('svg')!
+  expect(hand).toHaveClass('-rotate-15')
+  expect(hand).toHaveAttribute('fill', 'currentColor')
   expect(hand.previousSibling).toHaveTextContent('Lz nghĩ lz là..')
 })
 

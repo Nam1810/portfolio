@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import { HandPointingIcon } from '@phosphor-icons/react/dist/csr/HandPointing'
 import { useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
 import { GAP, placeBubble, TAIL, type Place } from '@/lib/bubble'
 import { cn } from '@/lib/utils'
@@ -57,8 +57,7 @@ export function CursorBubble({ text, className, children }: { text: string; clas
             )}
           >
             {text}
-            {/* shown at its own size: one image pixel per screen pixel */}
-            <Image src="/images/icons/pixel-pointer.png" alt="" width={22} height={22} unoptimized loading="eager" className="pixelated -my-1 max-w-none ml-1.5 -rotate-15 inline-block align-middle" />
+            <HandPointingIcon weight="fill" className="-my-1 ml-1.5 inline-block size-[18px] -rotate-15 align-middle" />
           </ChatBubble>
         </span>
       </div>

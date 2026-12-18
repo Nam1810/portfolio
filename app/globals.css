@@ -228,11 +228,6 @@
   }
 }
 
-/* pixel art stays sharp on high-density screens */
-@utility pixelated {
-  image-rendering: pixelated;
-}
-
 /* apple-design §12 materials: translucent nav; solid when the user asks for less transparency or more contrast.
    Keep -webkit- before the standard property: the CSS build drops the standard one when it comes first. */
 @layer components {
