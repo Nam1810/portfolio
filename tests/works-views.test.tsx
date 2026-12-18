@@ -13,13 +13,10 @@ describe('WorksGrid', () => {
     expect(hrefs).toEqual(works.map((w) => `/works/${w.slug}`))
   })
 
-  test('equal cards, none featured: 1-up, 2-up, then 3-up', () => {
-    const { container } = render(<WorksGrid works={works} />)
-    expect(screen.getByRole('list')).toHaveClass('grid-cols-1', 'md:grid-cols-2', 'lg:grid-cols-3')
-    const covers = [...container.querySelectorAll('[role="img"]')].map((c) => c.className.replace(/text-\S+/g, ''))
-    expect(covers).toHaveLength(works.length)
-    expect(new Set(covers).size).toBe(1)
-    for (const li of screen.getAllByRole('listitem')) expect(li.className).not.toMatch(/col-span/)
+  test('first work is featured full width', () => {
+    render(<WorksGrid works={works} />)
+    expect(screen.getAllByRole('link')[0].closest('li')).toHaveClass('md:col-span-12')
+    expect(screen.getAllByRole('link')[1].closest('li')).toHaveClass('md:col-span-6')
   })
 
   test('no summaries on the index', () => {
