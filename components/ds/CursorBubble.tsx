@@ -57,7 +57,13 @@ export function CursorBubble({ text, className, children }: { text: string; clas
             )}
           >
             {text}
-            <HandPointingIcon weight="fill" className="-my-1 ml-1.5 inline-block size-[18px] -rotate-15 align-middle" />
+            {/* 28 of the icon's 256 units = 2px, half of it behind the fill → a 1px outline */}
+            <HandPointingIcon
+              weight="fill"
+              strokeWidth={28}
+              strokeLinejoin="round"
+              className="paint-order-stroke -my-1 ml-1.5 inline-block size-[18px] -rotate-15 overflow-visible stroke-black align-middle"
+            />
           </ChatBubble>
         </span>
       </div>

@@ -228,6 +228,11 @@
   }
 }
 
+/* outline drawn behind the fill, so it never eats into the icon */
+@utility paint-order-stroke {
+  paint-order: stroke;
+}
+
 /* apple-design §12 materials: translucent nav; solid when the user asks for less transparency or more contrast.
    Keep -webkit- before the standard property: the CSS build drops the standard one when it comes first. */
 @layer components {

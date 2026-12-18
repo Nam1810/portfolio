@@ -72,7 +72,7 @@ test('bubble switches side while the cursor moves toward the window edge', () =>
 test('filled hand from the icon library after the text, tilted', () => {
   setup()
   const hand = screen.getByText('Lz nghĩ lz là..').querySelector('svg')!
-  expect(hand).toHaveClass('-rotate-15')
+  expect(hand).toHaveClass('-rotate-15', 'stroke-black', 'paint-order-stroke', 'overflow-visible')
   expect(hand).toHaveAttribute('fill', 'currentColor')
   expect(hand.previousSibling).toHaveTextContent('Lz nghĩ lz là..')
 })
