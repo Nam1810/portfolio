@@ -73,7 +73,7 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 5. "Next work →" link; wraps last → first
 
 ### About
-1. "Hi, I'm Nam." + 2-line bio + portrait (OWNER: bottom corners rounded on the visible area like home; `Tilt` = 3D lean toward cursor only over the visible photo, eases in across an 80px zone around it, max 12°, look from meshlabs-ai.vercel.app/about; `.photo-glare` = glare on cursor side + diagonal reflection sweep, masked to the photo outline, dimmer when level, gone when the cursor leaves; still on touch / reduced motion; click = coin-like spin on the spot (`lib/spin.ts`: damped springs: fast flick slowed by friction over 2.5 sideways spins, ~8° overshoot, settle; ~1.1x pop toward viewer; no lift) to white card with `portraitBack` image, click again = back; reduced motion: turns at once)
+1. "Hi, I'm Nam." + 2-line bio + portrait (OWNER: bottom corners rounded on the visible area like home; `Tilt` = 3D lean toward cursor only over the visible photo, eases in across an 80px zone around it, max 12°, look from meshlabs-ai.vercel.app/about; `.photo-glare` = glare on cursor side + diagonal reflection sweep, masked to the photo outline, dimmer when level, gone when the cursor leaves; still on touch / reduced motion; click = coin-like spin on the spot (`lib/spin.ts`: damped springs: fast flick slowed by friction over 2.5 sideways spins, ~8° overshoot, settle; ~1.1x pop toward viewer; no lift) to white card with `portraitBack` image, click again = back; reduced motion: turns at once; mouse over photo: cursor becomes a 16px blue circle, 0.6s later `portraitBubble` pops out of it as the footer's `ChatBubble`)
 2. "What I work with": all skill pills
 3. languages: flag (optional `flag` = ISO country code → country-flag-icons; never emoji: render as letters on Windows) · name · level bar · level text. OWNER
 4. education: soft tiles
@@ -83,7 +83,7 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 - email + LinkedIn always render as labeled pill buttons ("Email", "LinkedIn"); never show raw URL / handle / address as text
 
 ## Content model (`content/profile.ts`)
-- `person`: name, shortName, role, location, oneLiner, bio, portrait, portraitBack? ({src, alt}), email, linkedin, cvUrl (`string|null`)
+- `person`: name, shortName, role, location, oneLiner, bio, portrait, portraitBack? ({src, alt}), portraitBubble?, email, linkedin, cvUrl (`string|null`)
 - `experience[]`: company, shortName, role, start `YYYY-MM`, end `YYYY-MM|null`, location, accent, logo?
 - `skills[]`, `softSkills[]`
 - `languages[]`: name, levelLabel, level 0–1

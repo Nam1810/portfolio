@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import * as Flags from 'country-flag-icons/react/3x2'
 import type { Profile } from '@/content/types'
-import { Button, Grid, Meter, Pill, Portrait, Section, Tile, Tilt } from '@/components/ds'
+import { Button, CursorBubble, Grid, Meter, Pill, Portrait, Section, Tile, Tilt } from '@/components/ds'
 
 function Flag({ code }: { code?: string }) {
   const Icon = code ? Flags[code as keyof typeof Flags] : undefined
@@ -11,6 +11,11 @@ function Flag({ code }: { code?: string }) {
 
 export function AboutView({ profile }: { profile: Profile }) {
   const { person, skills, softSkills, languages, education } = profile
+  const photo = (
+    <Tilt>
+      <Portrait src={person.portrait} alt={`Portrait of ${person.name}`} initials={person.shortName[0]} back={person.portraitBack} />
+    </Tilt>
+  )
   return (
     <>
       <Grid as="section" className="items-center gap-y-12 pt-12 pb-24 md:pt-20 md:pb-28">
@@ -19,9 +24,13 @@ export function AboutView({ profile }: { profile: Profile }) {
           <h1 className="mt-4 text-headline-sm font-semibold md:text-headline">Hi, I’m {person.shortName}</h1>
           <p className="mt-6 max-w-[34rem] text-intro text-muted-2">{person.bio}</p>
         </div>
-        <Tilt className="w-2/3 md:col-span-4 md:col-start-9 md:w-full">
-          <Portrait src={person.portrait} alt={`Portrait of ${person.name}`} initials={person.shortName[0]} back={person.portraitBack} />
-        </Tilt>
+        {person.portraitBubble ? (
+          <CursorBubble text={person.portraitBubble} className="w-2/3 md:col-span-4 md:col-start-9 md:w-full">
+            {photo}
+          </CursorBubble>
+        ) : (
+          <div className="w-2/3 md:col-span-4 md:col-start-9 md:w-full">{photo}</div>
+        )}
       </Grid>
 
       <Section label="What I work with">

@@ -1,5 +1,6 @@
 import type { Person } from '@/content/types'
 import { Button } from './Button'
+import { ChatBubble } from './ChatBubble'
 import { Grid } from './Grid'
 
 interface FooterProps {
@@ -45,15 +46,13 @@ export function Footer({ name, email, linkedin, year, credit }: FooterProps) {
               >
                 {credit.name}
               </a>
-              {/* chat bubble with its tail (rotated square) over the name */}
-              <span
+              <ChatBubble
                 id="credit-bubble"
                 role="tooltip"
-                className="pointer-events-none invisible absolute right-0 bottom-full mb-3 origin-bottom-right scale-75 rounded-2xl bg-blue px-3.5 py-2 text-body-sm whitespace-nowrap text-paper opacity-0 peer-hover:visible peer-hover:scale-100 peer-hover:opacity-100 peer-focus-visible:visible peer-focus-visible:scale-100 peer-focus-visible:opacity-100 motion-safe:transition-[scale,opacity,visibility] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+                className="right-0 bottom-full mb-3 peer-hover:visible peer-hover:scale-100 peer-hover:opacity-100 peer-focus-visible:visible peer-focus-visible:scale-100 peer-focus-visible:opacity-100"
               >
                 {credit.bubble}
-                <span aria-hidden="true" className="absolute right-4 -bottom-1 size-2.5 rotate-45 rounded-[2px] bg-blue" />
-              </span>
+              </ChatBubble>
             </span>
           </p>
         </div>
