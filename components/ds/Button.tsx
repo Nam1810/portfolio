@@ -40,7 +40,7 @@ export function Button({ href, variant = 'primary', label, className, children }
         <Link href={href} aria-label={label}>
           {children}
           {variant === 'text' ? (
-            <ArrowRight aria-hidden="true" className="size-3.5 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover/text:translate-x-0.5" />
+            <ArrowRight aria-hidden="true" className="size-3 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover/text:translate-x-0.5" />
           ) : null}
         </Link>
       </UIButton>
