@@ -40,8 +40,8 @@ export interface Experience {
 export interface Language {
   name: string
   levelLabel: string
-  /** 0–1 */
-  level: number
+  /** big greeting in that language; `lang` = its code ('vi', 'en', 'ja'); `bubble` pops up on hover or tap */
+  hello: { text: string; lang: string; bubble: string }
   /** ISO 3166 country code for the flag icon (country-flag-icons), e.g. 'VN'; omitted → none */
   flag?: string
 }

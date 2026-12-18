@@ -4,7 +4,7 @@ import type { Profile } from '@/content/types'
 const YM = /^\d{4}-(0[1-9]|1[0-2])$/
 const PHONE = /\+?\d[\d\s().-]{7,}\d/
 // keys whose values are dates/colors, not free text
-const SKIP_KEYS = new Set(['start', 'end', 'dates', 'accent', 'color', 'year', 'level'])
+const SKIP_KEYS = new Set(['start', 'end', 'dates', 'accent', 'color', 'year'])
 
 function collectStrings(value: unknown, key: string, out: string[]) {
   if (SKIP_KEYS.has(key)) return
@@ -64,7 +64,6 @@ export function validateProfile(p: Profile, assetExists?: (path: string) => bool
   }
 
   for (const [i, l] of p.languages.entries()) {
-    if (!(l.level >= 0 && l.level <= 1)) errors.push(`${l.name}: level must be 0–1`)
     if (l.flag !== undefined && !hasFlag(l.flag)) errors.push(`languages[${i}].flag: "${l.flag}" is not a known country code`)
   }
 

@@ -44,12 +44,6 @@ describe('validateProfile', () => {
     expect(validateProfile(p).join('\n')).toMatch(/YYYY-MM/)
   })
 
-  test('detects level out of range', () => {
-    const p = clone()
-    p.languages[0] = { ...p.languages[0], level: 1.2 }
-    expect(validateProfile(p).join('\n')).toMatch(/level/)
-  })
-
   test('detects phone-like string anywhere', () => {
     const p = clone()
     p.person.bio = 'call ' + '1'.repeat(10)

@@ -76,7 +76,7 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 1. "Hi, I'm Nam" (h1 tag, H3 size: subhead; no "About me" label) + bio in body text (= CV "Objective" paragraph, OWNER) + portrait (OWNER: 4 cols + 12% wider to the left; bottom corners rounded on the visible area like home; both sides = same white card (size, corners, `--shadow-card`), measured at build by `lib/measure-photo.ts` so it never resizes on load; `Tilt` = 3D lean toward cursor only over the visible photo, eases in across an 80px zone around it, max 12°, look from meshlabs-ai.vercel.app/about; `.photo-glare` = glare on cursor side + diagonal reflection sweep, masked to the photo outline, dimmer when level, gone when the cursor leaves; still on touch / reduced motion; click = coin-like spin on the spot (`lib/spin.ts`: damped springs: fast flick slowed by friction over 2.5 sideways spins, ~8° overshoot, settle; ~1.1x pop toward viewer; no lift) to white card with `portraitBack` image, click again = back; reduced motion: turns at once; mouse over photo: cursor becomes a 16px blue circle, 0.6s later `portraitBubble` pops out of it as the footer's `ChatBubble` (back side: `portraitBack.bubble`, swapped ~0.8s into the spin), phosphor `HandPointingIcon` fill + 1px black outline after the text, tilted -15°, above-right by default, slides left / below when the window or nav would cut it off (`lib/bubble.ts`))
 2. OWNER: all skill pills in one full-width strip scrolling sideways forever (`Marquee`), no heading, ends fade, pauses on hover; light gray `x1` button under its right end cycles speed x1/x2/x5/x100/x100,000, sideways motion blur = distance covered in a 1/48s shutter, `smearAt` (none at x1 or while paused); reduced motion: wrapped list
 3. education: vertical timeline, content order, one row each: dot · dates · logo chip · title + subtitle (mobile: logo left, text stacked); thin `fill` line joins the dots, first to last (OWNER: only exception to the no-lines rule). OWNER
-4. languages: flag (optional `flag` = ISO country code → country-flag-icons; never emoji: render as letters on Windows) · name · level bar · level text. OWNER
+4. languages: flag (optional `flag` = ISO country code → country-flag-icons; never emoji: render as letters on Windows) · name · level text, small, under a big greeting in that language (`SayHi`; no level bars). Hover greeting → others go light gray, cursor circle + bubble `hello.bubble` with waving hand (`CursorBubble` `tap`: finger / Enter shows it 2.5s). OWNER; bubble lines = AGENT drafts (DEFAULT)
 5. buttons: Download CV · Email ↗ · LinkedIn ↗
 
 ### Contact links — DECIDED (OWNER)
@@ -86,7 +86,7 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 - `person`: name, shortName, role, location, oneLiner, bio, portrait, portraitBack? ({src, alt, bubble?}), portraitBubble?, email, linkedin, cvUrl (`string|null`)
 - `experience[]`: company, shortName, role, start `YYYY-MM`, end `YYYY-MM|null`, location, accent, logo?
 - `skills[]`, `softSkills[]`
-- `languages[]`: name, levelLabel, level 0–1
+- `languages[]`: name, levelLabel, flag?, hello {text, lang, bubble}
 - `education[]`: title, subtitle, dates
 - `works[]`: slug, title, summary, tag, company, year, placeholder bool, cover?, coverFallback {text, color}, facts {role, team, tools, result}, steps {problem, did, result: {text, image?}}
 
@@ -105,7 +105,7 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 
 - skills: Incident Management; Dynamics 365; System Monitoring; GTM, GA4, GSC & Meta CAPI; n8n & Workflow Automation; REST APIs & Webhooks; Defect Analysis; Jira/Ticket Tracking
 - softSkills: Cross-functional Teamwork; Analytical Problem Solving; Adaptability & Ownership; Technical Documentation
-- languages: Vietnamese Native 1.0 · English C1/C2 0.9 · Japanese Intermediate 0.55
+- languages: Vietnamese Native · English C1/C2 · Japanese Intermediate
 - education: FPT University, Bachelor's, 2019-09→2023-05 · ISTQB Foundation (Web Application Testing), 2023-05→2023-08 · Meta Certified Creative Strategy Professional, 2024-01
 - objective (source for oneLiner/bio): troubleshooting, system integrations, documentation, SOPs, process optimization, system reliability, data-flow analysis
 - CV achievements (source for works/stats): SOPs cut avg incident resolution −20% (Concentrix) · P1/P2 incidents for high-revenue accounts · JS in GTM for ad tracking · Dynamics 365 escalation + RCA (AvePoint) · coached new hires → QA scores up

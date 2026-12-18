@@ -1,15 +1,9 @@
 import Image from 'next/image'
-import * as Flags from 'country-flag-icons/react/3x2'
 import type { Profile } from '@/content/types'
-import { Button, Grid, Marquee, Meter, Section } from '@/components/ds'
+import { Button, Grid, Marquee, Section } from '@/components/ds'
 import type { PhotoFit } from '@/lib/photo'
 import { AboutPhoto } from './AboutPhoto'
-
-function Flag({ code }: { code?: string }) {
-  const Icon = code ? Flags[code as keyof typeof Flags] : undefined
-  if (!Icon) return null
-  return <Icon data-flag aria-hidden="true" className="h-[18px] w-auto rounded-[3px]" />
-}
+import { SayHi } from './SayHi'
 
 /** Dot at the middle of its row, with the line to the rows above and below (it crosses the list's gap: gap-10 md:gap-12). */
 function TimelineMark({ first, last }: { first: boolean; last: boolean }) {
@@ -57,20 +51,7 @@ export function AboutView({ profile, photoFit }: { profile: Profile; photoFit?: 
       </Section>
 
       <Section label="Languages">
-        <ul className="grid grid-cols-1 gap-10 md:col-span-12 md:grid-cols-3 md:gap-6">
-          {languages.map((l) => (
-            <li key={l.name}>
-              <div className="flex items-center gap-3">
-                <Flag code={l.flag} />
-                <p className="text-body font-semibold">{l.name}</p>
-              </div>
-              <div className="mt-3">
-                <Meter value={l.level} label={l.name} />
-              </div>
-              <p className="mt-2 text-body-sm text-muted">{l.levelLabel}</p>
-            </li>
-          ))}
-        </ul>
+        <SayHi languages={languages} />
       </Section>
 
       <Section>

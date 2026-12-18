@@ -20,3 +20,6 @@ export function placeBubble({ x, y, w, h, vw }: { x: number; y: number; w: numbe
     edge: y - GAP - h >= NAV + EDGE ? 'top' : 'bottom',
   }
 }
+
+/** how long a tapped bubble stays */
+export const TAP_MS = 2500

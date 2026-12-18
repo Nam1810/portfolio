@@ -99,9 +99,9 @@ export const profile: Profile = {
   ],
 
   languages: [
-    { name: 'Vietnamese', levelLabel: 'Native', level: 1, flag: 'VN' },
-    { name: 'English', levelLabel: 'Professional working (C1/C2)', level: 0.9, flag: 'GB' },
-    { name: 'Japanese', levelLabel: 'Intermediate', level: 0.55, flag: 'JP' },
+    { name: 'Vietnamese', levelLabel: 'Native', flag: 'VN', hello: { text: 'Xin chào', lang: 'vi', bubble: 'Tiếng mẹ đẻ đó nha' } },
+    { name: 'English', levelLabel: 'Professional working (C1/C2)', flag: 'GB', hello: { text: 'Hello', lang: 'en', bubble: 'Interview in English? Sure' } },
+    { name: 'Japanese', levelLabel: 'Intermediate', flag: 'JP', hello: { text: 'こんにちは', lang: 'ja', bubble: 'まだ勉強中です' } },
   ],
 
   education: [

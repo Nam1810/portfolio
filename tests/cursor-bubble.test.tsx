@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { AboutView } from '@/components/about/AboutView'
 import { CursorBubble } from '@/components/ds'
-import { placeBubble } from '@/lib/bubble'
+import { placeBubble, TAP_MS } from '@/lib/bubble'
 import { ARRIVE_MS, SPIN_MS } from '@/lib/spin'
 import { fixture as profile } from './fixtures/profile'
 
@@ -105,7 +105,9 @@ test('About: wraps the photo when the content has a bubble text, absent otherwis
   const { container, rerender } = render(<AboutView profile={{ ...profile, person: { ...person, portraitBubble: 'Lz nghĩ lz là..' } }} />)
   expect(container.querySelector('[data-cursor]')).toHaveTextContent('Lz nghĩ lz là..')
   rerender(<AboutView profile={{ ...profile, person }} />)
-  expect(container.querySelector('[data-cursor]')).toBeNull()
+  // only the language greetings are left
+  expect(container.querySelectorAll('[data-cursor]')).toHaveLength(profile.languages.length)
+  expect(screen.queryByText('Lz nghĩ lz là..')).toBeNull()
 })
 
 test('bubble that grows with a still cursor moves out of the window edge', () => {
@@ -157,5 +159,49 @@ describe('About photo: each side has its own bubble', () => {
     show(true, { ...person, portraitBack: { src: '/images/back.png', alt: 'Cartoon' } as typeof person.portraitBack })
     flip()
     expect(says()).toBe('Lz nghĩ lz là..')
+  })
+})
+
+describe('tap', () => {
+  const setupTap = () => {
+    vi.useFakeTimers()
+    const { container } = render(
+      <CursorBubble text="chào nha" lang="vi" icon="wave" tap>
+        <button>Xin chào</button>
+      </CursorBubble>,
+    )
+    return container.querySelector<HTMLElement>('[data-cursor]')!
+  }
+
+  test('finger tap: bubble at once, gone by itself', () => {
+    const cursor = setupTap()
+    const button = screen.getByRole('button')
+    fireEvent.pointerDown(button, { pointerType: 'touch' })
+    fireEvent.click(button, { clientX: 130, clientY: 90, detail: 1 })
+    expect(cursor).toHaveAttribute('data-on', 'true')
+    expect(screen.getByText('chào nha').className).not.toMatch(/delay/)
+    act(() => vi.advanceTimersByTime(TAP_MS))
+    expect(cursor).toHaveAttribute('data-on', 'false')
+  })
+
+  test('Enter key: shown over the button, gone on blur', () => {
+    const cursor = setupTap()
+    const button = screen.getByRole('button')
+    button.getBoundingClientRect = () => ({ left: 200, top: 300, width: 80, height: 40 }) as DOMRect
+    fireEvent.click(button, { detail: 0 })
+    expect(cursor).toHaveAttribute('data-on', 'true')
+    expect(cursor.style.transform).toBe('translate(240px, 300px)')
+    fireEvent.blur(button)
+    expect(cursor).toHaveAttribute('data-on', 'false')
+  })
+
+  test('mouse click does not cut the hover bubble short', () => {
+    const cursor = setupTap()
+    const button = screen.getByRole('button')
+    on(button, 130, 90)
+    fireEvent.pointerDown(button, { pointerType: 'mouse' })
+    fireEvent.click(button, { clientX: 130, clientY: 90, detail: 1 })
+    act(() => vi.advanceTimersByTime(TAP_MS * 2))
+    expect(cursor).toHaveAttribute('data-on', 'true')
   })
 })

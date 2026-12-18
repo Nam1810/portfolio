@@ -39,11 +39,16 @@ describe('AboutView', () => {
     expect(screen.queryByText('What I work with')).toBeNull()
   })
 
-  test('one labelled meter per language', () => {
+  test('languages say hi in their own language, with name and level under each, no bars', () => {
     render(<AboutView profile={profile} />)
-    expect(screen.getAllByRole('progressbar')).toHaveLength(3)
-    expect(screen.getByRole('progressbar', { name: 'English' })).toBeInTheDocument()
-    expect(screen.getByText('Professional working (C1/C2)')).toBeInTheDocument()
+    expect(screen.queryByRole('progressbar')).toBeNull()
+    for (const l of profile.languages) {
+      const hi = screen.getByRole('button', { name: l.hello.text })
+      expect(hi).toHaveAttribute('lang', l.hello.lang)
+      expect(hi).toHaveAccessibleDescription(l.hello.bubble)
+      expect(screen.getByText(l.name)).toBeInTheDocument()
+      expect(screen.getByText(l.levelLabel)).toBeInTheDocument()
+    }
   })
 
   test('education: one vertical timeline, each stop with its date, title and subtitle', () => {
