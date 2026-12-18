@@ -1,9 +1,8 @@
 'use client'
 
 import Image from 'next/image'
-import { useRef, useState, type CSSProperties } from 'react'
-import { opaqueBounds } from '@/lib/dither'
-import { PHOTO_CORNER, roundedPhotoClip } from '@/lib/photo'
+import { useRef, useState } from 'react'
+import type { PhotoFit } from '@/lib/photo'
 import { ARRIVE_MS, SPIN_MS, spinFrames } from '@/lib/spin'
 import { cn } from '@/lib/utils'
 
@@ -16,57 +15,19 @@ interface PortraitProps {
   back?: { src: string; alt: string } | null
   /** called once a side has come round: true = back */
   onArrive?: (back: boolean) => void
+  /** from measurePhoto(), on the server: without it the photo is treated as a full 4:5 picture */
+  fit?: PhotoFit
   className?: string
 }
 
-/** px: plenty to find the edges of a cut-out */
-const SAMPLE = 200
-
 /** both sides of a photo that flips */
 const CARD = 'absolute inset-0 rounded-tile bg-paper shadow-card'
-
-interface Fit {
-  ratio: number
-  clip?: string
-  /** visible part, for <Tilt> */
-  area?: CSSProperties
-  /** the card: as wide as the visible part, up to the top of the photo */
-  card?: CSSProperties
-  /** middle of that card: the coin turns around it, so both sides land in the same place */
-  axis?: string
-}
-
-function fitFor(img: HTMLImageElement): Fit {
-  const ratio = img.naturalWidth / img.naturalHeight
-  const w = SAMPLE
-  const h = Math.round((SAMPLE * img.naturalHeight) / img.naturalWidth)
-  const cv = document.createElement('canvas')
-  cv.width = w
-  cv.height = h
-  const ctx = cv.getContext('2d')
-  if (!ctx || !h) return { ratio }
-  ctx.drawImage(img, 0, 0, w, h)
-  const data = ctx.getImageData(0, 0, w, h).data
-  const b = opaqueBounds(Float32Array.from({ length: w * h }, (_, i) => data[i * 4 + 3] / 255), w, h)
-  if (!b) return { ratio }
-  const pct = (n: number) => `${n * 100}%`
-  // same corners as the photo's own clip
-  const borderRadius = `${pct(PHOTO_CORNER)} / ${pct((PHOTO_CORNER * b.w) / (b.y + b.h))}`
-  return {
-    ratio,
-    clip: roundedPhotoClip(b, w, h),
-    area: { left: pct(b.x / w), top: pct(b.y / h), width: pct(b.w / w), height: pct(b.h / h) },
-    card: { left: pct(b.x / w), top: 0, width: pct(b.w / w), height: pct((b.y + b.h) / h), borderRadius },
-    axis: `${pct((b.x + b.w / 2) / w)} ${pct((b.y + b.h) / h / 2)}`,
-  }
-}
 
 /**
  * Photo or cut-out at its own proportions, bottom corners rounded on the visible area (same shape as DotPortrait).
  * With `back`: a white card on the other side, flipped by a coin-like spin (reduced motion: turns over at once).
  */
-export function Portrait({ src, alt, initials, back, onArrive, className }: PortraitProps) {
-  const [fit, setFit] = useState<Fit>()
+export function Portrait({ src, alt, initials, back, onArrive, fit, className }: PortraitProps) {
   const [flipped, setFlipped] = useState(false)
   const coin = useRef<HTMLDivElement>(null)
   const spinning = useRef(false)
@@ -117,7 +78,6 @@ export function Portrait({ src, alt, initials, back, onArrive, className }: Port
                 sizes="(min-width: 768px) 33vw, 67vw"
                 className="object-contain"
                 priority
-                onLoad={(e) => setFit(fitFor(e.currentTarget))}
               />
               {/* light from <Tilt>; invisible outside one */}
               <div data-glare aria-hidden="true" className="photo-glare pointer-events-none absolute inset-0" style={{ maskImage: `url("${src}")` }} />

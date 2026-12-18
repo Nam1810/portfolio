@@ -2,6 +2,7 @@ import Image from 'next/image'
 import * as Flags from 'country-flag-icons/react/3x2'
 import type { Profile } from '@/content/types'
 import { Button, Grid, Marquee, Meter, Section, Tile } from '@/components/ds'
+import type { PhotoFit } from '@/lib/photo'
 import { AboutPhoto } from './AboutPhoto'
 
 function Flag({ code }: { code?: string }) {
@@ -10,7 +11,7 @@ function Flag({ code }: { code?: string }) {
   return <Icon data-flag aria-hidden="true" className="h-[18px] w-auto rounded-[3px]" />
 }
 
-export function AboutView({ profile }: { profile: Profile }) {
+export function AboutView({ profile, photoFit }: { profile: Profile; photoFit?: PhotoFit }) {
   const { person, skills, softSkills, languages, education } = profile
   return (
     <>
@@ -19,7 +20,7 @@ export function AboutView({ profile }: { profile: Profile }) {
           <h1 className="text-eyebrow font-semibold md:text-subhead">Hi, I’m {person.shortName}</h1>
           <p className="mt-3 max-w-[34rem] text-body text-muted-2">{person.bio}</p>
         </div>
-        <AboutPhoto person={person} className="w-3/4 md:col-span-4 md:col-start-9 md:-ml-[12%] md:w-[112%]" />
+        <AboutPhoto person={person} fit={photoFit} className="w-3/4 md:col-span-4 md:col-start-9 md:-ml-[12%] md:w-[112%]" />
       </Grid>
 
       <Marquee label="Skills and tools" items={[...skills, ...softSkills]} className="mb-20 md:mb-28" />
