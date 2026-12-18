@@ -18,6 +18,7 @@ function jobStops(experience: Experience[]): TimelineStop[] {
         dates: from === to ? from : `${from} – ${to}`,
         logo: e.logo,
         current: e.end === null,
+        details: e.details,
       }
     })
 }

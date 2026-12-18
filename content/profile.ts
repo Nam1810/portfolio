@@ -48,6 +48,9 @@ export const profile: Profile = {
       location: 'Da Nang',
       accent: '#f26f21',
       logo: '/images/logos/fpt-software.png',
+      details: [
+        'Learned how to work in a team while contributing to the development of software solutions.',
+      ],
     },
     {
       company: 'Concentrix Malaysia',
@@ -58,6 +61,12 @@ export const profile: Profile = {
       location: 'Kuala Lumpur',
       accent: '#0b3b4a',
       logo: '/images/logos/concentrix.png',
+      details: [
+        'Resolved P1/P2 incidents (API failures, tracking outages) for high-revenue accounts by analyzing server-side payloads.',
+        'Wrote SOPs and internal docs from hands-on defect analysis, cutting average resolution time by 20%.',
+        'Guided clients through tracking setup and fixes (GTM, Conversion API, Facebook Pixel), and used JavaScript in GTM for more accurate ad data.',
+        'Coached new hires one on one, raising QA scores and speeding up onboarding.',
+      ],
     },
     {
       company: 'AvePoint Danang',
@@ -68,6 +77,11 @@ export const profile: Profile = {
       location: 'Da Nang',
       accent: '#e5322d',
       logo: '/images/logos/avepoint.png',
+      details: [
+        'Support a global SaaS platform, logging system behavior and user reports in Jira so engineers can find root causes.',
+        'Escalation point for Microsoft Dynamics 365 incidents, running root cause analysis on system errors and data flow issues.',
+        'Keep technical records in SharePoint and the LMS, for one clear view of system health.',
+      ],
     },
   ],
 

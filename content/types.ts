@@ -35,6 +35,8 @@ export interface Experience {
   /** hex color */
   accent: string
   logo?: string
+  /** short points behind the timeline's dropdown button; omitted → no button */
+  details?: string[]
 }
 
 export interface Language {
@@ -52,6 +54,8 @@ export interface Education {
   dates: string
   /** local image path; omitted → text only */
   logo?: string
+  /** short points behind the timeline's dropdown button; omitted → no button */
+  details?: string[]
 }
 
 export interface WorkStep {
