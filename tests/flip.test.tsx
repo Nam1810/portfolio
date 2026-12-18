@@ -8,19 +8,39 @@ const show = (props = {}) => render(<Portrait src="/images/portrait.png" alt="Po
 const button = () => screen.getByRole('button', { name: 'Flip the photo' })
 
 describe('spinFrames', () => {
+  const angles = (from: number) => spinFrames(from).map((f) => Number((f.rotate as string).match(/^y (-?[\d.]+)deg$/)![1]))
+  const scales = spinFrames(0).map((f) => Number(f.scale))
+
   test('a few whole sideways spins plus a half one, so it lands on the other side', () => {
-    const spin = spinFrames(0)
-    const last = spin.at(-1)!.rotate as string
-    const turned = Number(last.match(/y (-?\d+)deg/)![1])
-    expect(turned % 360).toBe(180)
-    expect(turned).toBeGreaterThanOrEqual(720)
+    const a = angles(0)
+    expect(a[0]).toBe(0)
+    expect(a.at(-1)).toBe(900)
+    expect(angles(180)[0]).toBe(180)
+    expect(angles(180).at(-1)! % 360).toBe(0)
   })
-  test('carries on from the side it is on', () => {
-    expect(spinFrames(180)[0].rotate).toBe('y 180deg')
-    expect(Number((spinFrames(180).at(-1)!.rotate as string).match(/y (\d+)/)![1]) % 360).toBe(0)
+
+  test('friction: fastest at the first instant, only slows until it reaches the other side', () => {
+    const a = angles(0)
+    const speed = a.slice(1).map((x, i) => x - a[i])
+    const arrives = a.findIndex((x) => x >= 900)
+    for (let i = 1; i < arrives; i++) expect(speed[i]).toBeLessThan(speed[i - 1])
+    expect(speed[0]).toBeGreaterThan(speed[arrives - 1] * 4)
   })
-  test('spins in place: never leaves its spot', () => {
-    for (const f of spinFrames(0)) expect(Object.keys(f).filter((k) => !['offset', 'easing', 'rotate'].includes(k))).toEqual([])
+
+  test('swings slightly past, then settles', () => {
+    const over = Math.max(...angles(0)) - 900
+    expect(over).toBeGreaterThan(3)
+    expect(over).toBeLessThan(15)
+  })
+
+  test('pops toward the viewer early, springs back to normal size', () => {
+    const peak = Math.max(...scales)
+    expect(peak).toBeGreaterThan(1.06)
+    expect(peak).toBeLessThan(1.13)
+    expect(scales.indexOf(peak) / scales.length).toBeLessThan(0.2)
+    expect(scales[0]).toBe(1)
+    expect(scales.at(-1)).toBe(1)
+    expect(Math.min(...scales)).toBeLessThan(1)
   })
 })
 
