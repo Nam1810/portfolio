@@ -98,12 +98,14 @@ describe('flip photo', () => {
     expect(screen.getByRole('img', { name: back.alt })).toBeInTheDocument()
   })
 
-  test('photo casts the same shadow as the card, outside the clip that would cut it off', () => {
+  test('both sides are the same white card', () => {
     show()
-    const lit = document.querySelector('[data-photo-shadow]')!
-    expect(lit).toHaveClass('drop-shadow-[0_12px_20px_rgb(0_0_0/0.12)]')
-    expect(lit).toContainElement(screen.getByRole('img', { name: 'Portrait of Nam' }))
-    expect((lit as HTMLElement).style.clipPath).toBe('')
+    const [front, rear] = document.querySelectorAll<HTMLElement>('[data-photo-card]')
+    for (const c of ['bg-paper', 'rounded-tile', 'shadow-card']) {
+      expect(front).toHaveClass(c)
+      expect(rear).toHaveClass(c)
+    }
+    expect(front.getAttribute('style')).toBe(rear.getAttribute('style'))
   })
 
   test('no back image → plain photo, no button', () => {

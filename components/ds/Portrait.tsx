@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import { useRef, useState, type CSSProperties } from 'react'
 import { opaqueBounds } from '@/lib/dither'
-import { roundedPhotoClip } from '@/lib/photo'
+import { PHOTO_CORNER, roundedPhotoClip } from '@/lib/photo'
 import { ARRIVE_MS, SPIN_MS, spinFrames } from '@/lib/spin'
 import { cn } from '@/lib/utils'
 
@@ -22,12 +22,15 @@ interface PortraitProps {
 /** px: plenty to find the edges of a cut-out */
 const SAMPLE = 200
 
+/** both sides of a photo that flips */
+const CARD = 'absolute inset-0 rounded-tile bg-paper shadow-card'
+
 interface Fit {
   ratio: number
   clip?: string
   /** visible part, for <Tilt> */
   area?: CSSProperties
-  /** back card: as wide as the visible part, up to the top of the photo */
+  /** the card: as wide as the visible part, up to the top of the photo */
   card?: CSSProperties
   /** middle of that card: the coin turns around it, so both sides land in the same place */
   axis?: string
@@ -47,11 +50,13 @@ function fitFor(img: HTMLImageElement): Fit {
   const b = opaqueBounds(Float32Array.from({ length: w * h }, (_, i) => data[i * 4 + 3] / 255), w, h)
   if (!b) return { ratio }
   const pct = (n: number) => `${n * 100}%`
+  // same corners as the photo's own clip
+  const borderRadius = `${pct(PHOTO_CORNER)} / ${pct((PHOTO_CORNER * b.w) / (b.y + b.h))}`
   return {
     ratio,
     clip: roundedPhotoClip(b, w, h),
     area: { left: pct(b.x / w), top: pct(b.y / h), width: pct(b.w / w), height: pct(b.h / h) },
-    card: { left: pct(b.x / w), top: 0, width: pct(b.w / w), height: pct((b.y + b.h) / h) },
+    card: { left: pct(b.x / w), top: 0, width: pct(b.w / w), height: pct((b.y + b.h) / h), borderRadius },
     axis: `${pct((b.x + b.w / 2) / w)} ${pct((b.y + b.h) / h / 2)}`,
   }
 }
@@ -101,8 +106,8 @@ export function Portrait({ src, alt, initials, back, onArrive, className }: Port
           className="pointer-events-none absolute inset-0 transform-3d"
           style={{ rotate: flipped ? 'y 180deg' : undefined, transformOrigin: fit?.axis }}
         >
-          {/* follows the cut-out's outline; same look as the back card's box shadow (drop-shadow blur counts double) */}
-          <div data-photo-shadow aria-hidden={flipped} className="absolute inset-0 drop-shadow-[0_12px_20px_rgb(0_0_0/0.12)] backface-hidden">
+          <div aria-hidden={flipped} className="absolute inset-0 backface-hidden">
+            {back && <div data-photo-card className={CARD} style={fit?.card} />}
             {/* the clip sits inside the face: on the face itself it would flatten the 3D */}
             <div className="relative size-full" style={{ clipPath: fit?.clip }}>
               <Image
@@ -119,19 +124,15 @@ export function Portrait({ src, alt, initials, back, onArrive, className }: Port
             </div>
           </div>
           {back && (
-            <div
-              aria-hidden={!flipped}
-              className="absolute inset-0 rotate-y-180 rounded-tile bg-paper shadow-[0_12px_40px_rgb(0_0_0/0.12)] backface-hidden"
-              style={fit?.card}
-            >
-              <div className="relative size-full overflow-hidden rounded-tile">
+            <div data-photo-card aria-hidden={!flipped} className={cn(CARD, 'rotate-y-180 backface-hidden')} style={fit?.card}>
+              <div className="relative size-full overflow-hidden rounded-[inherit]">
                 <Image src={back.src} alt={back.alt} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-contain p-4" loading="eager" />
                 <div aria-hidden="true" className="photo-glare pointer-events-none absolute inset-0" />
               </div>
             </div>
           )}
         </div>
-        <div data-tilt-area aria-hidden="true" className="pointer-events-none absolute inset-0" style={fit?.area} />
+        <div data-tilt-area aria-hidden="true" className="pointer-events-none absolute inset-0" style={back ? fit?.card : fit?.area} />
         {/* 1px forward: level with the photo's box, the browser may pick the box instead while it tilts */}
         {back && (
           <button
