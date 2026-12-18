@@ -221,7 +221,7 @@ export function SkillDrop({ skills, label }: { skills: string[]; label: string }
   return (
     <>
       {heading}
-      <div ref={box} data-drop-box className="relative h-[600px] overflow-hidden rounded-tile shadow-[inset_0_2px_16px_rgb(0_0_0/0.045)] md:col-span-12 md:h-[320px]">
+      <div ref={box} data-drop-box className="relative h-[600px] overflow-hidden rounded-tile shadow-[inset_0_2px_16px_rgb(0_0_0/0.045)] md:col-span-12 md:h-[440px]">
       <ul aria-label="Skills and tools">
         {skills.map((s, i) => (
           <li
