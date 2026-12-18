@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 import { cn } from '@/lib/utils'
 import { Pill } from './Pill'
 
@@ -8,7 +8,16 @@ import { Pill } from './Pill'
 const COPIES = 4
 /** seconds per item: the same speed however long the list is */
 const PACE = 4
-const SPEEDS = [1, 2, 5, 100, 100_000]
+/** blur = px smeared sideways at that speed */
+const SPEEDS = [
+  { x: 1, blur: 0 },
+  { x: 2, blur: 1.5 },
+  { x: 5, blur: 5 },
+  { x: 100, blur: 35 },
+  { x: 100_000, blur: 110 },
+]
+/** CSS blur goes every way; blurring the strip squeezed this much, then stretching it back, leaves only sideways blur */
+const SQUEEZE = 100
 
 /**
  * Full-width strip of pills that scrolls sideways forever, fading at both ends. Pauses under the cursor.
@@ -17,15 +26,16 @@ const SPEEDS = [1, 2, 5, 100, 100_000]
  */
 export function Marquee({ items, label, className }: { items: string[]; label: string; className?: string }) {
   const track = useRef<HTMLDivElement>(null)
-  const [speed, setSpeed] = useState(SPEEDS[0])
+  const [step, setStep] = useState(0)
+  const speed = SPEEDS[step]
 
-  const name = `x${speed.toLocaleString('en-US')}`
+  const name = `x${speed.x.toLocaleString('en-US')}`
 
   const nextSpeed = () => {
-    const next = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]
-    setSpeed(next)
+    const next = (step + 1) % SPEEDS.length
+    setStep(next)
     // the running animation changes pace where it is; a new duration would make it jump
-    for (const a of track.current?.getAnimations() ?? []) a.updatePlaybackRate(next)
+    for (const a of track.current?.getAnimations() ?? []) a.updatePlaybackRate(SPEEDS[next].x)
   }
 
   return (
@@ -33,27 +43,36 @@ export function Marquee({ items, label, className }: { items: string[]; label: s
       <div
         className="group/marquee overflow-hidden motion-safe:mask-x-from-90% motion-reduce:mx-auto motion-reduce:max-w-[1280px] motion-reduce:px-6 md:motion-reduce:px-14"
       >
+        {/* motion blur; sharp at x1 and while paused */}
         <div
-          ref={track}
-          data-marquee-track
-          className="flex w-max group-hover/marquee:paused motion-safe:animate-[marquee_linear_infinite] motion-reduce:w-auto"
-          style={{ animationDuration: `${items.length * PACE}s` }}
+          data-smear
+          className="origin-left blur-(--smear) group-hover/marquee:blur-none motion-safe:transition-[filter] motion-safe:duration-300"
+          style={{ '--smear': `${speed.blur / SQUEEZE}px`, transform: speed.blur ? `scaleX(${SQUEEZE})` : undefined } as CSSProperties}
         >
-          {Array.from({ length: COPIES }, (_, c) => (
-            <ul
-              key={c}
-              aria-label={c === 0 ? label : undefined}
-              aria-hidden={c > 0 || undefined}
-              // trailing padding = the gap, so every copy is equally wide
-              className={cn('flex shrink-0 gap-2.5 pr-2.5 motion-reduce:shrink motion-reduce:flex-wrap', c > 0 && 'motion-reduce:hidden')}
+          <div className="origin-left" style={{ transform: speed.blur ? `scaleX(${1 / SQUEEZE})` : undefined }}>
+            <div
+              ref={track}
+              data-marquee-track
+              className="flex w-max group-hover/marquee:paused motion-safe:animate-[marquee_linear_infinite] motion-reduce:w-auto"
+              style={{ animationDuration: `${items.length * PACE}s` }}
             >
-              {items.map((s) => (
-                <li key={s} className="shrink-0">
-                  <Pill>{s}</Pill>
-                </li>
+              {Array.from({ length: COPIES }, (_, c) => (
+                <ul
+                  key={c}
+                  aria-label={c === 0 ? label : undefined}
+                  aria-hidden={c > 0 || undefined}
+                  // trailing padding = the gap, so every copy is equally wide
+                  className={cn('flex shrink-0 gap-2.5 pr-2.5 motion-reduce:shrink motion-reduce:flex-wrap', c > 0 && 'motion-reduce:hidden')}
+                >
+                  {items.map((s) => (
+                    <li key={s} className="shrink-0">
+                      <Pill>{s}</Pill>
+                    </li>
+                  ))}
+                </ul>
               ))}
-            </ul>
-          ))}
+            </div>
+          </div>
         </div>
       </div>
       <div className="mx-auto mt-2 flex w-full max-w-[1280px] justify-end px-6 md:px-14">

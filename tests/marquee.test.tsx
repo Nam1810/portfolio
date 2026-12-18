@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { afterEach, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { Marquee } from '@/components/ds'
 
@@ -30,6 +30,10 @@ test('only moves when motion is allowed, pauses under the cursor; reduced motion
   for (const l of rest) expect(l).toHaveClass('motion-reduce:hidden')
 })
 
+beforeEach(() => {
+  // jsdom has no Web Animations
+  Element.prototype.getAnimations = () => []
+})
 afterEach(() => {
   delete (Element.prototype as Partial<Element>).getAnimations
 })
@@ -51,4 +55,26 @@ test('speed button: says x1, each click goes x2, x5, x100, x100,000, then x1 aga
 test('speed button: very light gray, darker on hover, gone when nothing moves', () => {
   render(<Marquee label="Tools" items={['a', 'b']} />)
   expect(screen.getByRole('button')).toHaveClass('text-fill-2', 'hover:text-muted-2', 'motion-reduce:hidden')
+})
+
+test('motion blur: none at x1, stronger at every faster speed, sideways only, off while paused', () => {
+  const { container } = render(<Marquee label="Tools" items={['a', 'b']} />)
+  const smear = container.querySelector<HTMLElement>('[data-smear]')!
+  const unsmear = smear.firstElementChild as HTMLElement
+  const amount = () => parseFloat(smear.style.getPropertyValue('--smear'))
+  expect(amount()).toBe(0)
+  expect(smear.style.transform).toBe('')
+  let last = 0
+  for (let i = 0; i < 4; i++) {
+    fireEvent.click(screen.getByRole('button'))
+    expect(amount()).toBeGreaterThan(last)
+    last = amount()
+  }
+  // blurred while squeezed, then stretched back: smears along x, hardly along y
+  expect(smear.style.transform).toBe('scaleX(100)')
+  expect(unsmear.style.transform).toBe('scaleX(0.01)')
+  expect(last).toBeLessThan(1.5)
+  expect(smear.className).toMatch(/group-hover\/marquee:blur-none/)
+  fireEvent.click(screen.getByRole('button'))
+  expect(amount()).toBe(0)
 })
