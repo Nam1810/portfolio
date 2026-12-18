@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { Button as UIButton } from '@/components/ui/button'
@@ -6,9 +7,8 @@ import { cn } from '@/lib/utils'
 interface ButtonProps {
   /** null/undefined → disabled button (e.g. CV link not set yet) */
   href?: string | null
-  variant?: 'primary' | 'secondary'
-  /** sm: beside a section label */
-  size?: 'md' | 'sm'
+  /** text: no pill, link blue + arrow (site pages only) */
+  variant?: 'primary' | 'secondary' | 'text'
   /** fuller name for screen readers; must contain the visible text */
   label?: string
   className?: string
@@ -20,11 +20,10 @@ const base =
 const variants = {
   primary: 'bg-blue text-paper hover:bg-blue-hover',
   secondary: 'bg-fill text-ink hover:bg-fill-2',
+  text: 'group/text gap-1 bg-transparent px-0 py-1 text-link hover:bg-transparent',
 }
-const sizes = { md: '', sm: 'px-4 py-2 text-body-sm' }
-
-export function Button({ href, variant = 'primary', size = 'md', label, className, children }: ButtonProps) {
-  const classes = cn(base, variants[variant], sizes[size], className)
+export function Button({ href, variant = 'primary', label, className, children }: ButtonProps) {
+  const classes = cn(base, variants[variant], className)
 
   if (!href) {
     return (
@@ -40,6 +39,9 @@ export function Button({ href, variant = 'primary', size = 'md', label, classNam
       <UIButton asChild variant="default" className={classes}>
         <Link href={href} aria-label={label}>
           {children}
+          {variant === 'text' ? (
+            <ArrowRight aria-hidden="true" className="size-4 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover/text:translate-x-0.5" />
+          ) : null}
         </Link>
       </UIButton>
     )

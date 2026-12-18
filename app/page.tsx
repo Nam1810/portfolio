@@ -11,7 +11,7 @@ export default function HomePage() {
       <Section
         label="Selected work"
         action={
-          <Button href="/works" variant="secondary" size="sm" label="View all works">
+          <Button href="/works" variant="text" label="View all works">
             View all
           </Button>
         }

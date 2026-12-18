@@ -71,6 +71,10 @@ describe('Selected work header', () => {
     const line = screen.getByRole('heading', { name: 'Selected work' }).parentElement!
     expect(line).toContainElement(link)
     expect(line).toHaveClass('flex', 'justify-between')
+    // plain text + arrow, no pill
+    expect(link).toHaveClass('bg-transparent', 'px-0', 'text-link')
+    expect(link.className).not.toMatch(/(^| )bg-fill/)
+    expect(link.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
   })
 })
 
