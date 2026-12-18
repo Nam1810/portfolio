@@ -72,7 +72,7 @@ describe('Selected work header', () => {
     expect(line).toContainElement(link)
     expect(line).toHaveClass('flex', 'justify-between')
     // plain text + arrow, no pill
-    expect(link).toHaveClass('bg-transparent', 'px-0', 'text-link')
+    expect(link).toHaveClass('bg-transparent', 'hover:bg-transparent', 'px-0', 'text-muted-2', 'hover:text-ink')
     expect(link.className).not.toMatch(/(^| )bg-fill/)
     expect(link.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
   })

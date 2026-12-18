@@ -195,7 +195,7 @@ export function SkillDrop({ skills, label }: { skills: string[]; label: string }
           aria-label="Replay"
           title="Replay"
           onClick={() => setRun((n) => n + 1)}
-          className="inline-flex size-9 items-center justify-center rounded-full text-fill-2 motion-safe:transition-colors hover:bg-surface hover:text-muted-2 focus-visible:ring-2 focus-visible:ring-blue focus-visible:outline-none"
+          className="inline-flex size-9 items-center justify-center rounded-full text-fill-2 motion-safe:transition-colors hover:text-muted-2 focus-visible:ring-2 focus-visible:ring-blue focus-visible:outline-none"
         >
           <RotateCcw aria-hidden="true" className="size-[18px]" />
         </button>

@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 interface ButtonProps {
   /** null/undefined → disabled button (e.g. CV link not set yet) */
   href?: string | null
-  /** text: no pill, link blue + arrow (site pages only) */
+  /** text: no pill, gray + arrow, darkens on hover (site pages only) */
   variant?: 'primary' | 'secondary' | 'text'
   /** fuller name for screen readers; must contain the visible text */
   label?: string
@@ -20,7 +20,7 @@ const base =
 const variants = {
   primary: 'bg-blue text-paper hover:bg-blue-hover',
   secondary: 'bg-fill text-ink hover:bg-fill-2',
-  text: 'group/text gap-1 bg-transparent px-0 py-1 text-link hover:bg-transparent',
+  text: 'group/text gap-1 bg-transparent px-0 py-1 text-muted-2 hover:bg-transparent hover:text-ink',
 }
 export function Button({ href, variant = 'primary', label, className, children }: ButtonProps) {
   const classes = cn(base, variants[variant], className)

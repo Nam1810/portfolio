@@ -72,7 +72,9 @@ describe('SkillDrop', () => {
     render(<SkillDrop skills={skills} label="Skills and tool stack" />)
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Skills and tool stack')
     const btn = screen.getByRole('button', { name: 'Replay' })
-    expect(btn.className).toMatch(/\btext-fill-2\b/)
+    // hover = darker gray only, no circle behind
+    expect(btn).toHaveClass('text-fill-2', 'hover:text-muted-2')
+    expect(btn.className).not.toMatch(/\bbg-/)
   })
 
   test('reduced motion → no replay button', () => {
