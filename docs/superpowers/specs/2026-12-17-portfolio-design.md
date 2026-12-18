@@ -61,8 +61,8 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 
 ### Works index
 - eyebrow + heading "Works"
-- 1st work full width; rest 2-up (6+6 cols); mobile 1-up
-- card = cover + title + 1 tag pill; no description; whole card links
+- equal cards, none featured — OWNER; 3-up from lg, 2-up from md, mobile 1-up; covers 4:3
+- card = cover, title, tag (muted text) stacked; no description; whole card links
 - cover fallback (no image): flat color (≤6% tone shift) + semibold short text (`−20%`, `GTM`, `RCA`)
 
 ### Work detail `/works/[slug]`
