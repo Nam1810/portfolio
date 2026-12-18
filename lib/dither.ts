@@ -67,3 +67,12 @@ export function opaqueBounds(alpha: Float32Array, w: number, h: number): Box | n
   }
   return x1 < 0 ? null : { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 }
 }
+
+/**
+ * Dot spacing and size in real screen pixels, always whole: fractions make the screen blur dots or draw a grid pattern.
+ * Retina: 1.5px apart, 1px wide in CSS terms; normal screens: 2px and 1px (the finest they can show).
+ */
+export function dotGrid(dpr: number): { step: number; dot: number } {
+  const step = Math.max(2, Math.round(1.5 * dpr))
+  return { step, dot: Math.min(step - 1, Math.max(1, Math.round(1.1 * dpr))) }
+}

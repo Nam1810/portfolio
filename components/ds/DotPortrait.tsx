@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { ditherPoints, inRoundedBottom, opaqueBounds } from '@/lib/dither'
+import { ditherPoints, dotGrid, inRoundedBottom, opaqueBounds } from '@/lib/dither'
 import { PHOTO_CORNER } from '@/lib/photo'
 import { cn } from '@/lib/utils'
 import { Portrait } from './Portrait'
@@ -13,10 +13,6 @@ interface DotPortraitProps {
   className?: string
 }
 
-/** CSS px between dots */
-const STEP = 1.8
-/** dot size, CSS px */
-const DOT = 1.1
 /** cursor push radius, CSS px */
 const RADIUS = 56
 const PUSH = 3
@@ -45,35 +41,44 @@ export function DotPortrait({ src, alt, initials, className }: DotPortraitProps)
     let py = new Float32Array(0)
     let vx = new Float32Array(0)
     let vy = new Float32Array(0)
+    // everything below is in real screen pixels; `scale` = how many per CSS px
     let W = 0
     let H = 0
+    let scale = 1
+    let dot = 1
     let mouse: { x: number; y: number } | null = null
     let raf = 0
     let img: HTMLImageElement | null = null
+    let exact: { w: number; h: number } | null = null
 
     const draw = () => {
-      ctx.setTransform(1, 0, 0, 1, 0, 0)
-      ctx.clearRect(0, 0, cv.width, cv.height)
-      const dpr = cv.width / W
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      ctx.clearRect(0, 0, W, H)
       ctx.fillStyle = color
-      for (let i = 0; i < px.length; i++) ctx.fillRect(px[i], py[i], DOT, DOT)
+      for (let i = 0; i < px.length; i++) ctx.fillRect(px[i], py[i], dot, dot)
     }
 
     const build = () => {
       // no size while the page is hidden or not laid out yet: the ResizeObserver calls again once it has one
-      if (!img || el.clientWidth < STEP * 2 || el.clientHeight < STEP * 2) return
-      W = el.clientWidth
-      H = el.clientHeight
-      const dpr = window.devicePixelRatio || 1
-      cv.width = Math.round(W * dpr)
-      cv.height = Math.round(H * dpr)
+      scale = window.devicePixelRatio || 1
+      const r = el.getBoundingClientRect()
+      // exact only settles the rounding; a size far off (emulated or stale density) is ignored
+      const pick = (css: number, px?: number) => (px !== undefined && Math.abs(px - css * scale) < 2 ? px : Math.round(css * scale))
+      const w = pick(r.width, exact?.w)
+      const h = pick(r.height, exact?.h)
+      const grid = dotGrid(scale)
+      const { step } = grid
+      if (!img || w < step * 2 || h < step * 2) return
+      // same size again: keep what is drawn
+      if (px.length && w === W && h === H && grid.dot === dot) return
+      dot = grid.dot
+      W = cv.width = w
+      H = cv.height = h
       // contain-fit, bottom aligned, on the dot grid
       const s = Math.min(W / img.naturalWidth, H / img.naturalHeight)
-      const gw = Math.floor((img.naturalWidth * s) / STEP)
-      const gh = Math.floor((img.naturalHeight * s) / STEP)
-      const ox = (W - gw * STEP) / 2
-      const oy = H - gh * STEP
+      const gw = Math.floor((img.naturalWidth * s) / step)
+      const gh = Math.floor((img.naturalHeight * s) / step)
+      const ox = Math.floor((W - gw * step) / 2)
+      const oy = H - gh * step
       const off = document.createElement('canvas')
       off.width = gw
       off.height = gh
@@ -109,8 +114,8 @@ export function DotPortrait({ src, alt, initials, className }: DotPortraitProps)
       const pts = b
         ? ditherPoints({ w: gw, h: gh, lum, alpha }).filter((p) => inRoundedBottom(p.x - b.x, p.y - b.y, b.w, b.h, b.w * PHOTO_CORNER))
         : []
-      hx = Float32Array.from(pts, (p) => ox + p.x * STEP)
-      hy = Float32Array.from(pts, (p) => oy + p.y * STEP)
+      hx = Float32Array.from(pts, (p) => ox + p.x * step)
+      hy = Float32Array.from(pts, (p) => oy + p.y * step)
       px = Float32Array.from(hx)
       py = Float32Array.from(hy)
       vx = new Float32Array(pts.length)
@@ -120,14 +125,16 @@ export function DotPortrait({ src, alt, initials, className }: DotPortraitProps)
 
     const tick = () => {
       let moving = false
+      const radius = RADIUS * scale
+      const push = PUSH * scale
       for (let i = 0; i < px.length; i++) {
         if (mouse) {
           const dx = px[i] - mouse.x
           const dy = py[i] - mouse.y
           const d2 = dx * dx + dy * dy
-          if (d2 < RADIUS * RADIUS && d2 > 0.01) {
+          if (d2 < radius * radius && d2 > 0.01) {
             const d = Math.sqrt(d2)
-            const f = (1 - d / RADIUS) * PUSH
+            const f = (1 - d / radius) * push
             vx[i] += (dx / d) * f
             vy[i] += (dy / d) * f
           }
@@ -138,6 +145,11 @@ export function DotPortrait({ src, alt, initials, className }: DotPortraitProps)
         py[i] += vy[i]
         if (Math.abs(vx[i]) > 0.02 || Math.abs(vy[i]) > 0.02 || Math.abs(hx[i] - px[i]) > 0.1) moving = true
       }
+      if (!moving && !mouse) {
+        // at rest: back on whole pixels
+        px.set(hx)
+        py.set(hy)
+      }
       draw()
       raf = moving || mouse ? requestAnimationFrame(tick) : 0
     }
@@ -147,7 +159,7 @@ export function DotPortrait({ src, alt, initials, className }: DotPortraitProps)
     }
     const onMove = (e: PointerEvent) => {
       const r = cv.getBoundingClientRect()
-      mouse = { x: e.clientX - r.left, y: e.clientY - r.top }
+      mouse = { x: (e.clientX - r.left) * scale, y: (e.clientY - r.top) * scale }
       wake()
     }
     const onLeave = () => {
@@ -161,8 +173,17 @@ export function DotPortrait({ src, alt, initials, className }: DotPortraitProps)
     }
     image.src = src
 
-    const ro = new ResizeObserver(() => build())
-    ro.observe(el)
+    // the canvas' exact size in screen pixels, also reported on zoom or a move to another monitor (Safari: rounded instead)
+    const ro = new ResizeObserver(([entry]) => {
+      const size = entry?.devicePixelContentBoxSize?.[0]
+      exact = size ? { w: size.inlineSize, h: size.blockSize } : null
+      build()
+    })
+    try {
+      ro.observe(cv, { box: 'device-pixel-content-box' })
+    } catch {
+      ro.observe(cv)
+    }
     if (!still) {
       cv.addEventListener('pointermove', onMove)
       cv.addEventListener('pointerdown', onMove)
@@ -170,6 +191,7 @@ export function DotPortrait({ src, alt, initials, className }: DotPortraitProps)
       cv.addEventListener('pointerup', onLeave)
     }
     return () => {
+      image.onload = null
       ro.disconnect()
       cancelAnimationFrame(raf)
       cv.removeEventListener('pointermove', onMove)

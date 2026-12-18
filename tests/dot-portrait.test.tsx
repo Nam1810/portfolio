@@ -31,6 +31,23 @@ describe('DotPortrait', () => {
     spy.mockRestore()
   })
 
+  test('photo that loads after the portrait is gone draws nothing', () => {
+    const images: { onload: (() => void) | null }[] = []
+    const getImageData = vi.fn()
+    const spy = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({ drawImage() {}, getImageData } as never)
+    vi.stubGlobal('Image', class {
+      onload: (() => void) | null = null
+      constructor() {
+        images.push(this)
+      }
+    })
+    const { unmount } = render(<DotPortrait src="/images/portrait.png" alt="Portrait of Nam" initials="N" />)
+    expect(images[0].onload).toBeTypeOf('function')
+    unmount()
+    expect(images[0].onload).toBeNull()
+    spy.mockRestore()
+  })
+
   test('labelled image, canvas hidden from AT', () => {
     const { container } = render(<DotPortrait src="/images/portrait.png" alt="Portrait of Nam" initials="N" />)
     expect(screen.getByRole('img', { name: 'Portrait of Nam' })).toBeInTheDocument()

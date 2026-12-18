@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { ditherPoints } from '@/lib/dither'
+import { ditherPoints, dotGrid } from '@/lib/dither'
 
 // grid: w x h cells, lum 0 (black) – 1 (white), alpha 0–1
 const grid = (w: number, h: number, lum: number, alpha = 1) => ({
@@ -51,5 +51,18 @@ describe('inRoundedBottom', () => {
   test('just inside the curve is kept', () => {
     expect(inRoundedBottom(20, 99, 100, 100, 20)).toBe(true)
     expect(inRoundedBottom(6, 86, 100, 100, 20)).toBe(true)
+  })
+})
+
+describe('dotGrid: whole screen pixels at any density or zoom', () => {
+  test.each([0.8, 1, 1.1, 1.25, 1.5, 1.6, 2, 3])('%s', (dpr) => {
+    const { step, dot } = dotGrid(dpr)
+    expect(Number.isInteger(step) && Number.isInteger(dot)).toBe(true)
+    expect(dot).toBeGreaterThanOrEqual(1)
+    expect(step).toBeGreaterThan(dot)
+  })
+  test('normal and retina screens', () => {
+    expect(dotGrid(1)).toEqual({ step: 2, dot: 1 })
+    expect(dotGrid(2)).toEqual({ step: 3, dot: 2 })
   })
 })
