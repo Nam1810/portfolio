@@ -77,7 +77,7 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 2. OWNER: all skill pills in one full-width strip scrolling sideways forever (`Marquee`), no heading, ends fade, pauses on hover; light gray `x1` button under its right end cycles speed x1/x2/x5/x100/x100,000, sideways motion blur = distance covered in a 1/48s shutter, `smearAt` (none at x1 or while paused); reduced motion: wrapped list
 3. experience, then education (OWNER): both `TimelineList`; experience = shortName, `role · location`, years (`2026 – Now`), oldest first, current job's dot green (`live`). Vertical timeline, content order, one row each: dot · dates · logo chip · title + subtitle (mobile: logo left, text stacked); thin `fill` line joins the dots, first to last (OWNER: only exception to the no-lines rule). OWNER
 4. languages: flag (optional `flag` = ISO country code → country-flag-icons; never emoji: render as letters on Windows) · name · level text, small, under a greeting (subhead size) in that language (`SayHi`; no level bars). Hover greeting → others go light gray, cursor circle + bubble `hello.bubble` with waving hand (`CursorBubble` `tap`: finger / Enter shows it 2.5s). OWNER; bubble lines = AGENT drafts (DEFAULT)
-5. buttons: Download CV · Email ↗ · LinkedIn ↗
+5. buttons: Download CV · Email ↗ · LinkedIn ↗ (lucide `ArrowUpRight`; every outgoing button: hover turns it 45° to the right with slight overshoot, none on reduced motion; OWNER)
 
 ### Contact links — DECIDED (OWNER)
 - email + LinkedIn always render as labeled pill buttons ("Email", "LinkedIn"); never show raw URL / handle / address as text

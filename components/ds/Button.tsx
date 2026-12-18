@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { Button as UIButton } from '@/components/ui/button'
@@ -48,11 +48,19 @@ export function Button({ href, variant = 'primary', label, className, children }
   }
 
   const external = /^https?:\/\//.test(href)
+  const leaves = external || href.startsWith('mailto:')
   return (
-    <UIButton asChild variant="default" className={classes}>
+    <UIButton asChild variant="default" className={cn(leaves && 'group/out gap-1.5', classes)}>
       <a href={href} aria-label={label} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
         {children}
-        {external || href.startsWith('mailto:') ? <span aria-hidden="true"> ↗</span> : null}
+        {leaves ? (
+          // ↗ swings round to →, a little past it and back
+          <ArrowUpRight
+            aria-hidden="true"
+            strokeWidth={1.75}
+            className="size-4 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-safe:group-hover/out:rotate-45"
+          />
+        ) : null}
       </a>
     </UIButton>
   )
