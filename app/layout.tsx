@@ -24,7 +24,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="en" className={`${inter.variable} h-full`}>
       <body className="flex min-h-full flex-col text-body">
         <Nav shortName={brand} />
-        <main className="relative z-10 flex-1 bg-paper">{children}</main>
+        <main className="relative z-10 flex-1 bg-paper shadow-lift">{children}</main>
         <Footer name={name} email={email} linkedin={linkedin} year={year} />
       </body>
     </html>

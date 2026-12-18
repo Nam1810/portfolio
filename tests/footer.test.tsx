@@ -44,6 +44,6 @@ describe('Footer', () => {
   test('slide-under: the page is an opaque layer above the footer', () => {
     const layout = readFileSync('app/layout.tsx', 'utf8')
     const main = layout.match(/<main className="([^"]+)"/)?.[1].split(' ')
-    expect(main).toEqual(expect.arrayContaining(['relative', 'z-10', 'bg-paper']))
+    expect(main).toEqual(expect.arrayContaining(['relative', 'z-10', 'bg-paper', 'shadow-lift']))
   })
 })

@@ -30,6 +30,7 @@
   --font-heading: var(--font-sans);
 
   --radius-tile: 28px;
+  --shadow-lift: 0 8px 24px rgb(0 0 0 / 0.05); /* page edge over the slide-under footer */
   --radius-media: 24px;
 
   /* Apple type scale (apple.com): size / line-height / tracking travel together. Weights: 400 + 600 only. */
