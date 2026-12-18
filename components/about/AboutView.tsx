@@ -11,6 +11,17 @@ function Flag({ code }: { code?: string }) {
   return <Icon data-flag aria-hidden="true" className="h-[18px] w-auto rounded-[3px]" />
 }
 
+/** Dot at the middle of its row, with the line to the rows above and below (it crosses the list's gap: gap-10 md:gap-12). */
+function TimelineMark({ first, last }: { first: boolean; last: boolean }) {
+  return (
+    <span aria-hidden="true" className="absolute inset-y-0 left-0 w-2.5">
+      {!first && <span data-line="up" className="absolute top-0 bottom-1/2 left-1 w-0.5 bg-fill" />}
+      {!last && <span data-line="down" className="absolute top-1/2 -bottom-10 left-1 w-0.5 bg-fill md:-bottom-12" />}
+      <span data-dot className="absolute top-1/2 left-0 size-2.5 -translate-y-1/2 rounded-full bg-ink" />
+    </span>
+  )
+}
+
 export function AboutView({ profile, photoFit }: { profile: Profile; photoFit?: PhotoFit }) {
   const { person, skills, softSkills, languages, education } = profile
   return (
@@ -43,10 +54,10 @@ export function AboutView({ profile, photoFit }: { profile: Profile; photoFit?: 
       </Section>
 
       <Section label="Education">
-        {/* a timeline without a line: dates and logos each keep their own column */}
         <ol aria-label="Education" className="flex flex-col gap-10 md:col-span-12 md:gap-12">
-          {education.map((e) => (
-            <li key={e.title} className="grid grid-cols-[3rem_1fr] items-center gap-x-5 md:grid-cols-12 md:gap-x-6">
+          {education.map((e, i) => (
+            <li key={e.title} className="relative grid grid-cols-[3rem_1fr] items-center gap-x-5 pl-8 md:grid-cols-12 md:gap-x-6 md:pl-10">
+              <TimelineMark first={i === 0} last={i === education.length - 1} />
               <p className="col-start-2 text-body-sm text-muted tabular-nums md:col-span-3 md:col-start-1 md:text-body">{e.dates}</p>
               <div className="col-start-1 row-span-2 row-start-1 size-12 md:col-start-4 md:row-span-1">
                 {e.logo && (

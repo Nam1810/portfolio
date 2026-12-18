@@ -59,6 +59,14 @@ describe('AboutView', () => {
     })
   })
 
+  test('education: a dot per stop, joined by a line that starts at the first dot and ends at the last', () => {
+    const { container } = render(<AboutView profile={profile} />)
+    const stops = [...container.querySelectorAll('ol[aria-label="Education"] > li')]
+    expect(stops.map((li) => li.querySelectorAll('[data-dot]').length)).toEqual([1, 1, 1])
+    expect(stops.map((li) => !!li.querySelector('[data-line="up"]'))).toEqual([false, true, true])
+    expect(stops.map((li) => !!li.querySelector('[data-line="down"]'))).toEqual([true, true, false])
+  })
+
   test('Download CV is a disabled button while cvUrl is null', () => {
     render(<AboutView profile={profile} />)
     expect(screen.getByRole('button', { name: 'Download CV' })).toBeDisabled()
