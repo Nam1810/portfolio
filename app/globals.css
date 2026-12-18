@@ -24,6 +24,12 @@
   --color-blue-hover: #0077ed;
   --color-link: #0066cc; /* text links on light */
   --color-live: #34c759; /* system green: live dot only */
+  /* hero glow pastels (ref: seyityilmaz.com) */
+  --color-glow-base: #f7f7f7;
+  --color-glow-blue: #e1ecff;
+  --color-glow-sand: #fef4e1;
+  --color-glow-violet: #f0e4fb;
+  --color-glow-sky: #e2f5fd;
   --color-pin: #ff3b30; /* system red: location pin only */
 
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-inter), "Helvetica Neue", Arial, sans-serif;
@@ -122,6 +128,64 @@
   }
 }
 
+/* Hero background: four pastel glows drifting sideways, as on seyityilmaz.com (same technique: 500% gradient over
+   light gray, 9s loop). Draw at full size: scaling up a smaller layer looks blotchy in motion.
+   The mask eases out (smootherstep) to nothing by the hero's bottom edge. */
+@layer components {
+  .hero-glow {
+    background-color: var(--color-glow-base);
+    background-image:
+      radial-gradient(at 81% 65%, var(--color-glow-blue) 0, transparent 50%),
+      radial-gradient(at 95% 99%, var(--color-glow-sand) 0, transparent 50%),
+      radial-gradient(at 48% 26%, var(--color-glow-violet) 0, transparent 50%),
+      radial-gradient(at 75% 26%, var(--color-glow-sky) 0, transparent 50%);
+    background-size: 500% 500%;
+    background-position: 50% 50%;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 15%,
+      rgb(0 0 0 / 0.991) 23.5%,
+      rgb(0 0 0 / 0.942) 32.0%,
+      rgb(0 0 0 / 0.837) 40.5%,
+      rgb(0 0 0 / 0.683) 49.0%,
+      rgb(0 0 0 / 0.500) 57.5%,
+      rgb(0 0 0 / 0.317) 66.0%,
+      rgb(0 0 0 / 0.163) 74.5%,
+      rgb(0 0 0 / 0.058) 83.0%,
+      rgb(0 0 0 / 0.009) 91.5%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 15%,
+      rgb(0 0 0 / 0.991) 23.5%,
+      rgb(0 0 0 / 0.942) 32.0%,
+      rgb(0 0 0 / 0.837) 40.5%,
+      rgb(0 0 0 / 0.683) 49.0%,
+      rgb(0 0 0 / 0.500) 57.5%,
+      rgb(0 0 0 / 0.317) 66.0%,
+      rgb(0 0 0 / 0.163) 74.5%,
+      rgb(0 0 0 / 0.058) 83.0%,
+      rgb(0 0 0 / 0.009) 91.5%,
+      transparent 100%
+    );
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-glow {
+      animation: hero-glow 9s ease infinite;
+    }
+  }
+  @keyframes hero-glow {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+}
+
 /* apple-design §12 materials: translucent nav; solid when the user asks for less transparency or more contrast.
    Keep -webkit- before the standard property: the CSS build drops the standard one when it comes first. */
 @layer components {
@@ -130,8 +194,23 @@
     -webkit-backdrop-filter: blur(20px) saturate(180%);
     backdrop-filter: blur(20px) saturate(180%);
   }
+  /* clear at the page top (no strip across the hero glow), frosted after 80px; always frosted where unsupported */
+  @supports (animation-timeline: scroll()) {
+    .nav-material {
+      animation: nav-frost linear both;
+      animation-timeline: scroll();
+      animation-range: 0 80px;
+    }
+  }
+  @keyframes nav-frost {
+    from {
+      background-color: transparent;
+      backdrop-filter: blur(0) saturate(100%);
+    }
+  }
   @media (prefers-reduced-transparency: reduce) {
     .nav-material {
+      animation: none;
       background-color: var(--color-paper);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
@@ -139,6 +218,7 @@
   }
   @media (prefers-contrast: more) {
     .nav-material {
+      animation: none;
       background-color: var(--color-paper);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;

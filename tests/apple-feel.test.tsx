@@ -28,7 +28,8 @@ describe('response: feedback on pointer-down', () => {
 describe('materials: translucent nav', () => {
   test('every -webkit-backdrop-filter is followed by the standard one (the build drops a standard one placed first)', () => {
     const order = [...css.matchAll(/(-webkit-)?backdrop-filter:/g)].map((m) => (m[1] ? 'webkit' : 'standard'))
-    expect(order).toEqual(['webkit', 'standard', 'webkit', 'standard', 'webkit', 'standard'])
+    const prefixed = order.flatMap((o, i) => (o === 'webkit' ? [order[i + 1]] : []))
+    expect(prefixed).toEqual(['standard', 'standard', 'standard'])
   })
 
   test('nav is a sticky translucent layer content scrolls under', () => {

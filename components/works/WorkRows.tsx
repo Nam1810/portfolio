@@ -16,7 +16,8 @@ const MAX_TILT = 10
 const metric = (w: Work) => w.steps.result.bigNumber ?? w.coverFallback.text
 
 /**
- * Outcome rows. On hover devices a cover preview follows the cursor with a spring lag,
+ * Outcome rows, two text styles only: title + metric (ink, semibold) frame the row, summary is quiet.
+ * On hover devices a cover preview follows the cursor with a spring lag,
  * tilts with speed, opens with a clip reveal and crossfades between works. Reduced motion: no lag/tilt.
  */
 export function WorkRows({ works }: { works: Work[] }) {
@@ -80,15 +81,13 @@ export function WorkRows({ works }: { works: Work[] }) {
                 setSlide(i)
               }}
               onFocus={() => setActive(null)}
-              className="group grid grid-cols-12 items-center gap-x-6 gap-y-2 rounded-tile py-8 motion-safe:transition-opacity motion-safe:duration-300 group-hover/list:not-hover:opacity-30 focus-visible:ring-2 focus-visible:ring-blue focus-visible:outline-none md:py-10"
+              className="group flex items-baseline justify-between gap-x-6 rounded-tile py-8 motion-safe:transition-opacity motion-safe:duration-300 group-hover/list:not-hover:opacity-30 focus-visible:ring-2 focus-visible:ring-blue focus-visible:outline-none md:py-10"
             >
-              <span className="col-span-2 text-body text-muted tabular-nums md:col-span-1">{String(i + 1).padStart(2, '0')}</span>
-              <div className="col-span-10 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out md:col-span-7 motion-safe:group-hover:translate-x-3">
+              <div className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:translate-x-3">
                 <p className="text-eyebrow font-semibold md:text-subhead">{w.title}</p>
                 <p className="mt-1 text-body text-muted-2">{w.summary}</p>
               </div>
-              <span className="col-span-6 col-start-3 text-body-sm text-muted md:col-span-2 md:col-start-auto">{w.tag}</span>
-              <span className="col-span-4 text-right text-subhead font-semibold tabular-nums md:col-span-2 md:text-headline-sm">{metric(w)}</span>
+              <p className="shrink-0 text-right text-eyebrow font-semibold tabular-nums md:text-subhead">{metric(w)}</p>
             </Link>
           </li>
         ))}

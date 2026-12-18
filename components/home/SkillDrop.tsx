@@ -3,6 +3,7 @@
 import { RotateCcw } from 'lucide-react'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Pill } from '@/components/ds'
+import { clampToBox, escaped } from '@/lib/drag'
 import { atBottom, passedMid } from '@/lib/scroll'
 
 /** start when this share of the box has passed mid-screen */
@@ -11,6 +12,10 @@ const TRIGGER = 2 / 3
 const STAGGER = 110
 /** spout width as share of box width */
 const SPOUT = 0.14
+/** how hard a held pill is pulled to the pointer (0–1) */
+const GRIP = 0.18
+/** px per step: faster pills could tunnel through the walls */
+const MAX_SPEED = 40
 
 const QUERY = '(prefers-reduced-motion: reduce)'
 function subscribe(cb: () => void) {
@@ -24,6 +29,7 @@ const reducedMotion = () => window.matchMedia(QUERY).matches
  * Skills as pills that pour from a narrow spout into an invisible box and pile up
  * (hourglass sand), using matter-js. Starts once 2/3 of the box passes mid-screen
  * (or the page bottom is reached while the box is on screen, since a last section can't pass mid).
+ * Pills can then be picked up, swung into the others and thrown.
  * Reduced motion: plain wrap.
  */
 export function SkillDrop({ skills, label }: { skills: string[]; label: string }) {
@@ -81,19 +87,79 @@ export function SkillDrop({ skills, label }: { skills: string[]; label: string }
         if (next < sizes.length) timer = window.setTimeout(drop, STAGGER)
       }
 
+      let held: { id: number; li: HTMLLIElement; pull: Matter.Constraint } | null = null
+
       const tick = () => {
         M.Engine.update(engine, 1000 / 60)
+        for (const { body, h } of bodies) {
+          if (body.speed > MAX_SPEED) M.Body.setSpeed(body, MAX_SPEED)
+          const { x, y } = body.position
+          // squeezed into a wall by a hard shove: put it back (2px slack = normal contact overlap)
+          const half = h / 2 - 2
+          if (escaped(x, y, W, H, half)) {
+            M.Body.setPosition(body, { x: Math.min(W - half, Math.max(half, x)), y: Math.min(H - half, y) })
+            M.Body.setVelocity(body, { x: 0, y: 0 })
+          }
+        }
         for (const { body, li, w, h } of bodies) {
           li.style.transform = `translate3d(${body.position.x - w / 2}px, ${body.position.y - h / 2}px, 0) rotate(${body.angle}rad)`
           li.style.opacity = '1'
         }
-        const settled = next >= sizes.length && bodies.every((b) => b.body.isSleeping)
+        const settled = !held && next >= sizes.length && bodies.every((b) => b.body.isSleeping)
         raf = settled ? 0 : requestAnimationFrame(tick)
       }
+
+      const pointer = (e: PointerEvent) => {
+        const r = el.getBoundingClientRect()
+        return clampToBox(e.clientX - r.left, e.clientY - r.top, W, H)
+      }
+      const onGrab = (e: PointerEvent) => {
+        if (held || e.button !== 0) return
+        const hit = bodies.find((b) => b.li.contains(e.target as Node))
+        if (!hit) return
+        const p = pointer(e)
+        // held where it was grabbed, so an end grip swings the pill around
+        const pull = M.Constraint.create({
+          pointA: p,
+          bodyB: hit.body,
+          pointB: { x: p.x - hit.body.position.x, y: p.y - hit.body.position.y },
+          length: 0,
+          stiffness: GRIP,
+          damping: 0.1,
+        })
+        // wake the whole pile: it may have been leaning on this one
+        for (const { body, li } of bodies) {
+          M.Sleeping.set(body, false)
+          li.style.zIndex = ''
+        }
+        hit.li.style.zIndex = '1'
+        hit.li.setPointerCapture(e.pointerId)
+        M.Composite.add(engine.world, pull)
+        held = { id: e.pointerId, li: hit.li, pull }
+        if (!raf) raf = requestAnimationFrame(tick)
+      }
+      const onDrag = (e: PointerEvent) => {
+        if (held?.id !== e.pointerId) return
+        held.pull.pointA = pointer(e)
+        if (held.pull.bodyB) M.Sleeping.set(held.pull.bodyB, false)
+      }
+      const onRelease = (e: PointerEvent) => {
+        if (held?.id !== e.pointerId) return
+        M.Composite.remove(engine.world, held.pull)
+        held = null
+      }
+      el.addEventListener('pointerdown', onGrab)
+      el.addEventListener('pointermove', onDrag)
+      el.addEventListener('pointerup', onRelease)
+      el.addEventListener('pointercancel', onRelease)
 
       drop()
       raf = requestAnimationFrame(tick)
       cleanupWorld = () => {
+        el.removeEventListener('pointerdown', onGrab)
+        el.removeEventListener('pointermove', onDrag)
+        el.removeEventListener('pointerup', onRelease)
+        el.removeEventListener('pointercancel', onRelease)
         M.Engine.clear(engine)
         M.Composite.clear(engine.world, false)
       }
@@ -163,7 +229,7 @@ export function SkillDrop({ skills, label }: { skills: string[]; label: string }
             ref={(n) => {
               items.current[i] = n
             }}
-            className="absolute top-0 left-0 opacity-0 will-change-transform"
+            className="absolute top-0 left-0 cursor-grab touch-pan-y opacity-0 select-none will-change-transform active:cursor-grabbing"
           >
             <Pill size="lg">{s}</Pill>
           </li>

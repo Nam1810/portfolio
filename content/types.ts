@@ -3,6 +3,8 @@ export interface Person {
   shortName: string
   /** nav wordmark, e.g. 'Lz Nam' */
   brand: string
+  /** site credit in the footer (Vietnamese) */
+  credit: string
   role: string
   location: string
   /** true → blinking green 'available' dot in hero */

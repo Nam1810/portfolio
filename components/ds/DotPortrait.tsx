@@ -62,7 +62,8 @@ export function DotPortrait({ src, alt, initials, className }: DotPortraitProps)
     }
 
     const build = () => {
-      if (!img) return
+      // no size while the page is hidden or not laid out yet: the ResizeObserver calls again once it has one
+      if (!img || el.clientWidth < STEP * 2 || el.clientHeight < STEP * 2) return
       W = el.clientWidth
       H = el.clientHeight
       const dpr = window.devicePixelRatio || 1

@@ -6,16 +6,28 @@ import { fixture as profile } from './fixtures/profile'
 const works = profile.works
 
 describe('WorkRows', () => {
-  test('one link row per work, numbered, with title, tag and metric', () => {
+  test('one link row per work with title, summary and metric only', () => {
     render(<WorkRows works={works} />)
     const links = screen.getAllByRole('link')
     expect(links).toHaveLength(works.length)
     expect(links[0]).toHaveAttribute('href', `/works/${works[0].slug}`)
     const row = within(links[0])
-    expect(row.getByText('01')).toBeInTheDocument()
+    expect(row.queryByText('01')).toBeNull()
+    expect(row.queryByText(works[0].tag)).toBeNull()
     expect(row.getByText(works[0].title)).toBeInTheDocument()
-    expect(row.getByText(works[0].tag)).toBeInTheDocument()
+    expect(row.getByText(works[0].summary)).toBeInTheDocument()
     expect(row.getByText(works[0].steps.result.bigNumber ?? works[0].coverFallback.text)).toBeInTheDocument()
+  })
+
+  test('hierarchy: two text styles only, title and metric share one, summary is the other', () => {
+    render(<WorkRows works={works} />)
+    const row = within(screen.getAllByRole('link')[0])
+    const type = (t: string) => row.getByText(t).className.split(' ').filter((c) => /(^|:)(text-(?!right)|font-)/.test(c)).sort()
+    const title = type(works[0].title)
+    const metric = type(works[0].steps.result.bigNumber ?? works[0].coverFallback.text)
+    expect(title).toContain('font-semibold')
+    expect(metric).toEqual(title)
+    expect(type(works[0].summary)).toEqual(['text-body', 'text-muted-2'])
   })
 
   test('hover preview is decorative and holds one cover per work', () => {

@@ -8,7 +8,7 @@ import './globals.css'
 
 const inter = Inter({ variable: '--font-inter', subsets: ['latin', 'vietnamese'] })
 
-const { name, role, oneLiner, brand, email, linkedin } = profile.person
+const { name, role, oneLiner, brand, email, linkedin, credit } = profile.person
 const title = `${name} — ${role}`
 
 export const metadata: Metadata = {
@@ -25,7 +25,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
       <body className="flex min-h-full flex-col text-body">
         <Nav shortName={brand} />
         <main className="relative z-10 flex-1 bg-paper shadow-lift">{children}</main>
-        <Footer name={name} email={email} linkedin={linkedin} year={year} />
+        <Footer name={name} email={email} linkedin={linkedin} year={year} credit={credit} />
       </body>
     </html>
   )

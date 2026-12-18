@@ -1,7 +1,8 @@
-import { describe, expect, test } from 'vitest'
+import { beforeAll, describe, expect, test } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { fixture as profile } from './fixtures/profile'
 import { Hero } from '@/components/home/Hero'
+import HomePage from '@/app/page'
 import { Timeline } from '@/components/home/Timeline'
 
 const now = new Date(2026, 11, 1)
@@ -49,9 +50,27 @@ describe('Hero', () => {
     expect(p.className).toMatch(/text-body/)
   })
 
-  test('hero fills 80% of the viewport height', () => {
+  test('hero fills 88% of the viewport height', () => {
     const { container } = render(<Hero person={profile.person} />)
-    expect(container.querySelector('section')!.className).toMatch(/min-h-\[80svh\]/)
+    expect(container.querySelector('section')!.className).toMatch(/min-h-\[88svh\]/)
+  })
+})
+
+describe('Selected work header', () => {
+  beforeAll(() => {
+    // jsdom has no canvas or matchMedia
+    HTMLCanvasElement.prototype.getContext = (() => null) as never
+    window.matchMedia = ((q: string) => ({ matches: true, media: q, addEventListener() {}, removeEventListener() {} })) as never
+  })
+
+  test('"View all" button on the heading line goes to Works', () => {
+    render(<HomePage />)
+    const link = screen.getByRole('link', { name: 'View all works' })
+    expect(link).toHaveAttribute('href', '/works')
+    expect(link).toHaveTextContent('View all')
+    const line = screen.getByRole('heading', { name: 'Selected work' }).parentElement!
+    expect(line).toContainElement(link)
+    expect(line).toHaveClass('flex', 'justify-between')
   })
 })
 

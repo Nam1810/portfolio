@@ -53,9 +53,9 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 - metadata (title, description, OG) derived from content file
 
 ### Home (`V1 · Quiet grid`)
-1. hero — OWNER: min-h 80svh; DotPortrait left 4 cols (dithered dots, scatter on hover, bottom corners rounded, static under reduced motion); text right; eyebrow = [live dot + motion-safe ping halo if `available`] role · [heroicons solid MapPinIcon, `--color-pin`] `openTo`, dot and pin same visible width (~10px) and text gap; name 2 lines; one-liner
-2. "Selected work": WorkRows — OWNER: numbered outcome rows (no, title+summary, tag, metric = result.bigNumber ?? coverFallback.text); hover devices: cover preview follows cursor (spring lag, speed tilt), clip-path reveal, crossfade between works, other rows dim; reduced motion: no lag/tilt
-3. "My skills and tools stack" — OWNER: SkillDrop (matter-js); skills + softSkills as pills pour from a narrow centre spout into an invisible overflow-hidden box and pile up (hourglass sand); starts when 2/3 of the box passes mid-screen, or page bottom reached with box on screen; reduced motion: static wrap. `homeSkills` now unused (OPEN)
+1. hero — OWNER: min-h 88svh; `.hero-glow` background (ref: seyityilmaz.com, 4 pastel gradients, 9s drift), hero only, eased mask to nothing at hero bottom, still under reduced motion; DotPortrait left 4 cols (dithered dots, scatter on hover, bottom corners rounded, static under reduced motion); text right; eyebrow = [live dot + motion-safe ping halo if `available`] role · [heroicons solid MapPinIcon, `--color-pin`] `openTo`, dot and pin same visible width (~10px) and text gap; name 2 lines; one-liner
+2. "Selected work" + far-right "View all" button (secondary, sm → /works): WorkRows — OWNER: outcome rows; title+summary left, metric right (result.bigNumber ?? coverFallback.text); two text styles only: title = metric (ink semibold), summary (body muted-2); no number, no tag; hover devices: cover preview follows cursor (spring lag, speed tilt), clip-path reveal, crossfade between works, other rows dim; reduced motion: no lag/tilt
+3. "Skills and tool stack" — OWNER: SkillDrop (matter-js); skills + softSkills as pills pour from a narrow centre spout into an invisible overflow-hidden box and pile up (hourglass sand); starts when 2/3 of the box passes mid-screen, or page bottom reached with box on screen; pills can be grabbed, swung into others, thrown (touch: sideways drag grabs, vertical swipe scrolls); reduced motion: static wrap. `homeSkills` now unused (OPEN)
 - experience timeline NOT on home — OWNER. `components/home/Timeline.tsx` unused, kept for reuse (OPEN)
 - large whitespace between bands
 
@@ -143,12 +143,12 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 - color: Apple system (apple.com): neutrals + blue #0071e3 (primary button, focus), link #0066cc (text links), black dark tiles; tokens only, enforced by tests/color-system.test.tsx (OWNER)
 - step with no image → text only, no empty tile
 - work tags: muted text, not pills; covers: no hover scale (opacity step)
-- feel (apple-design skill, emilkowalski/skills): press feedback on pointer-down (buttons scale 0.97, work cards 0.98, 100ms ease-out, motion-safe only); nav = sticky translucent material (`.nav-material`: paper 80% + blur 20px + saturate 180%), solid under prefers-reduced-transparency / prefers-contrast: more; font-optical-sizing auto; enforced by tests/apple-feel.test.tsx (OWNER)
+- feel (apple-design skill, emilkowalski/skills): press feedback on pointer-down (buttons scale 0.97, work cards 0.98, 100ms ease-out, motion-safe only); nav = sticky translucent material (`.nav-material`: paper 80% + blur 20px + saturate 180%; clear at page top, frosts over first 80px of scroll), solid under prefers-reduced-transparency / prefers-contrast: more; font-optical-sizing auto; enforced by tests/apple-feel.test.tsx (OWNER)
 - n/a here (no gestures/sheets): springs, velocity handoff, momentum, rubber-banding
 
 ## Icons — OWNER
 - never hand-draw icons: lucide-react (outline UI icons), @heroicons/react solid (filled icons, lucide has none), country-flag-icons (flags)
 
 ## Footer — OWNER
-- every page (layout): `bg-surface` band, h2 "Let’s work together", Email (primary) + LinkedIn (secondary) buttons, caption `© <build year> <name>`; no lines
+- every page (layout): `bg-surface` band, h2 "Let’s work together", Email (primary) + LinkedIn (secondary) buttons, caption line `© <build year> <name>` left, `person.credit` far right; no lines
 - slide-under (ref: efferd footer-6, effect only): footer sticky bottom behind opaque `main` (z-10), page lifts off it, casting a very faint shadow (`--shadow-lift`); CSS only; static under reduced motion or viewport height < 640px; keyboard focus raises it above `main`

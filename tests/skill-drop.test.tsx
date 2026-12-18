@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { SkillDrop } from '@/components/home/SkillDrop'
+import { clampToBox, escaped } from '@/lib/drag'
 import { atBottom, passedMid } from '@/lib/scroll'
 
 const skills = ['Incident Management', 'Dynamics 365', 'Jira/Ticket Tracking']
@@ -27,7 +28,37 @@ describe('passedMid', () => {
   })
 })
 
+describe('clampToBox', () => {
+  // a pill follows the pointer but can't be pulled through the walls or floor
+  test('keeps a point inside the box', () => {
+    expect(clampToBox(50, 60, 300, 200)).toEqual({ x: 50, y: 60 })
+  })
+  test('stops at every edge', () => {
+    expect(clampToBox(-40, -10, 300, 200)).toEqual({ x: 0, y: 0 })
+    expect(clampToBox(999, 999, 300, 200)).toEqual({ x: 300, y: 200 })
+  })
+})
+
+describe('escaped', () => {
+  // a pill crammed against a wall can be squeezed through it: detect, then put it back
+  test('inside, or thrown above the open top → fine', () => {
+    expect(escaped(150, 100, 300, 200, 24)).toBe(false)
+    expect(escaped(150, -500, 300, 200, 24)).toBe(false)
+  })
+  test('centre closer to a side or the floor than its half height → escaped', () => {
+    expect(escaped(10, 100, 300, 200, 24)).toBe(true)
+    expect(escaped(295, 100, 300, 200, 24)).toBe(true)
+    expect(escaped(150, 190, 300, 200, 24)).toBe(true)
+  })
+})
+
 describe('SkillDrop', () => {
+  test('pills can be grabbed; vertical swipes still scroll the page on touch', () => {
+    mockMotion(false)
+    render(<SkillDrop skills={skills} label="Skills" />)
+    for (const li of screen.getAllByRole('listitem')) expect(li).toHaveClass('cursor-grab', 'touch-pan-y', 'select-none')
+  })
+
   test('every skill is a real list item (readable without physics)', () => {
     mockMotion(false)
     render(<SkillDrop skills={skills} label="Skills" />)
@@ -38,15 +69,15 @@ describe('SkillDrop', () => {
 
   test('heading with a replay button beside it', () => {
     mockMotion(false)
-    render(<SkillDrop skills={skills} label="My skills and tools stack" />)
-    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('My skills and tools stack')
+    render(<SkillDrop skills={skills} label="Skills and tool stack" />)
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Skills and tool stack')
     const btn = screen.getByRole('button', { name: 'Replay' })
     expect(btn.className).toMatch(/\btext-fill-2\b/)
   })
 
   test('reduced motion → no replay button', () => {
     mockMotion(true)
-    render(<SkillDrop skills={skills} label="My skills and tools stack" />)
+    render(<SkillDrop skills={skills} label="Skills and tool stack" />)
     expect(screen.queryByRole('button', { name: 'Replay' })).toBeNull()
   })
 

@@ -7,6 +7,8 @@ interface FooterProps {
   linkedin: string
   /** build year, e.g. '2026' */
   year: string
+  /** who made the site (Vietnamese), far right of the copyright line */
+  credit: string
 }
 
 /**
@@ -15,7 +17,7 @@ interface FooterProps {
  * Static under reduced motion and on short screens, where a pinned footer's top would be unreachable.
  * Keyboard focus raises it above <main>, or the focused link would be covered.
  */
-export function Footer({ name, email, linkedin, year }: FooterProps) {
+export function Footer({ name, email, linkedin, year, credit }: FooterProps) {
   return (
     <footer className="bottom-0 z-0 bg-surface has-[:focus-visible]:z-20 motion-safe:[@media(min-height:640px)]:sticky">
       <Grid className="gap-y-8 pt-20 pb-10 md:pt-28">
@@ -26,9 +28,12 @@ export function Footer({ name, email, linkedin, year }: FooterProps) {
             LinkedIn
           </Button>
         </div>
-        <p className="mt-12 text-caption text-muted md:col-span-12 md:mt-20">
-          © {year} {name}
-        </p>
+        <div className="mt-12 flex justify-between gap-6 text-caption text-muted md:col-span-12 md:mt-20">
+          <p>
+            © {year} {name}
+          </p>
+          <p lang="vi">{credit}</p>
+        </div>
       </Grid>
     </footer>
   )

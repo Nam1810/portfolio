@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, test } from 'vitest'
+import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { DotPortrait } from '@/components/ds'
 import { Hero } from '@/components/home/Hero'
@@ -9,7 +9,28 @@ beforeAll(() => {
   HTMLCanvasElement.prototype.getContext = (() => null) as never
 })
 
+afterEach(() => vi.unstubAllGlobals())
+
 describe('DotPortrait', () => {
+  test('box with no size (page hidden or not laid out) → no pixel read, no crash', () => {
+    const getImageData = vi.fn()
+    const spy = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({ drawImage() {}, getImageData } as never)
+    vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} })
+    let load = () => {}
+    vi.stubGlobal('Image', class {
+      naturalWidth = 400
+      naturalHeight = 500
+      src = ''
+      set onload(f: () => void) {
+        load = f
+      }
+    })
+    render(<DotPortrait src="/images/portrait.png" alt="Portrait of Nam" initials="N" />)
+    expect(() => load()).not.toThrow()
+    expect(getImageData).not.toHaveBeenCalled()
+    spy.mockRestore()
+  })
+
   test('labelled image, canvas hidden from AT', () => {
     const { container } = render(<DotPortrait src="/images/portrait.png" alt="Portrait of Nam" initials="N" />)
     expect(screen.getByRole('img', { name: 'Portrait of Nam' })).toBeInTheDocument()
