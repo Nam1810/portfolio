@@ -29,7 +29,7 @@ export const profile: Profile = {
     available: true,
     openTo: 'Open to relocation',
     oneLiner: 'I keep SaaS platforms running',
-    bio: 'Software engineering grad turned support engineer. I find out why systems break, then write the playbook so they break less.',
+    bio: 'Technical Support Engineer with a strong foundation in Software Engineering and hands-on experience in technical troubleshooting, system integrations and documentation. A collaborative team contributor focused on cross-functional alignment, creating structured Standard Operating Procedures (SOPs), and continuous process optimization. Committed to maintaining system reliability, adept at analyzing data flows, and fully prepared to grow in a fast-paced environment.',
     portrait: '/images/portrait.png',
     portraitBack: { src: '/images/portrait-back.png', alt: 'Cartoon handyman in a blue cap holding up a golden hammer', bubble: 'ah shiii' },
     portraitBubble: 'Lz nghĩ lz là..',
