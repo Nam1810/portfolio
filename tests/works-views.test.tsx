@@ -1,5 +1,5 @@
-import { describe, expect, test } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, test, vi } from 'vitest'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { fixture as profile } from './fixtures/profile'
 import { WorksGrid } from '@/components/works/WorksGrid'
 import { WorkDetail } from '@/components/works/WorkDetail'
@@ -13,10 +13,60 @@ describe('WorksGrid', () => {
     expect(hrefs).toEqual(works.map((w) => `/works/${w.slug}`))
   })
 
-  test('first work is featured full width', () => {
-    render(<WorksGrid works={works} />)
-    expect(screen.getAllByRole('link')[0].closest('li')).toHaveClass('md:col-span-12')
-    expect(screen.getAllByRole('link')[1].closest('li')).toHaveClass('md:col-span-6')
+  describe('tile board', () => {
+    const size = () => screen.getAllByRole('listitem').map((li) => `${li.dataset.w}x${li.dataset.h}`)
+    const hover = (x: number, y: number, pointerType = 'mouse') => {
+      const board = screen.getByRole('list')
+      board.getBoundingClientRect = () => ({ left: 0, top: 0, width: 100, height: 100 }) as DOMRect
+      fireEvent.pointerMove(board, { clientX: x, clientY: y, pointerType })
+    }
+    const motion = (reduce: boolean) =>
+      vi.stubGlobal('matchMedia', (q: string) => ({ matches: reduce && q.includes('reduce'), media: q }))
+    afterEach(() => {
+      vi.restoreAllMocks()
+      vi.unstubAllGlobals()
+    })
+
+    test('starts with the first work across the top', () => {
+      render(<WorksGrid works={works} />)
+      expect(size()).toEqual(['2x1', '1x1', '1x1'])
+    })
+
+    test('hovering a small card grows it, sideways or downwards at random, and it stays big after', () => {
+      motion(false)
+      const random = vi.spyOn(Math, 'random').mockReturnValue(0.1)
+      render(<WorksGrid works={works} />)
+      hover(10, 90)
+      expect(size()).toEqual(['1x1', '2x1', '1x1'])
+      random.mockReturnValue(0.9)
+      hover(90, 10)
+      expect(size()).toEqual(['1x1', '1x1', '1x2'])
+      fireEvent.pointerLeave(screen.getByRole('list'))
+      expect(size()).toEqual(['1x1', '1x1', '1x2'])
+    })
+
+    test('cards are solid, so nothing shows through while they pass over each other', () => {
+      const { container } = render(<WorksGrid works={works} />)
+      for (const li of screen.getAllByRole('listitem')) expect(li).toHaveClass('bg-paper')
+      expect(container.innerHTML).not.toMatch(/hover:opacity/)
+    })
+
+    test('touch and reduced motion leave the board still', () => {
+      motion(false)
+      render(<WorksGrid works={works} />)
+      hover(10, 90, 'touch')
+      expect(size()).toEqual(['2x1', '1x1', '1x1'])
+      motion(true)
+      hover(10, 90)
+      expect(size()).toEqual(['2x1', '1x1', '1x1'])
+    })
+
+    test('more than 3 works: every further 3 get their own board, leftovers a plain row', () => {
+      const many = Array.from({ length: 8 }, (_, i) => ({ ...works[i % 3], slug: `w${i}` }))
+      render(<WorksGrid works={many} />)
+      expect(screen.getAllByRole('link')).toHaveLength(8)
+      expect(screen.getAllByRole('list')).toHaveLength(3)
+    })
   })
 
   test('no summaries on the index', () => {

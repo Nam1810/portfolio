@@ -61,7 +61,7 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 
 ### Works index
 - eyebrow + heading "Works"
-- 1st work full width; rest 2-up (6+6 cols); mobile 1-up
+- OWNER: 3 cards on a 2×2 board, one always 2 tiles big (start: 1st across the top); mouse hover / keyboard focus grows a card over a neighbour tile, horizontal or vertical at random, others refill (`lib/tiles.ts`); grown card stays big on leave; touch + reduced motion: still; mobile 1-up; every further 3 works = own board, leftovers 2-up
 - card = cover + title + 1 tag pill; no description; whole card links
 - cover fallback (no image): flat color (≤6% tone shift) + semibold short text (`−20%`, `GTM`, `RCA`)
 
@@ -142,7 +142,7 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 - signature: green live dot (`--color-live` #34c759, Apple system green) = available for work, hero eyebrow only
 - color: Apple system (apple.com): neutrals + blue #0071e3 (primary button, focus), link #0066cc (text links), black dark tiles; tokens only, enforced by tests/color-system.test.tsx (OWNER)
 - step with no image → text only, no empty tile
-- work tags: muted text, not pills; covers: no hover scale (opacity step)
+- work tags: muted text, not pills; covers: no hover scale or fade
 - feel (apple-design skill, emilkowalski/skills): press feedback on pointer-down (buttons scale 0.97, work cards 0.98, 100ms ease-out, motion-safe only); nav = sticky translucent material (`.nav-material`: paper 80% + blur 20px + saturate 180%; clear at page top, frosts over first 80px of scroll), solid under prefers-reduced-transparency / prefers-contrast: more; font-optical-sizing auto; enforced by tests/apple-feel.test.tsx (OWNER)
 - n/a here (no gestures/sheets): springs, velocity handoff, momentum, rubber-banding
 
