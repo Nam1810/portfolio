@@ -28,7 +28,7 @@ describe('AboutView', () => {
   test('education logo shown when set', () => {
     const education = profile.education.map((e, i) => (i === 0 ? { ...e, logo: '/images/logos/x.png' } : e))
     const { container } = render(<AboutView profile={{ ...profile, education }} />)
-    expect(container.querySelectorAll('img[data-edu-logo]')).toHaveLength(1)
+    expect(container.querySelectorAll('ol[aria-label="Education"] img[data-logo]')).toHaveLength(1)
   })
 
   test('all technical and soft skills shown', () => {
@@ -72,10 +72,28 @@ describe('AboutView', () => {
     expect(stops.map((li) => !!li.querySelector('[data-line="down"]'))).toEqual([true, true, false])
   })
 
-  test('Education comes before Languages', () => {
+  test('experience: same timeline, by date, with years, role and place', () => {
+    const experience = [...profile.experience].reverse()
+    render(<AboutView profile={{ ...profile, experience }} />)
+    const stops = within(screen.getByRole('list', { name: 'Experience' })).getAllByRole('listitem')
+    expect(stops.map((li) => within(li).getByText(/^(FPT Software|Concentrix|AvePoint)$/).textContent)).toEqual(['FPT Software', 'Concentrix', 'AvePoint'])
+    expect(within(stops[0]).getByText('2022')).toBeInTheDocument()
+    expect(within(stops[1]).getByText('2023 – 2025')).toBeInTheDocument()
+    expect(within(stops[1]).getByText('Technical Solutions Specialist · Kuala Lumpur')).toBeInTheDocument()
+    expect(within(stops[2]).getByText('2026 – Now')).toBeInTheDocument()
+  })
+
+  test('only the current job has the live green dot, also said to screen readers', () => {
+    const { container } = render(<AboutView profile={profile} />)
+    const dots = [...container.querySelectorAll('[data-dot]')]
+    expect(dots.map((d) => d.classList.contains('bg-live'))).toEqual([false, false, true, false, false, false])
+    expect(screen.getAllByText('Current role')).toHaveLength(1)
+  })
+
+  test('sections in order: Experience, Education, Languages', () => {
     render(<AboutView profile={profile} />)
     const labels = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
-    expect(labels).toEqual(['Education', 'Languages'])
+    expect(labels).toEqual(['Experience', 'Education', 'Languages'])
   })
 
   test('Download CV is a disabled button while cvUrl is null', () => {

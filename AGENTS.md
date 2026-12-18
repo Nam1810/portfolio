@@ -18,7 +18,7 @@
 - restyle = edit tokens in `app/globals.css`
 - type: Apple scale only (`text-hero|headline|subhead|eyebrow|intro|body|body-sm|caption`, `-sm` below md), weights 400/600; new size token → also `lib/utils.ts` cn config — `tests/type-system.test.tsx`
 - color: tokens only (`ink muted-2 muted fill-2 fill surface paper black blue link live pin`); no hex/palette classes; content accents via inline style — `tests/color-system.test.tsx`
-- no border/divider lines; separate with whitespace (only exception: the Education timeline's line) — `tests/no-lines.test.ts`
+- no border/divider lines; separate with whitespace (only exception: the line in `TimelineList`, About page) — `tests/no-lines.test.ts`
 - icons: never hand-draw; `lucide-react`, `@heroicons/react` (filled), `@phosphor-icons/react` (filled, only if heroicons lacks it), `country-flag-icons`; brand SVGs only in `public/images/logos/` — `tests/repo-rules.test.ts`
 - shadcn files import `cn` from `@/lib/utils`, never from `"cn"`
 - animation: respect `prefers-reduced-motion`

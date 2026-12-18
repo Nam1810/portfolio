@@ -1,23 +1,29 @@
-import Image from 'next/image'
-import type { Profile } from '@/content/types'
+import type { Experience, Profile } from '@/content/types'
 import { Button, Grid, Marquee, Section } from '@/components/ds'
 import type { PhotoFit } from '@/lib/photo'
 import { AboutPhoto } from './AboutPhoto'
 import { SayHi } from './SayHi'
+import { TimelineList, type TimelineStop } from './TimelineList'
 
-/** Dot at the middle of its row, with the line to the rows above and below (it crosses the list's gap: gap-10 md:gap-12). */
-function TimelineMark({ first, last }: { first: boolean; last: boolean }) {
-  return (
-    <span aria-hidden="true" className="absolute inset-y-0 left-0 w-2.5">
-      {!first && <span data-line="up" className="absolute top-0 bottom-1/2 left-1 w-0.5 bg-fill" />}
-      {!last && <span data-line="down" className="absolute top-1/2 -bottom-10 left-1 w-0.5 bg-fill md:-bottom-12" />}
-      <span data-dot className="absolute top-1/2 left-0 size-2.5 -translate-y-1/2 rounded-full bg-muted" />
-    </span>
-  )
+/** Oldest first, like Education. */
+function jobStops(experience: Experience[]): TimelineStop[] {
+  return [...experience]
+    .sort((a, b) => a.start.localeCompare(b.start))
+    .map((e) => {
+      const from = e.start.slice(0, 4)
+      const to = e.end?.slice(0, 4) ?? 'Now'
+      return {
+        title: e.shortName,
+        subtitle: `${e.role} · ${e.location}`,
+        dates: from === to ? from : `${from} – ${to}`,
+        logo: e.logo,
+        current: e.end === null,
+      }
+    })
 }
 
 export function AboutView({ profile, photoFit }: { profile: Profile; photoFit?: PhotoFit }) {
-  const { person, skills, softSkills, languages, education } = profile
+  const { person, skills, softSkills, languages, experience, education } = profile
   return (
     <>
       <Grid as="section" className="items-center gap-y-12 pt-12 pb-24 md:pt-20 md:pb-28">
@@ -30,24 +36,12 @@ export function AboutView({ profile, photoFit }: { profile: Profile; photoFit?: 
 
       <Marquee label="Skills and tools" items={[...skills, ...softSkills]} className="mb-20 md:mb-28" />
 
+      <Section label="Experience">
+        <TimelineList label="Experience" stops={jobStops(experience)} />
+      </Section>
+
       <Section label="Education">
-        <ol aria-label="Education" className="flex flex-col gap-10 md:col-span-12 md:gap-12">
-          {education.map((e, i) => (
-            <li key={e.title} className="relative grid grid-cols-[3rem_1fr] items-center gap-x-5 pl-8 md:grid-cols-12 md:gap-x-6 md:pl-10">
-              <TimelineMark first={i === 0} last={i === education.length - 1} />
-              <p className="col-start-2 text-body-sm text-muted tabular-nums md:col-span-3 md:col-start-1 md:text-body">{e.dates}</p>
-              <div className="col-start-1 row-span-2 row-start-1 size-12 md:col-start-4 md:row-span-1">
-                {e.logo && (
-                  <Image data-edu-logo src={e.logo} alt="" width={48} height={48} className="size-12 rounded-xl bg-paper object-contain p-1.5 shadow-card" />
-                )}
-              </div>
-              <div className="col-start-2 md:col-span-8 md:col-start-5 md:row-start-1">
-                <p className="text-body font-semibold">{e.title}</p>
-                <p className="mt-0.5 text-body-sm text-muted">{e.subtitle}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <TimelineList label="Education" stops={education} />
       </Section>
 
       <Section label="Languages">
