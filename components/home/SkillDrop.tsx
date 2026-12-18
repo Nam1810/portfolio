@@ -8,6 +8,8 @@ import { atBottom, passedMid } from '@/lib/scroll'
 
 /** start when this share of the box has passed mid-screen */
 const TRIGGER = 0.45
+/** ms without a size change before dropping again */
+const RESIZE_WAIT = 200
 /** ms between pills leaving the spout */
 const STAGGER = 110
 /** spout width as share of box width */
@@ -47,6 +49,9 @@ export function SkillDrop({ skills, label }: { skills: string[]; label: string }
     let timer = 0
     let cancelled = false
     let cleanupWorld = () => {}
+    /** box width the pills were dropped into; 0 = not yet */
+    let dropped = 0
+    let resizing = 0
 
     const start = async () => {
       window.removeEventListener('scroll', onScroll)
@@ -54,6 +59,7 @@ export function SkillDrop({ skills, label }: { skills: string[]; label: string }
       const M = await import('matter-js')
       if (cancelled) return
       const W = el.clientWidth
+      dropped = W
       const H = el.clientHeight
       const engine = M.Engine.create({ enableSleeping: true })
       const wall = { isStatic: true }
@@ -171,6 +177,12 @@ export function SkillDrop({ skills, label }: { skills: string[]; label: string }
       const end = r.top < window.innerHeight && atBottom(window.scrollY, window.innerHeight, document.documentElement.scrollHeight)
       if (past || end) start()
     }
+    // phone turned or window resized: the walls moved, so drop again
+    const ro = new ResizeObserver(() => {
+      clearTimeout(resizing)
+      if (dropped && el.clientWidth !== dropped) resizing = window.setTimeout(() => setRun((n) => n + 1), RESIZE_WAIT)
+    })
+    ro.observe(el)
     if (run > 0) start()
     else {
       window.addEventListener('scroll', onScroll, { passive: true })
@@ -182,6 +194,8 @@ export function SkillDrop({ skills, label }: { skills: string[]; label: string }
       window.removeEventListener('scroll', onScroll)
       cancelAnimationFrame(raf)
       clearTimeout(timer)
+      clearTimeout(resizing)
+      ro.disconnect()
       cleanupWorld()
     }
   }, [still, run])
@@ -208,11 +222,11 @@ export function SkillDrop({ skills, label }: { skills: string[]; label: string }
       <>
         {heading}
         <ul aria-label="Skills and tools" className="flex flex-wrap gap-2.5 md:col-span-12">
-        {skills.map((s) => (
-          <li key={s}>
-            <Pill size="lg">{s}</Pill>
-          </li>
-        ))}
+          {skills.map((s) => (
+            <li key={s}>
+              <Pill size="lg">{s}</Pill>
+            </li>
+          ))}
         </ul>
       </>
     )

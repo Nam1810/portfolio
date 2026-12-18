@@ -21,14 +21,14 @@ describe('photo fit, known before the page is sent', () => {
   })
 
   test('measures a real file in public/', async () => {
-    const fit = await measurePhoto('/images/portrait.png')
+    const fit = await measurePhoto('/images/portrait.webp')
     expect(fit.ratio).toBeCloseTo(327 / 348)
     expect(fit.card).toBeDefined()
   })
 
   test('the first HTML already has the final card size: nothing to snap into place', async () => {
-    const fit = await measurePhoto('/images/portrait.png')
-    const html = renderToString(<Portrait src="/images/portrait.png" alt="Nam" back={{ src: '/images/portrait-back.png', alt: 'x' }} fit={fit} />)
+    const fit = await measurePhoto('/images/portrait.webp')
+    const html = renderToString(<Portrait src="/images/portrait.webp" alt="Nam" back={{ src: '/images/portrait-back.png', alt: 'x' }} fit={fit} />)
     expect(html.split(`width:${fit.card!.width}`).length - 1).toBeGreaterThanOrEqual(3) // both cards + button
     expect(html).toContain(`aspect-ratio:${fit.ratio}`)
   })

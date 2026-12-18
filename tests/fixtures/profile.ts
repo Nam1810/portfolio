@@ -66,15 +66,6 @@ export const fixture: Profile = {
     'Jira/Ticket Tracking',
   ],
 
-  homeSkills: [
-    'Incident Management',
-    'Dynamics 365',
-    'System Monitoring',
-    'n8n & Workflow Automation',
-    'REST APIs & Webhooks',
-    'GTM, GA4, GSC & Meta CAPI',
-  ],
-
   softSkills: [
     'Cross-functional Teamwork',
     'Analytical Problem Solving',

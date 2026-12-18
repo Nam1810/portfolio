@@ -1,9 +1,9 @@
 'use client'
 
-import { useState, type CSSProperties } from 'react'
+import { useState } from 'react'
 import type { Person } from '@/content/types'
 import { CursorBubble, Portrait, Tilt } from '@/components/ds'
-import type { PhotoFit } from '@/lib/photo'
+import { photoLeft, type PhotoFit } from '@/lib/photo'
 
 /** Photo that tilts, flips on click, and has a cursor bubble per side. */
 export function AboutPhoto({ person, fit, className }: { person: Person; fit?: PhotoFit; className?: string }) {
@@ -21,7 +21,7 @@ export function AboutPhoto({ person, fit, className }: { person: Person; fit?: P
     </Tilt>
   )
   return (
-    <div className={className} style={{ '--photo-left': fit?.card?.left ?? '0%' } as CSSProperties}>
+    <div className={className} style={photoLeft(fit)}>
       {person.portraitBubble ? (
         <CursorBubble text={(backShown && person.portraitBack?.bubble) || person.portraitBubble} tap hint>{photo}</CursorBubble>
       ) : (

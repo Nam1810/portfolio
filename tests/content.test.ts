@@ -26,12 +26,6 @@ describe('validateProfile', () => {
     expect(validateProfile(p).join('\n')).toMatch(/duplicate slug/i)
   })
 
-  test('detects homeSkill not in skills', () => {
-    const p = clone()
-    p.homeSkills.push('Nope')
-    expect(validateProfile(p).join('\n')).toMatch(/homeSkills/)
-  })
-
   test('detects end before start', () => {
     const p = clone()
     p.experience[0] = { ...p.experience[0], start: '2024-05', end: '2024-01' }

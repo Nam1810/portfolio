@@ -3,9 +3,6 @@ import { render, screen } from '@testing-library/react'
 import { fixture as profile } from './fixtures/profile'
 import { Hero } from '@/components/home/Hero'
 import HomePage from '@/app/page'
-import { Timeline } from '@/components/home/Timeline'
-
-const now = new Date(2026, 11, 1)
 
 describe('Hero', () => {
   test('shows role, open-to line, name, one-liner', () => {
@@ -75,29 +72,5 @@ describe('Selected work header', () => {
     expect(link).toHaveClass('bg-transparent', 'hover:bg-transparent', 'px-0', 'text-body-sm', 'text-muted-2', 'hover:text-ink')
     expect(link.className).not.toMatch(/(^| )bg-fill/)
     expect(link.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
-  })
-})
-
-describe('Timeline', () => {
-  test('label, items, years', () => {
-    render(<Timeline experience={profile.experience} now={now} />)
-    expect(screen.getByText('2022 → Now')).toBeInTheDocument()
-    expect(screen.getAllByRole('listitem')).toHaveLength(3)
-    expect(screen.getAllByText('2023 – 25').length).toBeGreaterThan(0)
-  })
-
-  test('first bar starts at 0%', () => {
-    const { container } = render(<Timeline experience={profile.experience} now={now} />)
-    const bar = container.querySelector('[data-timeline-bar="FPT Software"]') as HTMLElement
-    expect(bar.style.left).toBe('0%')
-  })
-})
-
-describe('Timeline live dot (signature)', () => {
-  test('exactly one live dot, on the current job', () => {
-    const { container } = render(<Timeline experience={profile.experience} now={now} />)
-    const dots = container.querySelectorAll('[data-live]')
-    expect(dots).toHaveLength(1)
-    expect(dots[0].closest('li')).toHaveTextContent('AvePoint')
   })
 })

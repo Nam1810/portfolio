@@ -51,10 +51,6 @@ export function validateProfile(p: Profile, assetExists?: (path: string) => bool
     seen.add(w.slug)
   }
 
-  for (const s of p.homeSkills) {
-    if (!p.skills.includes(s)) errors.push(`homeSkills entry not in skills: ${s}`)
-  }
-
   for (const e of p.experience) {
     if (!YM.test(e.start)) errors.push(`${e.company}: start must be YYYY-MM`)
     if (e.end !== null && !YM.test(e.end)) errors.push(`${e.company}: end must be YYYY-MM or null`)

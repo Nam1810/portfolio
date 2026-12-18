@@ -42,3 +42,6 @@ export function fitPhoto(alpha: Float32Array, w: number, h: number, ratio: numbe
     axis: `${p((b.x + b.w / 2) / w)} ${p((b.y + b.h) / h / 2)}`,
   }
 }
+
+/** `--photo-left`: the photo's own empty left side, so a layout can pull it out. */
+export const photoLeft = (fit?: PhotoFit) => ({ '--photo-left': fit?.card?.left ?? '0%' }) as CSSProperties

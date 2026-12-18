@@ -5,7 +5,6 @@
  * - person.portrait null → grey tile with initial (shortName[0])
  * - person.cvUrl null → "Download CV" button renders disabled; set a URL (e.g. Google Drive) to activate
  * - experience: chronological ascending; end null = current job; dates YYYY-MM
- * - homeSkills: must be a subset of skills
  * - works[].placeholder true = filler text, replace with real case study; slug = URL /works/<slug>
  * - copy: headlines, one-liners, summaries, step texts end WITHOUT a period; bio (paragraph) keeps them
  * - phone number: never add (validateProfile rejects phone-like strings)
@@ -30,7 +29,7 @@ export const profile: Profile = {
     openTo: 'Open to relocation',
     oneLiner: 'I keep SaaS platforms running',
     bio: 'Technical Support Engineer with a strong foundation in Software Engineering and hands-on experience in technical troubleshooting, system integrations and documentation. A collaborative team contributor focused on cross-functional alignment, creating structured Standard Operating Procedures (SOPs), and continuous process optimization. Committed to maintaining system reliability, adept at analyzing data flows, and fully prepared to grow in a fast-paced environment.',
-    portrait: '/images/portrait.png',
+    portrait: '/images/portrait.webp',
     portraitBack: { src: '/images/portrait-back.png', alt: 'Cartoon handyman in a blue cap holding up a golden hammer', bubble: 'ah shiii' },
     portraitBubble: 'Lz nghĩ lz là..',
     email: 'namnguyen181001@gmail.com',
@@ -94,15 +93,6 @@ export const profile: Profile = {
     'REST APIs & Webhooks',
     'Defect Analysis',
     'Jira/Ticket Tracking',
-  ],
-
-  homeSkills: [
-    'Incident Management',
-    'Dynamics 365',
-    'System Monitoring',
-    'n8n & Workflow Automation',
-    'REST APIs & Webhooks',
-    'GTM, GA4, GSC & Meta CAPI',
   ],
 
   softSkills: [

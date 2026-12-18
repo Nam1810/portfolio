@@ -85,7 +85,6 @@ export interface Profile {
   person: Person
   experience: Experience[]
   skills: string[]
-  homeSkills: string[]
   softSkills: string[]
   languages: Language[]
   education: Education[]

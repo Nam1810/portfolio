@@ -6,7 +6,8 @@ import { Footer, Nav } from '@/components/ds'
 import { getBuildTime } from '@/lib/now'
 import './globals.css'
 
-const inter = Inter({ variable: '--font-inter', subsets: ['latin', 'vietnamese'] })
+// no preload: Apple devices use their own SF font and would download it for nothing
+const inter = Inter({ variable: '--font-inter', subsets: ['latin', 'vietnamese'], preload: false })
 
 const { name, role, oneLiner, brand, email, linkedin, credit } = profile.person
 const title = `${name} — ${role}`

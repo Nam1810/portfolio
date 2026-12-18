@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { SkillDrop } from '@/components/home/SkillDrop'
 import { clampToBox, escaped } from '@/lib/drag'
 import { atBottom, passedMid } from '@/lib/scroll'
@@ -53,6 +53,31 @@ describe('escaped', () => {
 })
 
 describe('SkillDrop', () => {
+  test('box changes width (phone turned, window resized) → drops again into the new box', async () => {
+    mockMotion(false)
+    let resized = () => {}
+    vi.stubGlobal('ResizeObserver', class {
+      constructor(cb: () => void) {
+        resized = cb
+      }
+      observe() {}
+      disconnect() {}
+    })
+    const { container } = render(<SkillDrop skills={skills} label="Skills" />)
+    const box = container.querySelector('[data-drop-box]')!
+    const width = (w: number) => Object.defineProperty(box, 'clientWidth', { value: w, configurable: true })
+    const first = screen.getAllByRole('listitem')[0]
+    width(300)
+    fireEvent.click(screen.getByRole('button', { name: 'Replay' }))
+    await waitFor(() => expect(first.style.opacity).toBe('1'))
+    act(() => resized())
+    await new Promise((r) => setTimeout(r, 300))
+    expect(first.style.opacity).toBe('1')
+    width(700)
+    act(() => resized())
+    await waitFor(() => expect(first.style.opacity).toBe('0'), { interval: 5 })
+  })
+
   test('pills can be grabbed; vertical swipes still scroll the page on touch', () => {
     mockMotion(false)
     render(<SkillDrop skills={skills} label="Skills" />)

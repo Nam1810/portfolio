@@ -1,8 +1,7 @@
 import { MapPinIcon } from '@heroicons/react/20/solid'
-import type { CSSProperties } from 'react'
 import type { Person } from '@/content/types'
 import { DotPortrait, Grid } from '@/components/ds'
-import type { PhotoFit } from '@/lib/photo'
+import { photoLeft, type PhotoFit } from '@/lib/photo'
 
 function splitName(name: string): [string, string] {
   const words = name.split(' ')
@@ -19,7 +18,7 @@ export function Hero({ person, photoFit }: { person: Person; photoFit?: PhotoFit
       <Grid as="section" className="relative min-h-[88svh] content-center items-center gap-y-12 py-12">
         {/* phones: pull out the photo's own empty left side, so the person lines up with the text */}
         <div
-          style={{ '--photo-left': photoFit?.card?.left ?? '0%' } as CSSProperties}
+          style={photoLeft(photoFit)}
           className="ml-[calc(var(--photo-left)*-2/3)] w-2/3 md:col-span-4 md:col-start-2 md:ml-0 md:w-full"
         >
           <DotPortrait src={person.portrait} alt={`Portrait of ${person.name}`} initials={person.shortName[0]} />
