@@ -8,7 +8,7 @@ import { Pill } from './Pill'
 const COPIES = 4
 /** seconds per item: the same speed however long the list is */
 const PACE = 4
-const SPEEDS = [1, 2, 3]
+const SPEEDS = [1, 2, 5, 100, 100_000]
 
 /**
  * Full-width strip of pills that scrolls sideways forever, fading at both ends. Pauses under the cursor.
@@ -18,6 +18,8 @@ const SPEEDS = [1, 2, 3]
 export function Marquee({ items, label, className }: { items: string[]; label: string; className?: string }) {
   const track = useRef<HTMLDivElement>(null)
   const [speed, setSpeed] = useState(SPEEDS[0])
+
+  const name = `x${speed.toLocaleString('en-US')}`
 
   const nextSpeed = () => {
     const next = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]
@@ -57,11 +59,11 @@ export function Marquee({ items, label, className }: { items: string[]; label: s
       <div className="mx-auto mt-2 flex w-full max-w-[1280px] justify-end px-6 md:px-14">
         <button
           type="button"
-          aria-label={`Scroll speed x${speed}`}
+          aria-label={`Scroll speed ${name}`}
           onClick={nextSpeed}
           className="-mr-2 cursor-pointer rounded-md px-2 py-1 text-body-sm text-fill-2 tabular-nums motion-safe:transition-colors motion-reduce:hidden hover:text-muted-2 focus-visible:ring-2 focus-visible:ring-blue focus-visible:outline-none"
         >
-          x{speed}
+          {name}
         </button>
       </div>
     </div>

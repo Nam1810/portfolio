@@ -34,18 +34,18 @@ afterEach(() => {
   delete (Element.prototype as Partial<Element>).getAnimations
 })
 
-test('speed button: says x1, each click goes x2, x3, then x1 again, without restarting the strip', () => {
+test('speed button: says x1, each click goes x2, x5, x100, x100,000, then x1 again, without restarting the strip', () => {
   const updatePlaybackRate = vi.fn()
   Element.prototype.getAnimations = (() => [{ updatePlaybackRate }]) as never
   render(<Marquee label="Tools" items={['a', 'b']} />)
   const btn = screen.getByRole('button', { name: 'Scroll speed x1' })
   expect(btn).toHaveTextContent('x1')
-  const seen = [1, 2, 3].map(() => {
+  const seen = [1, 2, 3, 4, 5].map(() => {
     fireEvent.click(btn)
     return btn.textContent
   })
-  expect(seen).toEqual(['x2', 'x3', 'x1'])
-  expect(updatePlaybackRate.mock.calls.flat()).toEqual([2, 3, 1])
+  expect(seen).toEqual(['x2', 'x5', 'x100', 'x100,000', 'x1'])
+  expect(updatePlaybackRate.mock.calls.flat()).toEqual([2, 5, 100, 100000, 1])
 })
 
 test('speed button: very light gray, darker on hover, gone when nothing moves', () => {
