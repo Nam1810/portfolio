@@ -20,7 +20,7 @@ const base =
 const variants = {
   primary: 'bg-blue text-paper hover:bg-blue-hover',
   secondary: 'bg-fill text-ink hover:bg-fill-2',
-  text: 'group/text gap-1 bg-transparent px-0 py-1 text-muted-2 hover:bg-transparent hover:text-ink',
+  text: 'group/text gap-1 bg-transparent px-0 py-1 text-body-sm text-muted-2 hover:bg-transparent hover:text-ink',
 }
 export function Button({ href, variant = 'primary', label, className, children }: ButtonProps) {
   const classes = cn(base, variants[variant], className)
@@ -40,7 +40,7 @@ export function Button({ href, variant = 'primary', label, className, children }
         <Link href={href} aria-label={label}>
           {children}
           {variant === 'text' ? (
-            <ArrowRight aria-hidden="true" className="size-4 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover/text:translate-x-0.5" />
+            <ArrowRight aria-hidden="true" className="size-3.5 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover/text:translate-x-0.5" />
           ) : null}
         </Link>
       </UIButton>
