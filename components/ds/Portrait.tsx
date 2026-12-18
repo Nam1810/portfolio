@@ -101,7 +101,8 @@ export function Portrait({ src, alt, initials, back, onArrive, className }: Port
           className="pointer-events-none absolute inset-0 transform-3d"
           style={{ rotate: flipped ? 'y 180deg' : undefined, transformOrigin: fit?.axis }}
         >
-          <div aria-hidden={flipped} className="absolute inset-0 backface-hidden">
+          {/* follows the cut-out's outline; same look as the back card's box shadow (drop-shadow blur counts double) */}
+          <div data-photo-shadow aria-hidden={flipped} className="absolute inset-0 drop-shadow-[0_12px_20px_rgb(0_0_0/0.12)] backface-hidden">
             {/* the clip sits inside the face: on the face itself it would flatten the 3D */}
             <div className="relative size-full" style={{ clipPath: fit?.clip }}>
               <Image
