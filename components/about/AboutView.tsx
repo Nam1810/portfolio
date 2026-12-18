@@ -36,23 +36,6 @@ export function AboutView({ profile, photoFit }: { profile: Profile; photoFit?: 
 
       <Marquee label="Skills and tools" items={[...skills, ...softSkills]} className="mb-20 md:mb-28" />
 
-      <Section label="Languages">
-        <ul className="grid grid-cols-1 gap-10 md:col-span-12 md:grid-cols-3 md:gap-6">
-          {languages.map((l) => (
-            <li key={l.name}>
-              <div className="flex items-center gap-3">
-                <Flag code={l.flag} />
-                <p className="text-body font-semibold">{l.name}</p>
-              </div>
-              <div className="mt-3">
-                <Meter value={l.level} label={l.name} />
-              </div>
-              <p className="mt-2 text-body-sm text-muted">{l.levelLabel}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
       <Section label="Education">
         <ol aria-label="Education" className="flex flex-col gap-10 md:col-span-12 md:gap-12">
           {education.map((e, i) => (
@@ -71,6 +54,23 @@ export function AboutView({ profile, photoFit }: { profile: Profile; photoFit?: 
             </li>
           ))}
         </ol>
+      </Section>
+
+      <Section label="Languages">
+        <ul className="grid grid-cols-1 gap-10 md:col-span-12 md:grid-cols-3 md:gap-6">
+          {languages.map((l) => (
+            <li key={l.name}>
+              <div className="flex items-center gap-3">
+                <Flag code={l.flag} />
+                <p className="text-body font-semibold">{l.name}</p>
+              </div>
+              <div className="mt-3">
+                <Meter value={l.level} label={l.name} />
+              </div>
+              <p className="mt-2 text-body-sm text-muted">{l.levelLabel}</p>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section>

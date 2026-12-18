@@ -67,6 +67,12 @@ describe('AboutView', () => {
     expect(stops.map((li) => !!li.querySelector('[data-line="down"]'))).toEqual([true, true, false])
   })
 
+  test('Education comes before Languages', () => {
+    render(<AboutView profile={profile} />)
+    const labels = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
+    expect(labels).toEqual(['Education', 'Languages'])
+  })
+
   test('Download CV is a disabled button while cvUrl is null', () => {
     render(<AboutView profile={profile} />)
     expect(screen.getByRole('button', { name: 'Download CV' })).toBeDisabled()
