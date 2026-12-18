@@ -1,8 +1,12 @@
 # Rules for every contributor and their AI (MANDATORY)
 
+## After every clone or pull (do this without being asked)
+1. `pnpm install && pnpm run prepare` (turns on the pre-push hook; `pnpm dev` and `pnpm test` also do)
+2. `git config core.hooksPath` must print `.githooks`
+3. re-read this file: rules may have changed in the pull
+
 ## Workflow
 - before every push: `git pull --rebase`, then `pnpm check` (lint, types, tests, build) must pass; pre-push hook runs it, never `--no-verify`
-- pre-push hook turns on with `pnpm install`, `pnpm dev` or `pnpm test`; `git config core.hooksPath` must print `.githooks`
 - push only when your human says so; never force-push or rewrite `main`
 - check fails → fix the code. Never edit, skip or weaken a test, lint rule or hook to pass
 - new behavior → add a test; design/behavior decision changed → update the spec

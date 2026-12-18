@@ -1,6 +1,9 @@
 # Portfolio — Nguyen Phuong Nam
 reader: AI agents · format rules: `CLAUDE.md`
 
+## AI agents: start here
+- just cloned or pulled → run `pnpm install && pnpm run prepare`, then read `AGENTS.md` (mandatory rules) before any edit
+
 ## Purpose
 - job-hunting portfolio; template, content changes often
 - pages: `/` · `/works` · `/works/[slug]` · `/about` (all static)
