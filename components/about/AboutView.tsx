@@ -20,7 +20,7 @@ export function AboutView({ profile }: { profile: Profile }) {
           <p className="mt-6 max-w-[34rem] text-intro text-muted-2">{person.bio}</p>
         </div>
         <Tilt className="w-2/3 md:col-span-4 md:col-start-9 md:w-full">
-          <Portrait src={person.portrait} alt={`Portrait of ${person.name}`} initials={person.shortName[0]} />
+          <Portrait src={person.portrait} alt={`Portrait of ${person.name}`} initials={person.shortName[0]} back={person.portraitBack} />
         </Tilt>
       </Grid>
 

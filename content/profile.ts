@@ -31,6 +31,7 @@ export const profile: Profile = {
     oneLiner: 'I keep SaaS platforms running',
     bio: 'Software engineering grad turned support engineer. I find out why systems break, then write the playbook so they break less.',
     portrait: '/images/portrait.png',
+    portraitBack: { src: '/images/portrait-back.png', alt: 'Cartoon handyman in a blue cap holding up a golden hammer' },
     email: 'namnguyen181001@gmail.com',
     linkedin: 'https://www.linkedin.com/in/nam-nguyen-dn',
     cvUrl: null,

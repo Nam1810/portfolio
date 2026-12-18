@@ -14,6 +14,8 @@ export interface Person {
   oneLiner: string
   bio: string
   portrait: string | null
+  /** other side of the About photo, shown after the coin-toss click; null/absent → no flip */
+  portraitBack?: { src: string; alt: string } | null
   email: string
   linkedin: string
   cvUrl: string | null

@@ -71,7 +71,7 @@ export function Tilt({ className, children }: { className?: string; children: Re
 
   return (
     <div ref={stage} data-tilt className={cn('relative perspective-[1200px]', className)}>
-      <div ref={card} className="motion-safe:transition-[transform,--glare,--glare-x,--glare-y] motion-safe:duration-600 motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)]">
+      <div ref={card} className="transform-3d motion-safe:transition-[transform,--glare,--glare-x,--glare-y] motion-safe:duration-600 motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)]">
         {children}
       </div>
     </div>

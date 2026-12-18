@@ -1,9 +1,10 @@
 'use client'
 
 import Image from 'next/image'
-import { useState, type CSSProperties } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 import { opaqueBounds } from '@/lib/dither'
 import { roundedPhotoClip } from '@/lib/photo'
+import { TOSS_MS, tossFrames } from '@/lib/toss'
 import { cn } from '@/lib/utils'
 
 interface PortraitProps {
@@ -11,6 +12,8 @@ interface PortraitProps {
   alt: string
   /** shown on the placeholder until a photo is set */
   initials?: string
+  /** picture on the other side: click tosses the photo over like a coin */
+  back?: { src: string; alt: string } | null
   className?: string
 }
 
@@ -22,6 +25,8 @@ interface Fit {
   clip?: string
   /** visible part, for <Tilt> */
   area?: CSSProperties
+  /** back card: as wide as the visible part, up to the top of the photo */
+  card?: CSSProperties
 }
 
 function fitFor(img: HTMLImageElement): Fit {
@@ -42,12 +47,34 @@ function fitFor(img: HTMLImageElement): Fit {
     ratio,
     clip: roundedPhotoClip(b, w, h),
     area: { left: pct(b.x / w), top: pct(b.y / h), width: pct(b.w / w), height: pct(b.h / h) },
+    card: { left: pct(b.x / w), top: 0, width: pct(b.w / w), height: pct((b.y + b.h) / h) },
   }
 }
 
-/** Photo or cut-out at its own proportions, bottom corners rounded on the visible area (same shape as DotPortrait). */
-export function Portrait({ src, alt, initials, className }: PortraitProps) {
+/**
+ * Photo or cut-out at its own proportions, bottom corners rounded on the visible area (same shape as DotPortrait).
+ * With `back`: a white card on the other side, flipped by a coin toss (reduced motion: turns over at once).
+ */
+export function Portrait({ src, alt, initials, back, className }: PortraitProps) {
   const [fit, setFit] = useState<Fit>()
+  const [flipped, setFlipped] = useState(false)
+  const coin = useRef<HTMLDivElement>(null)
+  const inAir = useRef(false)
+
+  const toss = () => {
+    if (inAir.current) return
+    setFlipped((f) => !f)
+    const el = coin.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    inAir.current = true
+    const { rise, spin } = tossFrames(flipped ? 180 : 0)
+    el.animate(rise, TOSS_MS)
+    el.animate(spin, TOSS_MS)
+    window.setTimeout(() => {
+      inAir.current = false
+    }, TOSS_MS)
+  }
+
   const shape = cn('relative aspect-[4/5] overflow-hidden rounded-tile', className)
   if (!src) {
     return (
@@ -60,19 +87,52 @@ export function Portrait({ src, alt, initials, className }: PortraitProps) {
   }
   return (
     <div className={cn('relative flex aspect-[4/5] items-center', className)}>
-      <div className="relative w-full" style={{ aspectRatio: fit?.ratio ?? 4 / 5, clipPath: fit?.clip }}>
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          sizes="(min-width: 768px) 33vw, 67vw"
-          className="object-contain"
-          priority
-          onLoad={(e) => setFit(fitFor(e.currentTarget))}
-        />
+      <div className="relative w-full transform-3d" style={{ aspectRatio: fit?.ratio ?? 4 / 5 }}>
+        <div
+          ref={coin}
+          className="pointer-events-none absolute inset-0 transform-3d"
+          style={{ rotate: flipped ? 'x 180deg' : undefined, transformOrigin: fit?.card && `50% calc(${fit.card.height} / 2)` }}
+        >
+          <div aria-hidden={flipped} className="absolute inset-0 backface-hidden">
+            {/* the clip sits inside the face: on the face itself it would flatten the 3D */}
+            <div className="relative size-full" style={{ clipPath: fit?.clip }}>
+              <Image
+                src={src}
+                alt={alt}
+                fill
+                sizes="(min-width: 768px) 33vw, 67vw"
+                className="object-contain"
+                priority
+                onLoad={(e) => setFit(fitFor(e.currentTarget))}
+              />
+              {/* light from <Tilt>; invisible outside one */}
+              <div data-glare aria-hidden="true" className="photo-glare pointer-events-none absolute inset-0" style={{ maskImage: `url("${src}")` }} />
+            </div>
+          </div>
+          {back && (
+            <div
+              aria-hidden={!flipped}
+              className="absolute inset-0 rotate-x-180 rounded-tile bg-paper shadow-[0_12px_40px_rgb(0_0_0/0.12)] backface-hidden"
+              style={fit?.card}
+            >
+              <div className="relative size-full overflow-hidden rounded-tile">
+                <Image src={back.src} alt={back.alt} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-contain p-4" loading="eager" />
+                <div aria-hidden="true" className="photo-glare pointer-events-none absolute inset-0" />
+              </div>
+            </div>
+          )}
+        </div>
         <div data-tilt-area aria-hidden="true" className="pointer-events-none absolute inset-0" style={fit?.area} />
-        {/* light from <Tilt>; invisible outside one */}
-        <div data-glare aria-hidden="true" className="photo-glare pointer-events-none absolute inset-0" style={{ maskImage: `url("${src}")` }} />
+        {back && (
+          <button
+            type="button"
+            aria-label="Flip the photo"
+            aria-pressed={flipped}
+            onClick={toss}
+            className="absolute inset-0 cursor-pointer rounded-tile focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-4 focus-visible:outline-none"
+            style={fit?.card}
+          />
+        )}
       </div>
     </div>
   )

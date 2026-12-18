@@ -17,7 +17,10 @@ function collectStrings(value: unknown, key: string, out: string[]) {
 
 /** Every image field, labelled by its path in the profile. */
 function imageFields(p: Profile): [string, string | null | undefined][] {
-  const out: [string, string | null | undefined][] = [['person.portrait', p.person.portrait]]
+  const out: [string, string | null | undefined][] = [
+    ['person.portrait', p.person.portrait],
+    ['person.portraitBack.src', p.person.portraitBack?.src],
+  ]
   p.experience.forEach((e, i) => out.push([`experience[${i}].logo`, e.logo]))
   p.education.forEach((e, i) => out.push([`education[${i}].logo`, e.logo]))
   p.works.forEach((w, i) => {

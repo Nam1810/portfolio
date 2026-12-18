@@ -59,9 +59,11 @@ describe('validateProfile', () => {
   test('rejects remote image URLs (next/image has no remote hosts)', () => {
     const p = clone()
     p.person.portrait = 'https://drive.google.com/me.jpg'
+    p.person.portraitBack = { src: 'https://x.com/back.png', alt: 'x' }
     p.works[0].cover = 'images/cover.jpg'
     const errors = validateProfile(p).join('\n')
-    expect(errors).toMatch(/person\.portrait.*must start with \//)
+    expect(errors).toMatch(/person\.portrait:.*must start with \//)
+    expect(errors).toMatch(/person\.portraitBack\.src.*must start with \//)
     expect(errors).toMatch(/works\[0\]\.cover.*must start with \//)
   })
 
