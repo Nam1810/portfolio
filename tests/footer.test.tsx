@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { Footer } from '@/components/ds'
@@ -25,5 +26,24 @@ describe('Footer', () => {
     const f = screen.getByRole('contentinfo')
     expect(f.className).toMatch(/bg-surface/)
     expect(f.className).not.toMatch(/border/)
+  })
+
+  test('slide-under: pinned behind the page, only with motion allowed and a tall enough screen', () => {
+    render(<Footer name={p.name} email={p.email} linkedin={p.linkedin} year="2026" />)
+    const c = screen.getByRole('contentinfo').classList
+    expect(c).toContain('motion-safe:[@media(min-height:640px)]:sticky')
+    expect(c).toContain('bottom-0')
+    expect(c).not.toContain('sticky')
+  })
+
+  test('slide-under: keyboard focus lifts the footer above the page covering it', () => {
+    render(<Footer name={p.name} email={p.email} linkedin={p.linkedin} year="2026" />)
+    expect(screen.getByRole('contentinfo').classList).toContain('has-[:focus-visible]:z-20')
+  })
+
+  test('slide-under: the page is an opaque layer above the footer', () => {
+    const layout = readFileSync('app/layout.tsx', 'utf8')
+    const main = layout.match(/<main className="([^"]+)"/)?.[1].split(' ')
+    expect(main).toEqual(expect.arrayContaining(['relative', 'z-10', 'bg-paper']))
   })
 })

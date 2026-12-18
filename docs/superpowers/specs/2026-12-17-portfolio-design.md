@@ -151,3 +151,4 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 
 ## Footer — OWNER
 - every page (layout): `bg-surface` band, h2 "Let’s work together", Email (primary) + LinkedIn (secondary) buttons, caption `© <build year> <name>`; no lines
+- slide-under (ref: efferd footer-6, effect only): footer sticky bottom behind opaque `main` (z-10), page lifts off it; CSS only; static under reduced motion or viewport height < 640px; keyboard focus raises it above `main`

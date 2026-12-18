@@ -9,10 +9,15 @@ interface FooterProps {
   year: string
 }
 
-/** Closing band on every page: gray surface, contact buttons, copyright. No lines. */
+/**
+ * Closing band on every page: gray surface, contact buttons, copyright. No lines.
+ * Slide-under: sticks to the viewport bottom behind <main> (opaque, z-10), so the page lifts off it.
+ * Static under reduced motion and on short screens, where a pinned footer's top would be unreachable.
+ * Keyboard focus raises it above <main>, or the focused link would be covered.
+ */
 export function Footer({ name, email, linkedin, year }: FooterProps) {
   return (
-    <footer className="bg-surface">
+    <footer className="bottom-0 z-0 bg-surface has-[:focus-visible]:z-20 motion-safe:[@media(min-height:640px)]:sticky">
       <Grid className="gap-y-8 pt-20 pb-10 md:pt-28">
         <h2 className="text-headline-sm font-semibold md:col-span-12 md:text-headline">Let’s work together</h2>
         <div className="flex flex-wrap gap-3 md:col-span-12">
