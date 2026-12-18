@@ -53,7 +53,7 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 - metadata (title, description, OG) derived from content file
 
 ### Home (`V1 · Quiet grid`)
-1. hero — OWNER: min-h 80svh; DotPortrait left 4 cols (dithered dots, scatter on hover, bottom corners rounded, static under reduced motion); text right; eyebrow = [live dot + motion-safe ping halo if `available`] role · [heroicons solid MapPinIcon, `--color-pin`] `openTo`; name 2 lines; one-liner
+1. hero — OWNER: min-h 80svh; DotPortrait left 4 cols (dithered dots, scatter on hover, bottom corners rounded, static under reduced motion); text right; eyebrow = [live dot + motion-safe ping halo if `available`] role · [heroicons solid MapPinIcon, `--color-pin`] `openTo`, dot and pin same visible width (~10px) and text gap; name 2 lines; one-liner
 2. "Selected work": WorkRows — OWNER: numbered outcome rows (no, title+summary, tag, metric = result.bigNumber ?? coverFallback.text); hover devices: cover preview follows cursor (spring lag, speed tilt), clip-path reveal, crossfade between works, other rows dim; reduced motion: no lag/tilt
 3. "My skills and tools stack" — OWNER: SkillDrop (matter-js); skills + softSkills as pills pour from a narrow centre spout into an invisible overflow-hidden box and pile up (hourglass sand); starts when 2/3 of the box passes mid-screen, or page bottom reached with box on screen; reduced motion: static wrap. `homeSkills` now unused (OPEN)
 - experience timeline NOT on home — OWNER. `components/home/Timeline.tsx` unused, kept for reuse (OPEN)

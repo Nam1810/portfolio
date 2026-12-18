@@ -18,17 +18,18 @@ export function Hero({ person }: { person: Person }) {
           <span className="inline-flex items-center gap-2">
             {person.available && (
               <>
-                <span aria-hidden="true" className="relative flex size-2">
+                <span aria-hidden="true" className="relative flex size-2.5">
                   <span data-live-ping className="absolute inline-flex size-full rounded-full bg-live opacity-75 motion-safe:animate-ping" />
-                  <span data-live className="relative inline-flex size-2 rounded-full bg-live" />
+                  <span data-live className="relative inline-flex size-2.5 rounded-full bg-live" />
                 </span>
                 <span className="sr-only">Available for work,</span>
               </>
             )}
             <span>{person.role}</span>
           </span>
-          <span className="inline-flex items-center gap-1">
-            <MapPinIcon data-pin aria-hidden="true" className="size-[1.1em] text-pin" />
+          {/* 14px box draws a ~10px wide pin: same visible width and text gap as the 10px dot */}
+          <span className="inline-flex items-center gap-1.5">
+            <MapPinIcon data-pin aria-hidden="true" className="size-3.5 text-pin" />
             <span>{person.openTo}</span>
           </span>
         </p>
