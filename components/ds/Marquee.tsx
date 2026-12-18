@@ -8,14 +8,21 @@ import { Pill } from './Pill'
 const COPIES = 4
 /** seconds per item: the same speed however long the list is */
 const PACE = 4
-/** blur = px smeared sideways at that speed */
-const SPEEDS = [
-  { x: 1, blur: 0 },
-  { x: 2, blur: 1.5 },
-  { x: 5, blur: 5 },
-  { x: 100, blur: 35 },
-  { x: 100_000, blur: 110 },
-]
+const SPEEDS = [1, 2, 5, 100, 100_000]
+/** px per second at x1 (a pill with its gap is ~180px wide, one passes every PACE seconds) */
+const PX_PER_S = 45
+/** seconds a film camera's shutter is open: 24fps, 180° */
+const SHUTTER = 1 / 48
+/** px; past this it is one solid beam anyway */
+const MAX_SMEAR = 110
+
+/** Sideways blur (gaussian, px) at a speed: the distance covered while the shutter is open. */
+export function smearAt(speed: number): number {
+  // a streak of length L spreads like a gaussian of L / √12
+  const px = (speed * PX_PER_S * SHUTTER) / Math.sqrt(12)
+  return px < 0.5 ? 0 : Math.min(px, MAX_SMEAR)
+}
+
 /** CSS blur goes every way; blurring the strip squeezed this much, then stretching it back, leaves only sideways blur */
 const SQUEEZE = 100
 
@@ -28,14 +35,15 @@ export function Marquee({ items, label, className }: { items: string[]; label: s
   const track = useRef<HTMLDivElement>(null)
   const [step, setStep] = useState(0)
   const speed = SPEEDS[step]
+  const smear = smearAt(speed)
 
-  const name = `x${speed.x.toLocaleString('en-US')}`
+  const name = `x${speed.toLocaleString('en-US')}`
 
   const nextSpeed = () => {
     const next = (step + 1) % SPEEDS.length
     setStep(next)
     // the running animation changes pace where it is; a new duration would make it jump
-    for (const a of track.current?.getAnimations() ?? []) a.updatePlaybackRate(SPEEDS[next].x)
+    for (const a of track.current?.getAnimations() ?? []) a.updatePlaybackRate(SPEEDS[next])
   }
 
   return (
@@ -47,9 +55,9 @@ export function Marquee({ items, label, className }: { items: string[]; label: s
         <div
           data-smear
           className="origin-left blur-(--smear) group-hover/marquee:blur-none motion-safe:transition-[filter] motion-safe:duration-300"
-          style={{ '--smear': `${speed.blur / SQUEEZE}px`, transform: speed.blur ? `scaleX(${SQUEEZE})` : undefined } as CSSProperties}
+          style={{ '--smear': `${smear / SQUEEZE}px`, transform: smear ? `scaleX(${SQUEEZE})` : undefined } as CSSProperties}
         >
-          <div className="origin-left" style={{ transform: speed.blur ? `scaleX(${1 / SQUEEZE})` : undefined }}>
+          <div className="origin-left" style={{ transform: smear ? `scaleX(${1 / SQUEEZE})` : undefined }}>
             <div
               ref={track}
               data-marquee-track

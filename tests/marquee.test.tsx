@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { Marquee } from '@/components/ds'
+import { smearAt } from '@/components/ds/Marquee'
 
 const css = readFileSync('app/globals.css', 'utf8')
 
@@ -77,4 +78,12 @@ test('motion blur: none at x1, stronger at every faster speed, sideways only, of
   expect(smear.className).toMatch(/group-hover\/marquee:blur-none/)
   fireEvent.click(screen.getByRole('button'))
   expect(amount()).toBe(0)
+})
+
+test('blur matches the distance covered while a film shutter (1/48s) is open', () => {
+  expect(smearAt(1)).toBe(0) // under half a pixel: sharp
+  // x5 ≈ 225px/s → 4.7px per exposure → 1.35px of gaussian blur
+  expect(smearAt(5)).toBeCloseTo(1.35, 1)
+  expect(smearAt(100) / smearAt(5)).toBeCloseTo(20)
+  expect(smearAt(100_000)).toBe(110) // capped: already one solid beam
 })
