@@ -16,9 +16,8 @@ export function AboutView({ profile }: { profile: Profile }) {
     <>
       <Grid as="section" className="items-center gap-y-12 pt-12 pb-24 md:pt-20 md:pb-28">
         <div className="md:col-span-7">
-          <p className="text-body font-semibold text-muted-2 md:text-eyebrow">About me</p>
-          <h1 className="mt-4 text-headline-sm font-semibold md:text-headline">Hi, I’m {person.shortName}</h1>
-          <p className="mt-6 max-w-[34rem] text-intro text-muted-2">{person.bio}</p>
+          <h1 className="text-eyebrow font-semibold md:text-subhead">Hi, I’m {person.shortName}</h1>
+          <p className="mt-3 max-w-[34rem] text-body text-muted-2">{person.bio}</p>
         </div>
         <AboutPhoto person={person} className="w-3/4 md:col-span-4 md:col-start-9 md:-ml-[12%] md:w-[112%]" />
       </Grid>

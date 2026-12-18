@@ -9,6 +9,13 @@ describe('AboutView', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/^Hi, I’m Nam$/)
   })
 
+  test('intro: H3-sized greeting, body-text bio, no "About me" label', () => {
+    render(<AboutView profile={profile} />)
+    expect(screen.queryByText('About me')).toBeNull()
+    expect(screen.getByRole('heading', { level: 1 })).toHaveClass('text-eyebrow', 'md:text-subhead')
+    expect(screen.getByText(profile.person.bio)).toHaveClass('text-body')
+  })
+
   test('language flag from the icon library, by country code, hidden from AT', () => {
     const languages = profile.languages.map((l, i) => (i === 0 ? { ...l, flag: 'VN' } : l))
     const { container } = render(<AboutView profile={{ ...profile, languages }} />)
