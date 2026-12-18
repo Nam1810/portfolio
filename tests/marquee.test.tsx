@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs'
-import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { Marquee } from '@/components/ds'
-import { smearAt } from '@/components/ds/Marquee'
+import { GHOST_EVERY, smearAt } from '@/components/ds/Marquee'
 
 const css = readFileSync('app/globals.css', 'utf8')
 
@@ -86,4 +86,46 @@ test('blur matches the distance covered while a film shutter (1/48s) is open', (
   expect(smearAt(5)).toBeCloseTo(1.35, 1)
   expect(smearAt(100) / smearAt(5)).toBeCloseTo(20)
   expect(smearAt(100_000)).toBe(110) // capped: already one solid beam
+})
+
+describe('afterimage', () => {
+  const animate = vi.fn()
+  beforeEach(() => {
+    vi.useFakeTimers()
+    Element.prototype.animate = animate as never
+  })
+  afterEach(() => {
+    vi.useRealTimers()
+    animate.mockReset()
+    delete (Element.prototype as Partial<Element>).animate
+  })
+  const faster = (n: number) => {
+    for (let i = 0; i < n; i++) fireEvent.click(screen.getByRole('button'))
+  }
+
+  test('only at x100,000: a sharp copy flashes up every once in a while', () => {
+    const { container } = render(<Marquee label="Tools" items={['a', 'b']} />)
+    faster(3)
+    expect(container.querySelector('[data-ghost]')).toBeNull()
+    act(() => vi.advanceTimersByTime(GHOST_EVERY[1] * 3))
+    expect(animate).not.toHaveBeenCalled()
+
+    faster(1)
+    const ghost = container.querySelector('[data-ghost]')!
+    expect(ghost).toHaveAttribute('aria-hidden', 'true')
+    expect(ghost).toHaveClass('opacity-0', 'bg-paper', 'group-hover/marquee:invisible')
+    act(() => vi.advanceTimersByTime(GHOST_EVERY[1] * 4))
+    expect(animate.mock.calls.length).toBeGreaterThanOrEqual(4)
+    // comes up at once, then fades to nothing
+    const frames = animate.mock.calls[0][0] as Keyframe[]
+    expect(frames.at(-1)!.opacity).toBe(0)
+  })
+
+  test('never more than one a second (no strobing), and stops at the next speed', () => {
+    render(<Marquee label="Tools" items={['a', 'b']} />)
+    expect(GHOST_EVERY[0]).toBeGreaterThanOrEqual(1000)
+    faster(5)
+    act(() => vi.advanceTimersByTime(GHOST_EVERY[1] * 3))
+    expect(animate).not.toHaveBeenCalled()
+  })
 })

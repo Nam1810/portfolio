@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { cn } from '@/lib/utils'
 import { Pill } from './Pill'
 
@@ -15,6 +15,10 @@ const PX_PER_S = 45
 const SHUTTER = 1 / 48
 /** px; past this it is one solid beam anyway */
 const MAX_SMEAR = 110
+/** at this speed an afterimage flashes up now and then: shortest and longest wait, ms (slow enough never to strobe) */
+const GHOST_SPEED = 100_000
+export const GHOST_EVERY = [1200, 3200]
+const GHOST_MS = 1100
 
 /** Sideways blur (gaussian, px) at a speed: the distance covered while the shutter is open. */
 export function smearAt(speed: number): number {
@@ -26,6 +30,24 @@ export function smearAt(speed: number): number {
 /** CSS blur goes every way; blurring the strip squeezed this much, then stretching it back, leaves only sideways blur */
 const SQUEEZE = 100
 
+function Copies({ items, label }: { items: string[]; label?: string }) {
+  return Array.from({ length: COPIES }, (_, c) => (
+    <ul
+      key={c}
+      aria-label={c === 0 ? label : undefined}
+      aria-hidden={c > 0 || !label || undefined}
+      // trailing padding = the gap, so every copy is equally wide
+      className={cn('flex shrink-0 gap-2.5 pr-2.5 motion-reduce:shrink motion-reduce:flex-wrap', c > 0 && 'motion-reduce:hidden')}
+    >
+      {items.map((s) => (
+        <li key={s} className="shrink-0">
+          <Pill>{s}</Pill>
+        </li>
+      ))}
+    </ul>
+  ))
+}
+
 /**
  * Full-width strip of pills that scrolls sideways forever, fading at both ends. Pauses under the cursor.
  * The x1 button under its right end steps through the speeds.
@@ -36,8 +58,36 @@ export function Marquee({ items, label, className }: { items: string[]; label: s
   const [step, setStep] = useState(0)
   const speed = SPEEDS[step]
   const smear = smearAt(speed)
+  const ghost = useRef<HTMLDivElement>(null)
+  const ghosts = speed === GHOST_SPEED
 
   const name = `x${speed.toLocaleString('en-US')}`
+
+  useEffect(() => {
+    if (!ghosts) return
+    let timer = 0
+    const wait = () => {
+      const [min, max] = GHOST_EVERY
+      timer = window.setTimeout(flash, min + Math.random() * (max - min))
+    }
+    const flash = () => {
+      const el = ghost.current
+      if (!el) return
+      // caught at a random spot of the loop; drifts on a little as it fades
+      const x = -Math.random() * (el.scrollWidth / COPIES)
+      el.animate(
+        [
+          { opacity: 0.9, transform: `translateX(${x}px)` },
+          { opacity: 0.45, offset: 0.3 },
+          { opacity: 0, transform: `translateX(${x - 14}px)` },
+        ],
+        { duration: GHOST_MS, easing: 'ease-out' },
+      )
+      wait()
+    }
+    wait()
+    return () => window.clearTimeout(timer)
+  }, [ghosts])
 
   const nextSpeed = () => {
     const next = (step + 1) % SPEEDS.length
@@ -49,7 +99,7 @@ export function Marquee({ items, label, className }: { items: string[]; label: s
   return (
     <div className={className}>
       <div
-        className="group/marquee overflow-hidden motion-safe:mask-x-from-90% motion-reduce:mx-auto motion-reduce:max-w-[1280px] motion-reduce:px-6 md:motion-reduce:px-14"
+        className="group/marquee relative overflow-hidden motion-safe:mask-x-from-90% motion-reduce:mx-auto motion-reduce:max-w-[1280px] motion-reduce:px-6 md:motion-reduce:px-14"
       >
         {/* motion blur; sharp at x1 and while paused */}
         <div
@@ -64,24 +114,15 @@ export function Marquee({ items, label, className }: { items: string[]; label: s
               className="flex w-max group-hover/marquee:paused motion-safe:animate-[marquee_linear_infinite] motion-reduce:w-auto"
               style={{ animationDuration: `${items.length * PACE}s` }}
             >
-              {Array.from({ length: COPIES }, (_, c) => (
-                <ul
-                  key={c}
-                  aria-label={c === 0 ? label : undefined}
-                  aria-hidden={c > 0 || undefined}
-                  // trailing padding = the gap, so every copy is equally wide
-                  className={cn('flex shrink-0 gap-2.5 pr-2.5 motion-reduce:shrink motion-reduce:flex-wrap', c > 0 && 'motion-reduce:hidden')}
-                >
-                  {items.map((s) => (
-                    <li key={s} className="shrink-0">
-                      <Pill>{s}</Pill>
-                    </li>
-                  ))}
-                </ul>
-              ))}
+              <Copies items={items} label={label} />
             </div>
           </div>
         </div>
+        {ghosts && (
+          <div ref={ghost} data-ghost aria-hidden="true" className="pointer-events-none absolute top-0 left-0 flex w-max bg-paper opacity-0 group-hover/marquee:invisible">
+            <Copies items={items} />
+          </div>
+        )}
       </div>
       <div className="mx-auto mt-2 flex w-full max-w-[1280px] justify-end px-6 md:px-14">
         <button
