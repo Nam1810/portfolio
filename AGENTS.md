@@ -2,7 +2,7 @@
 
 ## Workflow
 - before every push: `git pull --rebase`, then `pnpm check` (lint, types, tests, build) must pass; pre-push hook runs it, never `--no-verify`
-- first session in a clone: `git config core.hooksPath` must print `.githooks`; if not → `pnpm run prepare`
+- pre-push hook turns on with `pnpm install`, `pnpm dev` or `pnpm test`; `git config core.hooksPath` must print `.githooks`
 - push only when your human says so; never force-push or rewrite `main`
 - check fails → fix the code. Never edit, skip or weaken a test, lint rule or hook to pass
 - new behavior → add a test; design/behavior decision changed → update the spec

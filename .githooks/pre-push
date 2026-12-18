@@ -1,3 +1,3 @@
 #!/bin/sh
-# Blocks a push that breaks the rules in AGENTS.md. Enabled by `pnpm install` (package.json "prepare").
+# Blocks a push that breaks the rules in AGENTS.md. Enabled by `pnpm install`, `pnpm dev` or `pnpm test` (package.json "prepare").
 exec pnpm check
