@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { fixture as profile } from './fixtures/profile'
 import { AboutView } from '@/components/about/AboutView'
 
@@ -26,9 +26,10 @@ describe('AboutView', () => {
 
   test('all technical and soft skills shown', () => {
     render(<AboutView profile={profile} />)
-    for (const s of [...profile.skills, ...profile.softSkills]) {
-      expect(screen.getByText(s)).toBeInTheDocument()
-    }
+    // the strip repeats itself to loop, but is read out once
+    const list = screen.getByRole('list', { name: 'Skills and tools' })
+    expect(within(list).getAllByRole('listitem').map((li) => li.textContent)).toEqual([...profile.skills, ...profile.softSkills])
+    expect(screen.queryByText('What I work with')).toBeNull()
   })
 
   test('one labelled meter per language', () => {

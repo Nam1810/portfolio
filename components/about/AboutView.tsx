@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import * as Flags from 'country-flag-icons/react/3x2'
 import type { Profile } from '@/content/types'
-import { Button, Grid, Meter, Pill, Section, Tile } from '@/components/ds'
+import { Button, Grid, Marquee, Meter, Section, Tile } from '@/components/ds'
 import { AboutPhoto } from './AboutPhoto'
 
 function Flag({ code }: { code?: string }) {
@@ -23,15 +23,7 @@ export function AboutView({ profile }: { profile: Profile }) {
         <AboutPhoto person={person} className="w-3/4 md:col-span-4 md:col-start-9 md:-ml-[12%] md:w-[112%]" />
       </Grid>
 
-      <Section label="What I work with">
-        <ul className="flex flex-wrap gap-2.5 md:col-span-12">
-          {[...skills, ...softSkills].map((s) => (
-            <li key={s}>
-              <Pill>{s}</Pill>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      <Marquee label="Skills and tools" items={[...skills, ...softSkills]} className="mb-20 md:mb-28" />
 
       <Section label="Languages">
         <ul className="grid grid-cols-1 gap-10 md:col-span-12 md:grid-cols-3 md:gap-6">

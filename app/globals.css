@@ -228,6 +228,13 @@
   }
 }
 
+/* one of Marquee's 4 copies */
+@keyframes marquee {
+  to {
+    transform: translateX(calc(-100% / 4));
+  }
+}
+
 /* outline drawn behind the fill, so it never eats into the icon */
 @utility paint-order-stroke {
   paint-order: stroke;
