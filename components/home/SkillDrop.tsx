@@ -7,7 +7,7 @@ import { clampToBox, escaped } from '@/lib/drag'
 import { atBottom, passedMid } from '@/lib/scroll'
 
 /** start when this share of the box has passed mid-screen */
-const TRIGGER = 2 / 3
+const TRIGGER = 0.45
 /** ms between pills leaving the spout */
 const STAGGER = 110
 /** spout width as share of box width */
@@ -27,7 +27,7 @@ const reducedMotion = () => window.matchMedia(QUERY).matches
 
 /**
  * Skills as pills that pour from a narrow spout into an invisible box and pile up
- * (hourglass sand), using matter-js. Starts once 2/3 of the box passes mid-screen
+ * (hourglass sand), using matter-js. Starts once the box is about centred on screen
  * (or the page bottom is reached while the box is on screen, since a last section can't pass mid).
  * Pills can then be picked up, swung into the others and thrown.
  * Reduced motion: plain wrap.
