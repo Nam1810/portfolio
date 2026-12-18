@@ -150,5 +150,5 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 - never hand-draw icons: lucide-react (outline UI icons), @heroicons/react solid (filled icons, lucide has none), country-flag-icons (flags)
 
 ## Footer — OWNER
-- every page (layout): `bg-surface` band, h2 "Let’s work together", Email (primary) + LinkedIn (secondary) buttons, caption line `© <build year> <name>` left, `person.credit` far right; no lines
+- every page (layout): `bg-surface` band, h2 "Let’s work together", Email (primary) + LinkedIn (secondary) buttons, caption line `© <build year> <name>` left, `person.credit` far right (maker name underlined → their site in new tab; hover/focus pops a blue chat bubble `credit.bubble`); no lines
 - slide-under (ref: efferd footer-6, effect only): footer sticky bottom behind opaque `main` (z-10), page lifts off it, casting a very faint shadow (`--shadow-lift`); CSS only; static under reduced motion or viewport height < 640px; keyboard focus raises it above `main`

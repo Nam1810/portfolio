@@ -23,11 +23,28 @@ describe('Footer', () => {
 
   test('credit sits at the far right of the copyright line, same style', () => {
     render(<Footer name={p.name} email={p.email} linkedin={p.linkedin} year="2026" credit={p.credit} />)
-    const credit = screen.getByText(p.credit)
+    const credit = screen.getByText(p.credit.text, { exact: false, selector: 'p' })
+    expect(credit).toHaveAttribute('lang', 'vi')
     const line = credit.parentElement!
     expect(line).toContainElement(screen.getByText(`© 2026 ${p.name}`))
     expect(line).toHaveClass('flex', 'justify-between', 'text-caption', 'text-muted')
-    expect(credit).toHaveAttribute('lang', 'vi')
+  })
+
+  test('only the maker name is an underlined link, opening their site in a new tab', () => {
+    render(<Footer name={p.name} email={p.email} linkedin={p.linkedin} year="2026" credit={p.credit} />)
+    const link = screen.getByRole('link', { name: p.credit.name })
+    expect(link).toHaveAttribute('href', p.credit.url)
+    expect(link).toHaveAttribute('target', '_blank')
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+    expect(link).toHaveClass('underline')
+  })
+
+  test('chat bubble: hidden until the name is hovered or focused, read as its description', () => {
+    render(<Footer name={p.name} email={p.email} linkedin={p.linkedin} year="2026" credit={p.credit} />)
+    const bubble = screen.getByRole('tooltip', { hidden: true })
+    expect(bubble).toHaveTextContent(p.credit.bubble)
+    expect(bubble).toHaveClass('invisible', 'peer-hover:visible', 'peer-focus-visible:visible', 'pointer-events-none')
+    expect(screen.getByRole('link', { name: p.credit.name })).toHaveAccessibleDescription(p.credit.bubble)
   })
 
   test('gray band, no lines', () => {

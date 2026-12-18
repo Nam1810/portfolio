@@ -7,7 +7,12 @@ export const fixture: Profile = {
     name: 'Nguyen Phuong Nam',
     shortName: 'Nam',
     brand: 'Lz Nam',
-    credit: 'đc làm bởi Lz Sơn',
+    credit: {
+      text: 'đc làm bởi',
+      name: 'Lz Sơn',
+      url: 'https://www.nlanhson.com/',
+      bubble: 'Shoutout cho Lz Sơn',
+    },
     role: 'Technical Support Engineer',
     location: 'Da Nang, Viet Nam',
     available: true,
