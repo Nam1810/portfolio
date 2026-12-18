@@ -46,9 +46,17 @@ describe('AboutView', () => {
     expect(screen.getByText('Professional working (C1/C2)')).toBeInTheDocument()
   })
 
-  test('education tiles', () => {
+  test('education: one vertical timeline, each stop with its date, title and subtitle', () => {
     render(<AboutView profile={profile} />)
-    for (const e of profile.education) expect(screen.getByText(e.title)).toBeInTheDocument()
+    const list = screen.getByRole('list', { name: 'Education' })
+    expect(list.tagName).toBe('OL')
+    expect(list).toHaveClass('flex-col')
+    expect(list.className).not.toMatch(/grid-cols/)
+    const stops = within(list).getAllByRole('listitem')
+    expect(stops).toHaveLength(profile.education.length)
+    profile.education.forEach((e, i) => {
+      for (const text of [e.dates, e.title, e.subtitle]) expect(within(stops[i]).getByText(text)).toBeInTheDocument()
+    })
   })
 
   test('Download CV is a disabled button while cvUrl is null', () => {

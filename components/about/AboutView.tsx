@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import * as Flags from 'country-flag-icons/react/3x2'
 import type { Profile } from '@/content/types'
-import { Button, Grid, Marquee, Meter, Section, Tile } from '@/components/ds'
+import { Button, Grid, Marquee, Meter, Section } from '@/components/ds'
 import type { PhotoFit } from '@/lib/photo'
 import { AboutPhoto } from './AboutPhoto'
 
@@ -43,21 +43,23 @@ export function AboutView({ profile, photoFit }: { profile: Profile; photoFit?: 
       </Section>
 
       <Section label="Education">
-        <ul className="grid grid-cols-1 gap-4 md:col-span-12 md:grid-cols-3 md:gap-6">
+        {/* a timeline without a line: dates and logos each keep their own column */}
+        <ol aria-label="Education" className="flex flex-col gap-10 md:col-span-12 md:gap-12">
           {education.map((e) => (
-            <li key={e.title}>
-              <Tile className="flex flex-col gap-6">
+            <li key={e.title} className="grid grid-cols-[3rem_1fr] items-center gap-x-5 md:grid-cols-12 md:gap-x-6">
+              <p className="col-start-2 text-body-sm text-muted tabular-nums md:col-span-3 md:col-start-1 md:text-body">{e.dates}</p>
+              <div className="col-start-1 row-span-2 row-start-1 size-12 md:col-start-4 md:row-span-1">
                 {e.logo && (
-                  <Image data-edu-logo src={e.logo} alt="" width={40} height={40} className="size-10 rounded-xl bg-paper object-contain p-1" />
+                  <Image data-edu-logo src={e.logo} alt="" width={48} height={48} className="size-12 rounded-xl bg-paper object-contain p-1.5 shadow-card" />
                 )}
+              </div>
+              <div className="col-start-2 md:col-span-8 md:col-start-5 md:row-start-1">
                 <p className="text-body font-semibold">{e.title}</p>
-                <p className="text-body-sm text-muted">
-                  {e.subtitle} · {e.dates}
-                </p>
-              </Tile>
+                <p className="mt-0.5 text-body-sm text-muted">{e.subtitle}</p>
+              </div>
             </li>
           ))}
-        </ul>
+        </ol>
       </Section>
 
       <Section>
