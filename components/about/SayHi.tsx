@@ -5,7 +5,7 @@ import { CursorBubble } from '@/components/ds'
 function Flag({ code }: { code?: string }) {
   const Icon = code ? Flags[code as keyof typeof Flags] : undefined
   if (!Icon) return null
-  return <Icon data-flag aria-hidden="true" className="h-3.5 w-auto rounded-[2px]" />
+  return <Icon data-flag aria-hidden="true" className="h-3.5 w-auto rounded-[2px] shadow-sm" />
 }
 
 /** One big greeting per language; hover (or tap) and it answers. The others step back meanwhile. */
@@ -19,7 +19,7 @@ export function SayHi({ languages }: { languages: Language[] }) {
               type="button"
               lang={hello.lang}
               aria-describedby={`hi-${hello.lang}`}
-              className="text-headline-sm font-semibold whitespace-nowrap transition-colors duration-300 pointer-fine:not-hover:group-has-[button:hover]/hi:text-fill-2 lg:text-headline"
+              className="text-subhead font-semibold whitespace-nowrap transition-colors duration-300 pointer-fine:not-hover:group-has-[button:hover]/hi:text-fill-2"
             >
               {hello.text}
             </button>
