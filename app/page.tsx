@@ -1,13 +1,15 @@
 import { profile } from '@/content/profile'
+import { measurePhoto } from '@/lib/measure-photo'
 import { Button, Section } from '@/components/ds'
 import { Hero } from '@/components/home/Hero'
 import { SkillDrop } from '@/components/home/SkillDrop'
 import { WorkRows } from '@/components/works/WorkRows'
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { portrait } = profile.person
   return (
     <>
-      <Hero person={profile.person} />
+      <Hero person={profile.person} photoFit={portrait ? await measurePhoto(portrait) : undefined} />
       <Section
         label="Selected work"
         action={

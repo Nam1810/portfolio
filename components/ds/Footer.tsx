@@ -42,14 +42,14 @@ export function Footer({ name, email, linkedin, year, credit }: FooterProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-describedby="credit-bubble"
-                className="peer rounded-sm underline underline-offset-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-blue focus-visible:outline-none motion-safe:transition-colors"
+                className="peer relative rounded-sm pointer-coarse:after:absolute pointer-coarse:after:-inset-3 underline underline-offset-2 hover:text-ink active:text-ink focus-visible:ring-2 focus-visible:ring-blue focus-visible:outline-none motion-safe:transition-colors"
               >
                 {credit.name}
               </a>
               <ChatBubble
                 id="credit-bubble"
                 role="tooltip"
-                className="right-0 bottom-full mb-3 peer-hover:visible peer-hover:scale-100 peer-hover:opacity-100 peer-focus-visible:visible peer-focus-visible:scale-100 peer-focus-visible:opacity-100"
+                className="right-0 bottom-full mb-3 [@media(hover:none)]:visible [@media(hover:none)]:scale-100 [@media(hover:none)]:opacity-100 peer-hover:visible peer-hover:scale-100 peer-hover:opacity-100 peer-focus-visible:visible peer-focus-visible:scale-100 peer-focus-visible:opacity-100"
               >
                 {credit.bubble}
               </ChatBubble>

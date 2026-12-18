@@ -72,6 +72,13 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 4. story, 3 steps: Problem → What I did → Result; each = label + one bold sentence (4 cols) + image (7 cols); Result may show big number on dark tile instead of image
 5. "Next work →" link; wraps last → first
 
+### Device sizes — DECIDED (OWNER)
+- checked widths 320–2560 + phone landscape; no sideways scroll; tap areas ≥ 24px
+- `max-w-page` 80rem; base font 112.5% ≥1920px, 125% ≥2400px → whole site scales; use rem, not px, for heights
+- hero name: 40px <360, 48px, 56px ≥lg, 80px ≥xl (2 lines everywhere); Works titles cut only ≥lg
+- phones: photo's empty left side pulled out (`--photo-left` from `measurePhoto`) so the person lines up with the text
+- no hover on touch: every hover effect needs a touch version. Bubbles = tap + one self-shown hint on scroll (`CursorBubble` `hint`: photo, first greeting); footer bubble always visible; buttons/menu/rows react while pressed; Works board still
+
 ### About
 1. "Hi, I'm Nam" (h1 tag, H3 size: subhead; no "About me" label) + bio in body text (= CV "Objective" paragraph, OWNER) + portrait (OWNER: 4 cols + 12% wider to the left; bottom corners rounded on the visible area like home; both sides = same white card (size, corners, `--shadow-card`), measured at build by `lib/measure-photo.ts` so it never resizes on load; `Tilt` = 3D lean toward cursor only over the visible photo, eases in across an 80px zone around it, max 12°, look from meshlabs-ai.vercel.app/about; `.photo-glare` = glare on cursor side + diagonal reflection sweep, masked to the photo outline, dimmer when level, gone when the cursor leaves; still on touch / reduced motion; click = coin-like spin on the spot (`lib/spin.ts`: damped springs: fast flick slowed by friction over 2.5 sideways spins, ~8° overshoot, settle; ~1.1x pop toward viewer; no lift) to white card with `portraitBack` image, click again = back; reduced motion: turns at once; mouse over photo: cursor becomes a 16px blue circle, 0.6s later `portraitBubble` pops out of it as the footer's `ChatBubble` (back side: `portraitBack.bubble`, swapped ~0.8s into the spin), phosphor `HandPointingIcon` fill + 1px black outline after the text, tilted -15°, above-right by default, slides left / below when the window or nav would cut it off (`lib/bubble.ts`))
 2. OWNER: all skill pills in one full-width strip scrolling sideways forever (`Marquee`), no heading, ends fade, pauses on hover; light gray `x1` button under its right end cycles speed x1/x2/x5/x100/x100,000, sideways motion blur = distance covered in a 1/48s shutter, `smearAt` (none at x1 or while paused); reduced motion: wrapped list

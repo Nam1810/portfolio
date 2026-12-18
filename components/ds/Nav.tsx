@@ -18,7 +18,7 @@ export function Nav({ shortName }: { shortName: string }) {
   return (
     // Translucent material (apple-design §12): sticky, content scrolls under, no divider line.
     <header className="nav-material sticky top-0 z-50">
-      <div className="mx-auto flex h-13 w-full max-w-[1280px] items-center justify-between px-6 md:px-14">
+      <div className="mx-auto flex h-13 w-full max-w-page items-center justify-between px-6 md:px-14">
         <Link
           href="/"
           aria-current={pathname === '/' ? 'page' : undefined}
@@ -27,7 +27,7 @@ export function Nav({ shortName }: { shortName: string }) {
           {shortName}
         </Link>
         <nav aria-label="Main">
-          <ul className="flex gap-6 text-caption">
+          <ul className="-mr-3 flex text-body-sm md:text-caption">
             {LINKS.map(({ href, label }) => {
               const active = isActive(pathname, href)
               return (
@@ -36,8 +36,8 @@ export function Nav({ shortName }: { shortName: string }) {
                     href={href}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'rounded-md focus-visible:ring-2 focus-visible:ring-blue focus-visible:outline-none motion-safe:transition-colors',
-                      active ? 'text-ink' : 'text-muted hover:text-ink',
+                      'block rounded-md px-3 py-3 focus-visible:ring-2 focus-visible:ring-blue focus-visible:outline-none motion-safe:transition-colors',
+                      active ? 'text-ink' : 'text-muted hover:text-ink active:text-ink',
                     )}
                   >
                     {label}

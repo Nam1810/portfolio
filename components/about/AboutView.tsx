@@ -32,7 +32,7 @@ export function AboutView({ profile, photoFit }: { profile: Profile; photoFit?: 
           <h1 className="text-eyebrow font-semibold md:text-subhead">Hi, I’m {person.shortName}</h1>
           <p className="mt-3 max-w-[34rem] text-body text-muted-2">{person.bio}</p>
         </div>
-        <AboutPhoto person={person} fit={photoFit} className="w-3/4 md:col-span-4 md:col-start-9 md:-ml-[12%] md:w-[112%]" />
+        <AboutPhoto person={person} fit={photoFit} className="ml-[calc(var(--photo-left)*-3/4)] w-3/4 md:col-span-4 md:col-start-9 md:-ml-[12%] md:w-[112%]" />
       </Grid>
 
       <Marquee label="Skills and tools" items={[...skills, ...softSkills]} className="mb-20 md:mb-28" />

@@ -18,9 +18,9 @@ interface ButtonProps {
 const base =
   'h-auto rounded-full border-0 px-[22px] py-3 text-body font-normal focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 motion-safe:transition-[color,background-color,transform] motion-safe:duration-100 motion-safe:ease-out motion-safe:active:scale-[0.97]'
 const variants = {
-  primary: 'bg-blue text-paper hover:bg-blue-hover',
-  secondary: 'bg-fill text-ink hover:bg-fill-2',
-  text: 'group/text gap-1 bg-transparent px-0 py-1 text-body-sm text-muted-2 hover:bg-transparent hover:text-ink',
+  primary: 'bg-blue text-paper hover:bg-blue-hover active:bg-blue-hover',
+  secondary: 'bg-fill text-ink hover:bg-fill-2 active:bg-fill-2',
+  text: 'group/text gap-1 bg-transparent px-0 py-1 text-body-sm text-muted-2 hover:bg-transparent hover:text-ink active:text-ink',
 }
 export function Button({ href, variant = 'primary', label, className, children }: ButtonProps) {
   const classes = cn(base, variants[variant], className)
@@ -58,7 +58,7 @@ export function Button({ href, variant = 'primary', label, className, children }
           <ArrowUpRight
             aria-hidden="true"
             strokeWidth={1.75}
-            className="size-4 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-safe:group-hover/out:rotate-45"
+            className="size-4 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-safe:group-hover/out:rotate-45 motion-safe:group-active/out:rotate-45"
           />
         ) : null}
       </a>

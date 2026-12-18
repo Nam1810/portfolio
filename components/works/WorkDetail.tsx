@@ -50,7 +50,7 @@ export function WorkDetail({ work, next }: { work: Work; next: Work | null }) {
       </Grid>
 
       <Grid className="pb-20 md:pb-28">
-        <Cover image={work.cover} alt={`${work.title} cover`} fallback={work.coverFallback} className="h-64 md:col-span-12 md:h-[420px]" />
+        <Cover image={work.cover} alt={`${work.title} cover`} fallback={work.coverFallback} className="h-64 md:col-span-12 md:h-[26.25rem]" />
       </Grid>
 
       <Section>

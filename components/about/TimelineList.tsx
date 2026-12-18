@@ -16,7 +16,7 @@ export interface TimelineStop {
   details?: string[]
 }
 
-const COLUMNS = 'grid grid-cols-[3rem_1fr] gap-x-5 pl-8 md:grid-cols-12 md:gap-x-6 md:pl-10'
+const COLUMNS = 'grid grid-cols-[3rem_1fr] gap-x-5 pl-8 md:grid-cols-[minmax(0,3fr)_3rem_minmax(0,8fr)] md:gap-x-6 md:pl-10'
 const LINE = 'absolute left-1 w-0.5 bg-fill'
 
 function Stop({ stop, first, last }: { stop: TimelineStop; first: boolean; last: boolean }) {
@@ -34,14 +34,14 @@ function Stop({ stop, first, last }: { stop: TimelineStop; first: boolean; last:
           {!last && <span data-line="down" className={cn(LINE, 'top-1/2 bottom-0')} />}
           <span data-dot className={cn('absolute top-1/2 left-0 size-2.5 -translate-y-1/2 rounded-full', current ? 'bg-live' : 'bg-muted')} />
         </span>
-        <div className="col-start-2 text-body-sm text-muted tabular-nums md:col-span-3 md:col-start-1 md:text-body">
+        <div className="col-start-2 text-body-sm text-muted tabular-nums md:col-start-1 md:text-body">
           {current && <span className="sr-only">Current role</span>}
           <p>{dates}</p>
         </div>
-        <div className="col-start-1 row-span-2 row-start-1 size-12 md:col-start-4 md:row-span-1">
+        <div className="col-start-1 row-span-2 row-start-1 size-12 md:col-start-2 md:row-span-1">
           {logo && <Image data-logo src={logo} alt="" width={48} height={48} className="size-12 rounded-xl bg-paper object-contain p-1.5 shadow-card" />}
         </div>
-        <div className="col-start-2 flex items-center justify-between gap-4 md:col-span-8 md:col-start-5 md:row-start-1">
+        <div className="col-start-2 flex items-center justify-between gap-4 md:col-start-3 md:row-start-1">
           <div>
             <p className="text-body font-semibold">{title}</p>
             <p className="mt-0.5 text-body-sm text-muted">{subtitle}</p>
@@ -76,7 +76,7 @@ function Stop({ stop, first, last }: { stop: TimelineStop; first: boolean; last:
           >
             <div className="min-h-0 overflow-hidden">
               <div className={COLUMNS}>
-                <ul className="col-start-2 flex max-w-[36rem] flex-col gap-3 pt-5 text-body text-muted-2 md:col-span-7 md:col-start-5">
+                <ul className="col-start-2 flex max-w-[36rem] flex-col gap-3 pt-5 text-body text-muted-2 md:col-start-3">
                   {details.map((d) => (
                     <li key={d}>{d}</li>
                   ))}

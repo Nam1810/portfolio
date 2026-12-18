@@ -49,7 +49,7 @@ export function Marquee({ items, label, className }: { items: string[]; label: s
   return (
     <div className={className}>
       <div
-        className="group/marquee overflow-hidden motion-safe:mask-x-from-90% motion-reduce:mx-auto motion-reduce:max-w-[1280px] motion-reduce:px-6 md:motion-reduce:px-14"
+        className="group/marquee overflow-hidden motion-safe:mask-x-from-90% motion-reduce:mx-auto motion-reduce:max-w-page motion-reduce:px-6 md:motion-reduce:px-14"
       >
         {/* motion blur; sharp at x1 and while paused */}
         <div
@@ -83,7 +83,7 @@ export function Marquee({ items, label, className }: { items: string[]; label: s
           </div>
         </div>
       </div>
-      <div className="mx-auto mt-2 flex w-full max-w-[1280px] justify-end px-6 md:px-14">
+      <div className="mx-auto mt-2 flex w-full max-w-page justify-end px-6 md:px-14">
         <button
           type="button"
           aria-label={`Scroll speed ${name}`}

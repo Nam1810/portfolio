@@ -63,8 +63,8 @@ describe('Selected work header', () => {
     window.matchMedia = ((q: string) => ({ matches: true, media: q, addEventListener() {}, removeEventListener() {} })) as never
   })
 
-  test('"View all" button on the heading line goes to Works', () => {
-    render(<HomePage />)
+  test('"View all" button on the heading line goes to Works', async () => {
+    render(await HomePage())
     const link = screen.getByRole('link', { name: 'View all works' })
     expect(link).toHaveAttribute('href', '/works')
     expect(link).toHaveTextContent('View all')

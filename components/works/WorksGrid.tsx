@@ -32,7 +32,7 @@ function Card({ work, moved }: { work: Work; moved?: string }) {
           moved && 'motion-safe:animate-in motion-safe:fade-in motion-safe:fill-mode-both motion-safe:delay-400 motion-safe:duration-300',
         )}
       >
-        <h2 className="text-eyebrow font-semibold md:truncate">{work.title}</h2>
+        <h2 className="text-eyebrow font-semibold lg:truncate">{work.title}</h2>
         <span className="shrink-0 text-body-sm text-muted">{work.tag}</span>
       </div>
     </Link>
@@ -65,7 +65,7 @@ function Board({ works }: { works: Work[] }) {
   }
 
   return (
-    <ul onPointerMove={onPointerMove} className="relative flex flex-col gap-y-14 md:block md:h-[760px]">
+    <ul onPointerMove={onPointerMove} className="relative flex flex-col gap-y-14 md:block md:h-[47.5rem]">
       {works.map((work, i) => {
         const tiles = layout[i]
         const w = tiles.some((t) => tiles.includes(t ^ 1)) ? 2 : 1
@@ -107,7 +107,7 @@ export function WorksGrid({ works }: { works: Work[] }) {
         b.length === PER_BOARD ? (
           <Board key={b[0].slug} works={b} />
         ) : (
-          <ul key={b[0].slug} className="grid grid-cols-1 gap-x-6 gap-y-14 md:auto-rows-[360px] md:grid-cols-2">
+          <ul key={b[0].slug} className="grid grid-cols-1 gap-x-6 gap-y-14 md:auto-rows-[22.5rem] md:grid-cols-2">
             {b.map((work) => (
               <li key={work.slug}>
                 <Card work={work} />

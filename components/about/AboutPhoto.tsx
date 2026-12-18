@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import type { Person } from '@/content/types'
 import { CursorBubble, Portrait, Tilt } from '@/components/ds'
 import type { PhotoFit } from '@/lib/photo'
@@ -20,10 +20,13 @@ export function AboutPhoto({ person, fit, className }: { person: Person; fit?: P
       />
     </Tilt>
   )
-  if (!person.portraitBubble) return <div className={className}>{photo}</div>
   return (
-    <CursorBubble text={(backShown && person.portraitBack?.bubble) || person.portraitBubble} className={className}>
-      {photo}
-    </CursorBubble>
+    <div className={className} style={{ '--photo-left': fit?.card?.left ?? '0%' } as CSSProperties}>
+      {person.portraitBubble ? (
+        <CursorBubble text={(backShown && person.portraitBack?.bubble) || person.portraitBubble} tap hint>{photo}</CursorBubble>
+      ) : (
+        photo
+      )}
+    </div>
   )
 }

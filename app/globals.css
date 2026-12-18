@@ -41,6 +41,7 @@
   --radius-media: 24px;
 
   /* Apple type scale (apple.com): size / line-height / tracking travel together. Weights: 400 + 600 only. */
+  --container-page: 80rem; /* 1280px  page width */
   --text-hero: 5rem; /* 80px  page hero (home name) */
   --text-hero--line-height: 1.05;
   --text-hero--letter-spacing: -0.015em;
@@ -126,6 +127,13 @@
   html {
     @apply font-sans antialiased;
     font-optical-sizing: auto;
+  }
+  /* big monitors: everything is in rem, so the whole site grows together */
+  @media (min-width: 1920px) {
+    html { font-size: 112.5%; }
+  }
+  @media (min-width: 2400px) {
+    html { font-size: 125%; }
   }
 }
 

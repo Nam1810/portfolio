@@ -81,7 +81,7 @@ export function WorkRows({ works }: { works: Work[] }) {
                 setSlide(i)
               }}
               onFocus={() => setActive(null)}
-              className="group flex items-baseline justify-between gap-x-6 rounded-tile py-8 motion-safe:transition-opacity motion-safe:duration-300 group-hover/list:not-hover:opacity-30 focus-visible:ring-2 focus-visible:ring-blue focus-visible:outline-none md:py-10"
+              className="group flex items-baseline justify-between gap-x-6 rounded-tile py-8 motion-safe:transition-opacity motion-safe:duration-300 group-hover/list:not-hover:opacity-30 [@media(hover:none)]:active:opacity-50 focus-visible:ring-2 focus-visible:ring-blue focus-visible:outline-none md:py-10"
             >
               <div className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:translate-x-3">
                 <p className="text-eyebrow font-semibold md:text-subhead">{w.title}</p>
