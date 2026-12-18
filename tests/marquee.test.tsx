@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
-import { expect, test } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { afterEach, expect, test, vi } from 'vitest'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { Marquee } from '@/components/ds'
 
 const css = readFileSync('app/globals.css', 'utf8')
@@ -28,4 +28,27 @@ test('only moves when motion is allowed, pauses under the cursor; reduced motion
   const [first, ...rest] = container.querySelectorAll('ul')
   expect(first).toHaveClass('motion-reduce:flex-wrap')
   for (const l of rest) expect(l).toHaveClass('motion-reduce:hidden')
+})
+
+afterEach(() => {
+  delete (Element.prototype as Partial<Element>).getAnimations
+})
+
+test('speed button: says x1, each click goes x2, x3, then x1 again, without restarting the strip', () => {
+  const updatePlaybackRate = vi.fn()
+  Element.prototype.getAnimations = (() => [{ updatePlaybackRate }]) as never
+  render(<Marquee label="Tools" items={['a', 'b']} />)
+  const btn = screen.getByRole('button', { name: 'Scroll speed x1' })
+  expect(btn).toHaveTextContent('x1')
+  const seen = [1, 2, 3].map(() => {
+    fireEvent.click(btn)
+    return btn.textContent
+  })
+  expect(seen).toEqual(['x2', 'x3', 'x1'])
+  expect(updatePlaybackRate.mock.calls.flat()).toEqual([2, 3, 1])
+})
+
+test('speed button: very light gray, darker on hover, gone when nothing moves', () => {
+  render(<Marquee label="Tools" items={['a', 'b']} />)
+  expect(screen.getByRole('button')).toHaveClass('text-fill-2', 'hover:text-muted-2', 'motion-reduce:hidden')
 })

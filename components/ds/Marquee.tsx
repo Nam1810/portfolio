@@ -1,3 +1,6 @@
+'use client'
+
+import { useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { Pill } from './Pill'
 
@@ -5,39 +8,61 @@ import { Pill } from './Pill'
 const COPIES = 4
 /** seconds per item: the same speed however long the list is */
 const PACE = 4
+const SPEEDS = [1, 2, 3]
 
 /**
  * Full-width strip of pills that scrolls sideways forever, fading at both ends. Pauses under the cursor.
+ * The x1 button under its right end steps through the speeds.
  * Reduced motion: plain wrapped list.
  */
 export function Marquee({ items, label, className }: { items: string[]; label: string; className?: string }) {
+  const track = useRef<HTMLDivElement>(null)
+  const [speed, setSpeed] = useState(SPEEDS[0])
+
+  const nextSpeed = () => {
+    const next = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]
+    setSpeed(next)
+    // the running animation changes pace where it is; a new duration would make it jump
+    for (const a of track.current?.getAnimations() ?? []) a.updatePlaybackRate(next)
+  }
+
   return (
-    <div
-      className={cn(
-        'group/marquee overflow-hidden motion-safe:mask-x-from-90% motion-reduce:mx-auto motion-reduce:max-w-[1280px] motion-reduce:px-6 md:motion-reduce:px-14',
-        className,
-      )}
-    >
+    <div className={className}>
       <div
-        data-marquee-track
-        className="flex w-max group-hover/marquee:paused motion-safe:animate-[marquee_linear_infinite] motion-reduce:w-auto"
-        style={{ animationDuration: `${items.length * PACE}s` }}
+        className="group/marquee overflow-hidden motion-safe:mask-x-from-90% motion-reduce:mx-auto motion-reduce:max-w-[1280px] motion-reduce:px-6 md:motion-reduce:px-14"
       >
-        {Array.from({ length: COPIES }, (_, c) => (
-          <ul
-            key={c}
-            aria-label={c === 0 ? label : undefined}
-            aria-hidden={c > 0 || undefined}
-            // trailing padding = the gap, so every copy is equally wide
-            className={cn('flex shrink-0 gap-2.5 pr-2.5 motion-reduce:shrink motion-reduce:flex-wrap', c > 0 && 'motion-reduce:hidden')}
-          >
-            {items.map((s) => (
-              <li key={s} className="shrink-0">
-                <Pill>{s}</Pill>
-              </li>
-            ))}
-          </ul>
-        ))}
+        <div
+          ref={track}
+          data-marquee-track
+          className="flex w-max group-hover/marquee:paused motion-safe:animate-[marquee_linear_infinite] motion-reduce:w-auto"
+          style={{ animationDuration: `${items.length * PACE}s` }}
+        >
+          {Array.from({ length: COPIES }, (_, c) => (
+            <ul
+              key={c}
+              aria-label={c === 0 ? label : undefined}
+              aria-hidden={c > 0 || undefined}
+              // trailing padding = the gap, so every copy is equally wide
+              className={cn('flex shrink-0 gap-2.5 pr-2.5 motion-reduce:shrink motion-reduce:flex-wrap', c > 0 && 'motion-reduce:hidden')}
+            >
+              {items.map((s) => (
+                <li key={s} className="shrink-0">
+                  <Pill>{s}</Pill>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+      <div className="mx-auto mt-2 flex w-full max-w-[1280px] justify-end px-6 md:px-14">
+        <button
+          type="button"
+          aria-label={`Scroll speed x${speed}`}
+          onClick={nextSpeed}
+          className="-mr-2 cursor-pointer rounded-md px-2 py-1 text-body-sm text-fill-2 tabular-nums motion-safe:transition-colors motion-reduce:hidden hover:text-muted-2 focus-visible:ring-2 focus-visible:ring-blue focus-visible:outline-none"
+        >
+          x{speed}
+        </button>
       </div>
     </div>
   )
