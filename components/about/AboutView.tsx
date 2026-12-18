@@ -17,7 +17,7 @@ function TimelineMark({ first, last }: { first: boolean; last: boolean }) {
     <span aria-hidden="true" className="absolute inset-y-0 left-0 w-2.5">
       {!first && <span data-line="up" className="absolute top-0 bottom-1/2 left-1 w-0.5 bg-fill" />}
       {!last && <span data-line="down" className="absolute top-1/2 -bottom-10 left-1 w-0.5 bg-fill md:-bottom-12" />}
-      <span data-dot className="absolute top-1/2 left-0 size-2.5 -translate-y-1/2 rounded-full bg-ink" />
+      <span data-dot className="absolute top-1/2 left-0 size-2.5 -translate-y-1/2 rounded-full bg-fill-2" />
     </span>
   )
 }
