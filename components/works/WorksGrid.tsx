@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useState, type CSSProperties, type PointerEvent } from 'react'
 import type { Work } from '@/content/types'
 import { Cover } from '@/components/ds'
+import { cn } from '@/lib/utils'
 import { grow, randomAxis, START, tileAt } from '@/lib/tiles'
 
 const PER_BOARD = 3
@@ -11,7 +12,8 @@ const PER_BOARD = 3
 const GAP_X = 24
 const GAP_Y = 40
 
-function Card({ work }: { work: Work }) {
+/** moved: new value each time the card changes place → title hides during the move, then fades in */
+function Card({ work, moved }: { work: Work; moved?: string }) {
   return (
     <Link
       href={`/works/${work.slug}`}
@@ -23,7 +25,13 @@ function Card({ work }: { work: Work }) {
         fallback={work.coverFallback}
         className="h-56 md:h-auto md:min-h-0 md:flex-1"
       />
-      <div className="mt-4 flex items-baseline justify-between gap-4">
+      <div
+        key={moved}
+        className={cn(
+          'mt-4 flex items-baseline justify-between gap-4',
+          moved && 'motion-safe:animate-in motion-safe:fade-in motion-safe:fill-mode-both motion-safe:delay-400 motion-safe:duration-300',
+        )}
+      >
         <h2 className="text-eyebrow font-semibold md:truncate">{work.title}</h2>
         <span className="shrink-0 text-body-sm text-muted">{work.tag}</span>
       </div>
@@ -78,9 +86,9 @@ function Board({ works }: { works: Work[] }) {
             onFocus={(e) => {
               if (e.target.matches(':focus-visible')) expand(i)
             }}
-            className="rounded-t-tile bg-paper md:absolute md:top-(--y) md:left-(--x) md:h-(--h) md:w-(--w) motion-safe:transition-[left,top,width,height] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.2,0.8,0.2,1)]"
+            className="md:absolute md:top-(--y) md:left-(--x) md:h-(--h) md:w-(--w) motion-safe:transition-[left,top,width,height] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.2,0.8,0.2,1)]"
           >
-            <Card work={work} />
+            <Card work={work} moved={tiles === START[i] ? undefined : tiles.join()} />
           </li>
         )
       })}

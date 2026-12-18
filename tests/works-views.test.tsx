@@ -45,10 +45,20 @@ describe('WorksGrid', () => {
       expect(size()).toEqual(['1x1', '1x1', '1x2'])
     })
 
-    test('cards are solid, so nothing shows through while they pass over each other', () => {
+    test('no background behind cards and no see-through hover', () => {
       const { container } = render(<WorksGrid works={works} />)
-      for (const li of screen.getAllByRole('listitem')) expect(li).toHaveClass('bg-paper')
+      for (const li of screen.getAllByRole('listitem')) expect(li.className).not.toMatch(/\bbg-/)
       expect(container.innerHTML).not.toMatch(/hover:opacity/)
+    })
+
+    test('a card that moves fades its title back in; one that stays keeps it', () => {
+      motion(false)
+      vi.spyOn(Math, 'random').mockReturnValue(0.9)
+      render(<WorksGrid works={works} />)
+      const fading = () => screen.getAllByRole('heading').map((h) => /fade-in/.test(h.parentElement!.className))
+      expect(fading()).toEqual([false, false, false])
+      hover(10, 90)
+      expect(fading()).toEqual([true, true, false])
     })
 
     test('touch and reduced motion leave the board still', () => {

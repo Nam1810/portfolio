@@ -9,6 +9,7 @@ const BESIDE = { x: 1, y: 2 } as const
 /**
  * Card i grows from its one tile to two, sideways ('x') or up/down ('y'). It keeps the tile it was on, so a
  * cursor on it stays on it. The old big card shrinks; the other small one moves by at most one tile.
+ * A card that stays put keeps the same array, so callers can tell who moved.
  */
 export function grow(layout: Layout, i: number, axis: 'x' | 'y'): Layout {
   if (layout[i].length !== 1) return layout
@@ -20,7 +21,7 @@ export function grow(layout: Layout, i: number, axis: 'x' | 'y'): Layout {
   // stay put if possible, else step to the free tile next to it (tiles differing by 3 are diagonal)
   const to = free.includes(at) ? at : free.find((t) => (t ^ at) !== 3)!
   const rest = free.filter((t) => t !== to)
-  return layout.map((_, k) => (k === i ? taken : k === small ? [to] : rest))
+  return layout.map((_, k) => (k === i ? taken : k === small ? (to === at ? layout[k] : [to]) : rest))
 }
 
 export function tileAt(x: number, y: number, w: number, h: number): number {

@@ -61,7 +61,7 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 
 ### Works index
 - eyebrow + heading "Works"
-- OWNER: 3 cards on a 2×2 board, one always 2 tiles big (start: 1st across the top); mouse hover / keyboard focus grows a card over a neighbour tile, horizontal or vertical at random, others refill (`lib/tiles.ts`); grown card stays big on leave; touch + reduced motion: still; mobile 1-up; every further 3 works = own board, leftovers 2-up
+- OWNER: 3 cards on a 2×2 board, one always 2 tiles big (start: 1st across the top); mouse hover / keyboard focus grows a card over a neighbour tile, horizontal or vertical at random, others refill (`lib/tiles.ts`); grown card stays big on leave; no background behind cards — moving cards hide their title, fade it in on landing; touch + reduced motion: still; mobile 1-up; every further 3 works = own board, leftovers 2-up
 - card = cover + title + 1 tag pill; no description; whole card links
 - cover fallback (no image): flat color (≤6% tone shift) + semibold short text (`−20%`, `GTM`, `RCA`)
 
