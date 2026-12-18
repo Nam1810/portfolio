@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { AboutView } from '@/components/about/AboutView'
-import { Tilt } from '@/components/ds'
+import { Portrait, Tilt } from '@/components/ds'
 import { opaqueBounds } from '@/lib/dither'
 import { roundedPhotoClip } from '@/lib/photo'
 import { fixture as profile } from './fixtures/profile'
@@ -66,6 +66,36 @@ describe('Tilt', () => {
     motion(true)
     move(400, 400)
     expect(el.style.transform).toBe('')
+  })
+})
+
+describe('glare', () => {
+  test('tilt tells its content where the light is and how strong; off when level or left', () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: false, media: q }))
+    render(<Tilt>photo</Tilt>)
+    const el = screen.getByText('photo')
+    el.parentElement!.getBoundingClientRect = () => ({ left: 0, top: 0, width: 100, height: 100 }) as DOMRect
+    const light = () => ['--glare-x', '--glare-y', '--glare'].map((v) => el.style.getPropertyValue(v))
+    fireEvent.pointerMove(window, { clientX: 99999, clientY: -99999, pointerType: 'mouse' })
+    expect(light()).toEqual(['100.0%', '0.0%', '1.00'])
+    fireEvent.pointerMove(window, { clientX: 50, clientY: 50, pointerType: 'mouse' })
+    expect(light()).toEqual(['50.0%', '50.0%', '0.40'])
+    fireEvent.pointerLeave(document.documentElement)
+    expect(light()).toEqual(['', '', ''])
+    vi.unstubAllGlobals()
+  })
+
+  test('photo has a decorative light layer masked to its own outline', () => {
+    const { container } = render(<Portrait src="/images/portrait.png" alt="Portrait of Nam" />)
+    const glare = container.querySelector<HTMLElement>('[data-glare]')!
+    expect(glare).toHaveAttribute('aria-hidden', 'true')
+    expect(glare).toHaveClass('photo-glare', 'pointer-events-none')
+    expect(glare.style.maskImage).toContain('/images/portrait.png')
+  })
+
+  test('no photo, no glare', () => {
+    const { container } = render(<Portrait src={null} alt="Portrait of Nam" initials="N" />)
+    expect(container.querySelector('[data-glare]')).toBeNull()
   })
 })
 

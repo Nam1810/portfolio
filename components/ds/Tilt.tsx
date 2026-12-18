@@ -27,10 +27,15 @@ export function Tilt({ className, children }: { className?: string; children: Re
       c.style.transitionDuration = '300ms'
       // 0 - … avoids "-0.00"
       c.style.transform = `rotateX(${(0 - y * MAX).toFixed(2)}deg) rotateY(${(x * MAX).toFixed(2)}deg)`
+      // light for .photo-glare: sits on the cursor's side, stronger the more it leans
+      c.style.setProperty('--glare-x', `${(50 + x * 50).toFixed(1)}%`)
+      c.style.setProperty('--glare-y', `${(50 + y * 50).toFixed(1)}%`)
+      c.style.setProperty('--glare', (0.4 + 0.6 * Math.min(1, Math.hypot(x, y))).toFixed(2))
     }
     const onLeave = () => {
       c.style.transitionDuration = ''
       c.style.transform = ''
+      for (const v of ['--glare-x', '--glare-y', '--glare']) c.style.removeProperty(v)
     }
     window.addEventListener('pointermove', onMove, { passive: true })
     root.addEventListener('pointerleave', onLeave)
@@ -42,7 +47,7 @@ export function Tilt({ className, children }: { className?: string; children: Re
 
   return (
     <div ref={stage} data-tilt className={cn('perspective-[1200px]', className)}>
-      <div ref={card} className="motion-safe:transition-transform motion-safe:duration-600 motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)]">
+      <div ref={card} className="motion-safe:transition-[transform,--glare,--glare-x,--glare-y] motion-safe:duration-600 motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)]">
         {children}
       </div>
     </div>

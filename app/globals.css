@@ -186,6 +186,48 @@
   }
 }
 
+/* Light on a tilting photo, driven by <Tilt>: a soft glare on the cursor's side and a diagonal
+   reflection (wide + thin band, as a window reflects) that sweeps across. The element is masked inline with the photo itself, so a cut-out
+   only shines where it is visible. Registered properties let the light ease along with the tilt. */
+@property --glare {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --glare-x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+@property --glare-y {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+@layer components {
+  .photo-glare {
+    opacity: var(--glare);
+    mask-size: 100% 100%;
+    /* like light on glass: lifts highlights, keeps darks dark. Always this light gray, strength by alpha only:
+       dodging white fogs the darks, and black as "no light" outlines the cut-out's soft edge. */
+    mix-blend-mode: color-dodge;
+    --light: 175 175 175;
+    background:
+      linear-gradient(
+          115deg,
+          rgb(var(--light) / 0) 42%,
+          rgb(var(--light) / 0.4) 46%,
+          rgb(var(--light) / 0.4) 51%,
+          rgb(var(--light) / 0) 52%,
+          rgb(var(--light) / 0) 54%,
+          rgb(var(--light) / 0.28) 54.5%,
+          rgb(var(--light) / 0) 57%
+        )
+        var(--glare-x) 0 / 220% 100%,
+      radial-gradient(circle at var(--glare-x) var(--glare-y), rgb(var(--light) / 0.4), rgb(var(--light) / 0) 70%);
+  }
+}
+
 /* apple-design §12 materials: translucent nav; solid when the user asks for less transparency or more contrast.
    Keep -webkit- before the standard property: the CSS build drops the standard one when it comes first. */
 @layer components {

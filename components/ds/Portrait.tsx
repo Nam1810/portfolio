@@ -59,6 +59,8 @@ export function Portrait({ src, alt, initials, className }: PortraitProps) {
             setFit({ ratio: img.naturalWidth / img.naturalHeight, clip: clipFor(img) })
           }}
         />
+        {/* light from <Tilt>; invisible outside one */}
+        <div data-glare aria-hidden="true" className="photo-glare pointer-events-none absolute inset-0" style={{ maskImage: `url("${src}")` }} />
       </div>
     </div>
   )
