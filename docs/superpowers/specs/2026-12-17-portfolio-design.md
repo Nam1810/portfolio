@@ -73,7 +73,7 @@ mockups: `.superpowers/brainstorm/59518-1797483362/content/home-direction-v2.htm
 5. "Next work →" link; wraps last → first
 
 ### About
-1. "Hi, I'm Nam." + 2-line bio + portrait
+1. "Hi, I'm Nam." + 2-line bio + portrait (OWNER: bottom corners rounded on the visible area like home; `Tilt` = 3D lean toward cursor page-wide, max 12°, ref meshlabs-ai.vercel.app/about; still on touch / reduced motion)
 2. "What I work with": all skill pills
 3. languages: flag (optional `flag` = ISO country code → country-flag-icons; never emoji: render as letters on Windows) · name · level bar · level text. OWNER
 4. education: soft tiles

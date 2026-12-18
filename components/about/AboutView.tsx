@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import * as Flags from 'country-flag-icons/react/3x2'
 import type { Profile } from '@/content/types'
-import { Button, Grid, Meter, Pill, Portrait, Section, Tile } from '@/components/ds'
+import { Button, Grid, Meter, Pill, Portrait, Section, Tile, Tilt } from '@/components/ds'
 
 function Flag({ code }: { code?: string }) {
   const Icon = code ? Flags[code as keyof typeof Flags] : undefined
@@ -19,7 +19,9 @@ export function AboutView({ profile }: { profile: Profile }) {
           <h1 className="mt-4 text-headline-sm font-semibold md:text-headline">Hi, I’m {person.shortName}</h1>
           <p className="mt-6 max-w-[34rem] text-intro text-muted-2">{person.bio}</p>
         </div>
-        <Portrait src={person.portrait} alt={`Portrait of ${person.name}`} initials={person.shortName[0]} className="w-2/3 md:col-span-4 md:col-start-9 md:w-full" />
+        <Tilt className="w-2/3 md:col-span-4 md:col-start-9 md:w-full">
+          <Portrait src={person.portrait} alt={`Portrait of ${person.name}`} initials={person.shortName[0]} />
+        </Tilt>
       </Grid>
 
       <Section label="What I work with">

@@ -42,3 +42,28 @@ export function inRoundedBottom(x: number, y: number, w: number, h: number, r: n
   if (cx === null) return true
   return (x - cx) ** 2 + (y - (h - r)) ** 2 <= r * r
 }
+
+export interface Box {
+  x: number
+  y: number
+  w: number
+  h: number
+}
+
+/** Box around the visible (alpha ≥ 0.5) cells: a cut-out PNG may have transparent padding. */
+export function opaqueBounds(alpha: Float32Array, w: number, h: number): Box | null {
+  let x0 = w
+  let x1 = -1
+  let y0 = h
+  let y1 = -1
+  for (let i = 0; i < w * h; i++) {
+    if (alpha[i] < 0.5) continue
+    const x = i % w
+    const y = (i - x) / w
+    if (x < x0) x0 = x
+    if (x > x1) x1 = x
+    if (y < y0) y0 = y
+    if (y > y1) y1 = y
+  }
+  return x1 < 0 ? null : { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 }
+}
